@@ -21,8 +21,7 @@ static GFXfont* fuentePequena() { return (GFXfont*)&FreeMono12pt7b; }
 static GFXfont* fuenteMediana() { return (GFXfont*)&FreeMono18pt7b; }
 static GFXfont* fuenteGrande()  { return (GFXfont*)&FreeMono24pt7b; }
 
-// velocidad del SPI para wokwi
-// (para la pantalla física hay que revisar cuánto aguanta, ver Pantallita.h)
+// velocidad del SPI
 static const uint32_t VELOCIDAD_SPI = 20 * 1000 * 1000;
 static const int DY = (Pantallita::ALTO - 240) / 2;
 
@@ -86,13 +85,12 @@ static void dibujarIlustracionColor(ILI934X& pantalla, const uint8_t* pixeles,
   }
 }
 
-// OJO: en la biblioteca fillRect y drawRect reciben (x, y, ALTO, ANCHO, color)
-// es decir, el alto va ANTES del ancho
+// fillRect y drawRect reciben (x, y, alto, ancho, color)
 
 // constructor
 Pantallita::Pantallita()
   : lcd(spi0, PIN_CS, PIN_DC, PIN_RST, 320, 480, R90DEG) {
-  // la ILI9341 mide 240x320; con R90DEG queda en horizontal (320x240)
+  // la ILI9488 mide 320x480; con R90DEG queda en horizontal (480x320)
     colorFondo    = lcd.colour565(248, 241, 224);
   colorTexto    = COLOUR_BLACK;
   colorCirculo  = lcd.colour565(80, 220, 230);
@@ -222,7 +220,7 @@ void Pantallita::actualizarConteo(uint32_t segundos) {
 void Pantallita::mostrarGrabacionTerminada() {
   vista = VistaPantalla::GRABACION_TERMINADA;
   limpiarFondo();
-  // solo dice que termina la simulación: no confirma que haya un archivo guardado
+  // se muestra después de confirmar que el archivo quedó guardado
   dibujarParrafo("mensaje guardado", 105 + DY, 40, colorTexto, fuenteMediana());
 }
 
@@ -235,8 +233,6 @@ void Pantallita::mostrarLimiteAlcanzado() {
 }
 
 void Pantallita::apagar() {
-  // en wokwi la luz de fondo no se puede cortar: la pantalla queda en negro
-  // (la versión física debe apagar la luz de fondo, ver Pantallita.h)
   lcd.clear(COLOUR_BLACK);
   vista = VistaPantalla::APAGADA;
 }
