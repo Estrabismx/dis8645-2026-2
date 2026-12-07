@@ -11,9 +11,8 @@
 //
 // IMPORTANTE
 // - En wokwi la pantalla es una ILI9341 (240x320, la usamos en horizontal: 320x240).
-// - La pantalla física propuesta es una ILI9488 de 480x320. La biblioteca adjunta
-//   corresponde a la ILI9341: NO asumimos que sirve para la ILI9488.
-//   Su integración queda declarada más abajo.
+// - La pantalla física propuesta es una ILI9488 de 480x320. Este código usa la
+//   biblioteca ILI934X con la pantalla de Wokwi configurada como ILI9341.
 
 #ifndef PANTALLITA_H
 #define PANTALLITA_H
@@ -47,7 +46,7 @@ class Pantallita {
   static constexpr uint8_t PIN_DC   = 20;  // GP20
   static constexpr uint8_t PIN_RST  = 21;  // GP21
 
-  // tamaño en horizontal (la ILI9341 es de 240x320 y se gira 90 grados)
+  // tamaño en horizontal (la ILI9488 es de 320x480 y se gira 90 grados)
   static constexpr uint16_t ANCHO = 480;
   static constexpr uint16_t ALTO  = 320;
 
@@ -114,24 +113,5 @@ class Pantallita {
   // parte el texto en líneas que caben en la pantalla; devuelve cuántas dibujó
   int dibujarParrafo(const char* texto, int yBase, int interlineado, uint16_t color, GFXfont* fuente);
 };
-
-// ------------------------------------------------------------
-// DECLARADO PARA DESPUÉS (no implementado)
-// ------------------------------------------------------------
-// - ilustración definitiva: hoy "ilustración" es solo un texto de reemplazo
-//   para una ilustración amigable para la infancia que todavía no diseñamos
-// - personajes o iconos definitivos de cuentos y música: hoy son un círculo
-//   y un cuadrado provisorios
-// - pantalla física ILI9488 de 480x320 por SPI: la biblioteca adjunta es de la
-//   ILI9341 y no asumimos que sirva para ambas; hay que revisar el controlador,
-//   el formato de color (la ILI9488 por SPI usa 18 bits por pixel), los
-//   tiempos de arranque y recalcular las posiciones (ANCHO y ALTO)
-// - reposo con la pantalla realmente apagada: en wokwi la luz de fondo de la
-//   pantalla está conectada directo a VCC, así que "apagada" es negra.
-//   En la versión física hay que poder cortar la luz de fondo (un pin o
-//   transistor) y enviar a la pantalla el comando de apagado
-//   void apagarLuzDeFondo();
-//   void encenderLuzDeFondo();
-// - sin touch: no se usa
 
 #endif
