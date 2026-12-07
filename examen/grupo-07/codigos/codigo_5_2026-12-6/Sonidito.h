@@ -126,13 +126,4 @@ class Sonidito {
   void llenarDesdeArchivo(int16_t* muestras, uint32_t total);
 };
 
-// ------------------------------------------------------------
-// DECLARADO PARA DESPUÉS (no implementado)
-// ------------------------------------------------------------
-// - fin del audio: hoy "sonando" pasa a false cuando se envía el último pedazo
-//   (unos 90 ms antes de que termine de sonar); main todavía no lo usa
-//   bool audioTermino();
-// - control de volumen definitivo (hoy son constantes)
-// - grabación real: micrófono MAX4466 y guardar mensaje.wav en la SD
-
 #endif
