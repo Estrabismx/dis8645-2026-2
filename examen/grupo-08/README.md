@@ -123,11 +123,11 @@ La cápsula permanece inicialmente en un estado de silencio, a la espera de que 
 
 Además de los nueve registros principales, el proyecto contempla una décima grabación oculta, activada mediante la pulsación simultánea de los tres botones.
 
-## diagrama flujo
+## Diagrama flujo
 
 ![imagen](imagenes/diagrama.png)
 
-## pseudo código
+## Pseudo-código
 ```
 9dB
 
@@ -188,8 +188,9 @@ mientras true hacer;
     ESPERAR 5 ms
 FIN MIENTRAS
 ```
+## Esquemático
 
-## proceso investigativo
+## Proceso investigativo
 
 - Durante el proyecto, dividimos nuestras horas de trabajo en instancias y etapas de proceso.
 
@@ -197,7 +198,18 @@ FIN MIENTRAS
 - La primera etapa durante el desarrollo de nuestro proyecto consiste en observar nuestra rutina universitaria desde una perspectiva auditiva. Buscamos identificar los sonidos presentes en las actividades que realizamos diariamente. Según nuestro trabajo realizado en proyecto-03 decidimos modificar ciertos aspectos según correcciones, los cuales harían que nuestro proyecto tuviese un trasfondo del por qué realizábamos esta temática. Quisimos darle una mayor profundidad a los sonidos escogidos, los cuales antes solo eran temáticas que clasificábamos, ahora serían sonidos los cuales nos recuerdan a ciertas experiencias de nuestro entorno universitario que solemos normalizar en nuestra rutina diaria.
 
 2. Investigación de la memoria sonora
-- Consideramos pertinente la realización de una investigación profunda en base a referentes sobre la memoria sonora. [PONER REFERENTES DE APOYO]
+- Consideramos pertinente la realización de una investigación profunda en base a referentes sobre la memoria sonora.
+
+Para profundizar en la relación entre sonido y memoria, tomamos como referentes dos proyectos que abordan el registro de los sonidos cotidianos desde distintas perspectivas. Ambos nos permiten comprender cómo los sonidos pueden documentar experiencias, evocar recuerdos y mantener una conexión con los lugares que habitamos. A partir de ellos, rescatamos ideas que se relacionan con el propósito de 9dB: reconocer y preservar aquellos sonidos que forman parte de la vida cotidiana de la Escuela de Diseño y que, por su repetición, muchas veces dejamos de percibir.
+
+**Sound Diaries, Felicity Ford y Paul Whitty**
+
+Sound Diaries es un proyecto iniciado por Felicity Ford y Paul Whitty que busca explorar la vida cotidiana a través del registro sonoro, poniendo atención en aquellos sonidos y situaciones que habitualmente pasan desapercibidos. Mediante grabaciones y diarios sonoros, propone observar el entorno desde la escucha, reconociendo que los sonidos más simples también pueden documentar experiencias y formar parte de la identidad de una comunidad. De este referente rescatamos la importancia de detenernos a escuchar nuestro entorno y registrar aquellos sonidos que suelen pasar inadvertidos por la costumbre. Esto se relaciona directamente con 9dB, ya que buscamos recuperar sonidos habituales de la Escuela de Diseño que, aunque forman parte de nuestra rutina, muchas veces no reconocemos ni recordamos conscientemente.
+
+**Cities and Memory**
+
+Cities and Memory es un proyecto colaborativo que reúne grabaciones de distintos lugares del mundo y las acompaña de reinterpretaciones sonoras creadas a partir de los registros originales. Su propuesta explora cómo los sonidos pueden representar un lugar y generar distintas percepciones y asociaciones a partir de su escucha. De este referente rescatamos la relación entre sonido, lugar y memoria, entendiendo que una grabación puede evocar experiencias y recuerdos vinculados a un espacio. En 9dB, esta relación se refleja en la posibilidad de volver a escuchar fragmentos de la vida cotidiana universitaria, reconociendo en ellos experiencias compartidas y recuerdos asociados a la Escuela de Diseño.
+
 
 3. Registro
 - Realizar grabaciones de los sonidos los cuales permitan capturar características acústicas particulares y que estas sean parte de nuestra vida rutinaria como estudiantes de diseño, permitiendo entender el contexto general. De esta forma podemos realizar el proceso de escucha y clasificación de estos, los cuales sean capaces de representar experiencias profundas, evocar espacios, relación con el contexto estudiantil. Finalmente cada sonido adquiere una función narrativa dentro del archivo.
@@ -295,7 +307,8 @@ Por otro lado, nos interesó recuperar la apariencia de las radios tradicionales
 | --- | --- | --- | --- |
 | ![imagen](imagenes/proceso1.jpeg) | ![imagen](imagenes/proceso2.jpeg) | ![imagen](imagenes/proceso3.jpeg) | ![imagen](imagenes/proceso4.jpeg) |
 | ![imagen](imagenes/proceso5.jpeg)  | ![imagen](imagenes/proceso6.jpeg)  | ![imagen](imagenes/proceso7.jpeg) | ![imagen](imagenes/proceso8.jpeg)  |
-| ![imagen](imagenes/proceso9.jpeg)  | ![imagen](imagenes/proceso10.jpeg)  | ![imagen](imagenes/proceso11.jpeg)  | ![imagen](imagenes/proceso12.jpeg)  |  |   |
+| ![imagen](imagenes/proceso9.jpeg)  | ![imagen](imagenes/proceso10.jpeg)  | ![imagen](imagenes/proceso11.jpeg)  | ![imagen](imagenes/proceso12.jpeg)  |  
+| ![imagen](imagenes/proceso13.jpeg)  | ![imagen](imagenes/proceso14.jpeg)  | ![imagen](imagenes/proceso15.jpeg)  | ![imagen](imagenes/proceso16.jpeg)  |  |   |
 
 ## Lugares
 

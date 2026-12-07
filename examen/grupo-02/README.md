@@ -1,10 +1,10 @@
 # grupo-02
 
-<h1 align="center">Lenguaje que existe solo cuando nos encontramos</h1>
-
 <p align="center">
   <img src="./animaciones/figuras.gif" alt="figuras" />
 </p>
+
+<h1 align="center">Lenguaje que existe solo cuando nos encontramos</h1>
 
 ## Integrantes y roles
 + ***Antonia Loch*** @antoloch
@@ -36,6 +36,14 @@ La idea es poner el foco en ese primer contacto humano, usando la tecnología so
 ## Descripción del proceso de desarrollo
 
 ## Diagramas de flujo
+
+## Bajada de la visualización
+
+La visualización final está compuesta por cuatro figuras, de un color representante del grupo, cada una con su propio color y forma. Ninguna es igual a otra, pero todas componen el proyecto. Esa es la lógica de todo el proyecto, así como un sonido digital y una voz humana forman algo que no podría haber creado por separado, estas cuatro figuras conviven y construyen una visualización.
+
+Decidimos que cada figura representa a un integrante del equipo. Somos cuatro personas distintas, durante el desarrollo del proyecto, compartimos frustraciones, tomamos decisiones y nos hicimos cargo de los errores juntos. Al igual que en referentes como Patatap, donde cada tecla tiene su propia animación y sonido, aquí cada una aporta su propia voz a un resultado colectivo.
+
+Nuestro proyecto trabaja bajo la amnesia de cómo las figuras aparecen y desaparecen sin dejar registro. Pero al terminar este trabajo, quedaron los lazos que creamos entre nosotros, lo que esperamos que pase con las personas que interactúen con la instalación, es la prueba viviente que el proyecto cumple lo que propone.
 
 ## Pseudocódigo
 
@@ -158,6 +166,14 @@ se detiene el sonido
 - **Impresión 3D del soporte láser:** realizada gracias al LID.
 
 ## Horas de trabajo
+
+El proyecto 3 fue nuestro gran avance de propuesta y nos dio un primer paso para el trabajo final.
+
+Después de eso, buscamos referentes y trabajamos en mejorar la idea del proyecto. Durante las clases avanzamos con lluvias de ideas sobre lo que se podría lograr y las cosas que había que descartar. También empezamos el código de a poco.
+
+En la semana de avances nos enfocamos en la compra de los materiales que necesitábamos y armamos el Excel. Luego volvimos al código y comenzamos el README.
+
+El domingo 06-12-2026 logramos que todo funcionara: las conexiones, el código y el proyecto en general, y ya teníamos los modelados de las partes de la carcasa. Los días previos al examen nos enfocamos en terminar el README con lo que nos faltaba.
 
 ## Uso de ia
 *Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
