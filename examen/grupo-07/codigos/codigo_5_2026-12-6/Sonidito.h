@@ -59,8 +59,8 @@ class Sonidito {
   static constexpr uint16_t MUESTRAS_POR_BUFFER = 512;
 
   // 0.0 a 1.0. Se dejan bajos a propósito: el dispositivo es para infancias de 3 a 4 años
-  static constexpr float VOLUMEN = 0.5f;           // melodías placeholder
-  static constexpr float VOLUMEN_ARCHIVO = 0.5f;   // audios de la SD
+  static constexpr float VOLUMEN = 1.0f;           // melodías placeholder
+  static constexpr float VOLUMEN_ARCHIVO = 1.0f;   // audios de la SD
 
   // cuántos audios hay (igual que TOTAL_CUENTOS y TOTAL_MUSICA de main)
   static constexpr int CUENTOS_DISPONIBLES = 3;
