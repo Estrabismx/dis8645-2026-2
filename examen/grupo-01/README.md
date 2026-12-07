@@ -303,6 +303,24 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
 
 ### Proceso
 
+## roles de trabajo
+
+> Las secciones marcadas como **Grupo** fueron trabajadas en conjunto por las tres integrantes.
+
+## Roles de trabajo
+
+| Sección | Lidera | Apoya | Qué incluye |
+|---|---|---|---|
+| Concepto e investigación | Bianka Vilchez | Camila Ramírez y Dayana Pañitrur | Marco teórico (Schafer, Miyara), pregunta del proyecto, referentes |
+| Diseño de interacción | Bianka Vilchez y Dayana Pañitrur | Camila Ramírez | Interfaz, coreografía, comportamiento de las luces |
+| Visuales de pantalla | Bianka Vilchez | Camila Ramírez | Estados de la pantalla, colores de los efectos, animaciones |
+| Carcasa | Camila Ramírez | n/a | Modelado y fabricación |
+| Hardware | Camila Ramírez | n/a | Conexiones del Daisy Pod, pantalla, SD, parlante, armado |
+| Código: grabación y mezcla | Camila Ramírez | n/a | Grabación, guardado en la mezcla, SD, reproducción |
+| Código: edición y efectos | Dayana Pañitrur | n/a | Modo editar, los 9 efectos y sus parámetros |
+| Código: pantalla y luces | Bianka Vilchez | n/a | Dibujo en la TFT, LEDs, transiciones |
+| Documentación | Dayana Pañitrur | Bianka Vilchez | README, diagramas, BOM, horas de trabajo |
+
 |   |   |   |   |
 | --- | --- | --- | --- |
 | <img src="./imagenes/drive/00.jpg" alt="00" width="100%"> | <img src="./imagenes/drive/01.jpg" alt="01" width="100%"> | <img src="./imagenes/drive/02.jpg" alt="02" width="100%"> | <img src="./imagenes/drive/03.jpg" alt="03" width="100%"> |
