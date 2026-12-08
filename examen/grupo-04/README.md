@@ -144,7 +144,7 @@ Con respecto al audio, Con respecto al audio, será paneo estéreo que es coloca
 
 ## Esquemáticos
 
-
+![diagrama de flujo](./imagenes/diagramaDeFlujo-examen-grupo04.jpg)
 
 ---
 
