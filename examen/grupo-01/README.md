@@ -39,49 +39,93 @@ Para saber como modificar nustros sonidos hicimos un analisis de referentes de m
 
 ### Referentes 
 
-<div style="display: flex; align-items: center; gap: 24px;">
 
-  <div style="flex: 1;">
-     
-#### Pierre Schaeffer 
+### Referentes
 
-Antes de las herramientas digitales, los sonidos se grababan y manipulaban mediante discos y cintas magnéticas. Con la llegada de las grabadoras de cinta, fue posible cortar fragmentos, unir distintas partes, repetir secciones mediante bucles (loops), cambiar la velocidad de reproducción e invertir el sentido de la cinta. También se podían reproducir varias grabaciones al mismo tiempo para mezclarlas y superponerlas, creando nuevas composiciones a partir de sonidos existentes.
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>Pierre Schaeffer (1948)</h4>
+<p>Antes de las herramientas digitales, los sonidos se grababan y manipulaban mediante discos y cintas magnéticas. Con la llegada de las grabadoras de cinta, fue posible cortar fragmentos, unir distintas partes, repetir secciones mediante bucles (loops), cambiar la velocidad de reproducción e invertir el sentido de la cinta. También se podían reproducir varias grabaciones al mismo tiempo para mezclarlas y superponerlas, creando nuevas composiciones a partir de sonidos existentes.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/pierre-schaeffer.jpg" width="100%">
+</td>
+</tr>
+</table>
 
-  </div>
+---
 
-  <div style="flex: 1;">
-    <img src="./imagenes/pierre-schaeffer.jpg" width="100%">
-  </div>
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>Brian Eno (1973)</h4>
+<p>Los experimentos de Brian Eno con loops de cinta se remontan hasta el álbum colaborativo de 1973 (No Pussyfooting), junto a Robert Fripp, guitarrista de King Crimson. Para la grabación de este álbum, Eno empleó un experimento temprano de bucle de cinta sonido-a-sonido, en el que conectaba la guitarra de Robert Fripp a dos grabadoras que luego se reintroducían entre sí.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/brian-eno.jpg" width="100%">
+</td>
+</tr>
+</table>
 
-</div>
+---
 
-#### Brian Eno 
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>Mr Tape: Modris Skaistkalns (1989–1991)</h4>
+<p>El trabajo como DJ de Modris Skaistkalns se basó en adaptar magnetófonos soviéticos de bobina abierta para mezclar, cortar y hacer scratch como si fueran tornamesas. Esto se debió a su contexto, ya que en Letonia conseguir vinilos occidentales era bastante complejo por el frío clima político de la Guerra Fría.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/mr-tape.png" width="100%">
+</td>
+</tr>
+</table>
 
-Los experimentos de Brian Eno con loops de cinta se remontan hasta el álbum colaborativo de 1973 (No Pussyfooting), junto a Robert Fripp, guitarrista de King Crimson. Para la grabación de este álbum, Eno empleó un experimento temprano de bucle de cinta sonido-a-sonido, en el que conectaba la guitarra de Robert Fripp a dos grabadoras que luego se reintroducían entre sí.
+---
 
-#### William Basinski: The Disintegration Loops
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>The Avalanches: Since I Left You (2000)</h4>
+<p>El grupo recopila fragmentos de distintas fuentes sonoras: discos antiguos, voces, instrumentos, sonidos de animales y grabaciones ambientales. Luego selecciona pequeños fragmentos, los recorta, modifica y combina para construir nuevas composiciones.</p>
+<p>En Since I Left You se utilizaron miles de samples, creando una especie de collage sonoro donde grabaciones de distintas épocas y procedencias se relacionan para formar una nueva pieza musical.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/the-avalanches.jpg" width="100%">
+</td>
+</tr>
+</table>
 
-Basinski recuperó antiguas grabaciones musicales que había realizado en cintas magnéticas durante los años ochenta. Al intentar digitalizarlas en 2001, descubrió que las cintas se estaban deteriorando con cada reproducción: las partículas magnéticas se desprendían progresivamente, provocando pérdidas y alteraciones en el sonido.
+---
 
-#### The Avalanches: Since I Left You
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>William Basinski: The Disintegration Loops (2001–2002)</h4>
+<p>Basinski recuperó antiguas grabaciones musicales que había realizado en cintas magnéticas durante los años ochenta. Al intentar digitalizarlas en 2001, descubrió que las cintas se estaban deteriorando con cada reproducción: las partículas magnéticas se desprendían progresivamente, provocando pérdidas y alteraciones en el sonido.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/william-basinski.jpg" width="100%">
+</td>
+</tr>
+</table>
 
-El grupo recopila fragmentos de distintas fuentes sonoras: discos antiguos, voces, instrumentos, sonidos de animales y grabaciones ambientales. Luego selecciona pequeños fragmentos, los recorta, modifica y combina para construir nuevas composiciones.
+---
 
-En Since I Left You se utilizaron miles de samples, creando una especie de collage sonoro donde grabaciones de distintas épocas y procedencias se relacionan para formar una nueva pieza musical.
-
-#### Mr Tape: Modris Skaistkalns
-
-El trabajo como DJ de Modris Skaistkalns se basó en adaptar magnetófonos soviéticos de bobina abierta para mezclar, cortar y hacer scratch como si fueran tornamesas. Esto se debió a su contexto, ya que en Letonia conseguir vinilos occidentales era bastante complejo por el frío clima político de la Guerra Fría.
-
-#### Salomé Voegelin: Cassette Album y Curatorial Performances
-
-En Cassette Album, publicado por Flaming Pines, se reúne el trabajo de distintos artistas que crean composiciones a partir de instrucciones o partituras para cinta magnética (tape scores) desarrolladas por Voegelin.
-
-Cada artista interpreta estas instrucciones de manera particular, dando lugar a distintas composiciones sonoras. El proyecto explora las posibilidades de la cinta magnética como medio para grabar, almacenar, repetir y transformar sonidos.
-
-Por otra parte, en sus Curatorial Performances, Voegelin trabaja con la simultaneidad de distintos elementos, como voces, textos, composiciones y sonidos.
-
-
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>Salomé Voegelin: Cassette Album y Curatorial Performances (2025)</h4>
+<p>En Cassette Album, publicado por Flaming Pines, se reúne el trabajo de distintos artistas que crean composiciones a partir de instrucciones o partituras para cinta magnética (tape scores) desarrolladas por Voegelin.</p>
+<p>Cada artista interpreta estas instrucciones de manera particular, dando lugar a distintas composiciones sonoras. El proyecto explora las posibilidades de la cinta magnética como medio para grabar, almacenar, repetir y transformar sonidos.</p>
+<p>Por otra parte, en sus Curatorial Performances, Voegelin trabaja con la simultaneidad de distintos elementos, como voces, textos, composiciones y sonidos.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/salome-voegelin.jpg" width="100%">
+</td>
+</tr>
+</table>
 
 ### Interfaz
 
