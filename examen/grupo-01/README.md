@@ -239,7 +239,17 @@ Los referentes técnicos nos permitieron comprender cómo se organizan las inter
 
 **Mezcla:** Todo el conjunto de audios guardados sonando.
 
-### Interfaz
+
+### Interfaz 
+
+#### Microcontrolador: Daisy Seed
+
+![](./imagenes/daisy-pod.jpg)
+
+La Daisy Seed es un microcontrolador especializado en procesamiento de audio digital, diseñado para desarrollar instrumentos musicales, samplers y dispositivos de efectos sonoros. Permite programar y controlar distintas operaciones de audio mediante C++.
+
+Seleccionamos esta plataforma por su capacidad de procesamiento de audio, memoria y posibilidades de programación, que nos permiten trabajar con la grabación, edición, aplicación de efectos y reproducción de sonidos. La utilizamos junto a la Daisy Pod Rev5, que facilita la conexión de controles físicos y componentes necesarios para el funcionamiento del dispositivo.
+
 
 El dispositivo presenta una interfaz organizada en tres modos principales, cada uno con su propia jerarquía, que se deglosan en dos flujos de operación: 
 
