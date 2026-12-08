@@ -55,7 +55,7 @@ Con respecto al audio, Con respecto al audio, será paneo estéreo que es coloca
 | Juego | juego.h, juego.cpp | Coordina la partida. Gestiona el estado de espera, el inicio, la pausa y la derrota, y decide cuándo mostrar mensajes o reproducir sonidos. |
 | Boton | boton.h, boton.cpp | Lee los botones de disparo e inicio/pausa y el mini switch. Filtra el rebote de los contactos para evitar lecturas dobles. |
 | Perilla | perilla.h, perilla.cpp | Lee el potenciómetro y convierte su posición en un valor para ajustar el volumen. |
-| Inclinacion | inclinacion.h, inclinacion.cpp | Lee el sensor MPU6050 y determina si la nave está en el sector izquierdo o derecho según la inclinación. |
+| Giroscopio | inclinacion.h, inclinacion.cpp | Lee el sensor MPU6050 y determina si la nave está en el sector izquierdo o derecho según la inclinación. |
 | Pantalla | pantalla.h, pantalla.cpp | Actualiza la LCD con los mensajes del juego, las vidas, el nivel y el puntaje. |
 | MotorAudio | motor_audio.h, motor_audio.cpp | Controla el DFPlayer. Selecciona la pista según el evento y el lado, gestiona el volumen y aplica prioridades entre los efectos. |
 | Nave | nave.h, nave.cpp | Guarda el sector de la nave, las vidas y el puntaje. Aplica el daño y las recompensas de vida extra. |
@@ -111,6 +111,7 @@ Con respecto al audio, Con respecto al audio, será paneo estéreo que es coloca
 - **Audio:** insertar en el DFPlayer la microSD con las 19 pistas.
 
 ---
+## Clases del juego
 
 | Pista | Qué significa en el juego | De dónde se oye |
 |---|---|---|
