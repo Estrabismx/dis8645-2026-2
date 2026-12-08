@@ -327,7 +327,7 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 
 ### Diagramas
 
-![](./imagenes/diagramadeflujo.png)
+![](./imagenes/diagrama-de-flujo-yareta.png)
 
 ### Pantalla 
 
