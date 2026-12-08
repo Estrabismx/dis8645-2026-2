@@ -22,6 +22,70 @@ Tenemos como principal influencia teórica el libro _Seguir con el Problema_ de 
 
 Desde este marco teórico entendemos que no tenemos certeza del futuro de los ecosistemas, especialmente de los más sensibles y de las especies amenazadas que los habitan, por lo que nosotras abordamos este problema desde las posibilidades disponibles en nuestro contexto, a través de distintos medios (máquinas programadas, electrónicas y sonoras, y piezas gráficas), para replantear la relación que establecemos con las especies a través de la escucha atenta y una experiencia que nos permitirá contemplar su presencia y ausencia, y por sobre todo, visibilizar las relaciones que inevitablemente transforman el entorno.
 
+## Estado del arte
+Desde este planteamiento podemos abordar el estado del arte desde distintas áreas que aportan al desarrollo del proyecto.
+
+### 1. Paisaje sonoro y biodiversidad
+
+**Bernie Krause**
+
+Es músico y ecologista. Ha dedicado 53 años a grabar sonidos de la naturaleza, fundando en 1968 la organización _Wild Sanctuary_, donde se dedican a la grabación y el archivo de paisajes sonoros naturales.
+
+Su trabajo permite evidenciar los cambios ecosistémicos que se producen en distintos hábitats, planteando que la crisis climática sí puede ser escuchada. Así, acuñó tres expresiones para definir sus contenidos: la geofonía, la antropofonía y la biofonía.
+
+- Geofonía: “sonidos naturales no biológicos como el sonido del agua en un arroyo, una tormenta, el viento que sopla de un árbol o la hierba en un prado, el movimiento de la tierra.”
+- Antropofonía: “la tercera fuente de sonido es producida por humanos y se llama antropofonía (antropo = humano)”
+- Biofonía: “el sonido colectivo producido por estos organismos en un hábitat determinado en un momento determinado se llama biofonía (bio = vida… los sonidos de los organismos vivos).”
+
+Este último concepto es el que trabajamos, enfocándonos principalmente en sonidos y vocalizaciones emitidos por especies amenazadas.
+
+Bernie Krause cuenta con un proyecto, _This Is What Extinction Sounds Like_, en el que a través de grabaciones tomadas en lugares específicos, bajo las mismas condiciones, demuestra cómo a través del tiempo va bajando la presencia de especies.
+
+### 2. Codificar naturaleza
+
+**The Nature of Code**
+
+Creado por Shiffman, es un ”recurso en línea y un libro impreso que explora las propiedades evolutivas y emergentes impredecibles de la naturaleza en el software a través del marco de codificación creativa Processing”, a través de algoritmos, números y distribuciones aleatorias.
+
+**Tortugas, termitas y atascos de tráfico: exploraciones sobre micromundos masivamente paralelos.**
+
+Este libro escrito por Mitchel Resnick explora los sistemas descentralizados que se encuentran en el día a día y en la naturaleza, y cómo poder codificar este tipo de fenómenos con el lenguaje StarLogo, definiendo la aleatoriedad como un papel importante en los procesos autoorganizados para la exploración de distintas opciones.
+
+### 3. Instalaciones y máquinas sonoras
+
+**Nature Manifesto**
+
+La artista Björk junto a Aleph Molinari presentan _Nature Manifesto_, una instalación sonora en el Centre Pompidou de París que combina arte y tecnología para recrear los sonidos de animales extintos y en peligro de extinción, buscando sensibilizar al público sobre la pérdida de biodiversidad. El proyecto también marcó un hito en el uso de inteligencia artificial en el arte contemporáneo. IRCAM ha descrito el proceso como una "simbiosis entre lo humano y lo tecnológico", permitiendo que las voces de las especies extintas resuenen nuevamente.
+
+**Percy-Synth - GC Lab**
+
+PercuSynth es un laboratorio portátil de experimentación con electrónica, programación y síntesis de audio, desarrollado por GC Lab Chile. A este sintetizador se le pueden agregar distintas funciones/librerías de audio, contando con paisajes sonoros y de animales:
+
+`paisajes_relax_leds` — Paisajes sonoros para relajar
+
+- 10 capas sintetizadas en tiempo real (sin samples) que se combinan libremente: viento, olas, campanitas, gotas de agua, grillos, fogata, lluvia, cuenco tibetano, arroyo y pájaros
+- Cada botón enciende una capa (toque = principal, mantener >0.6 s = alterna). Todo seco y natural, sin delay ni reverb
+- Dos anillos WS2812 de 30 LEDs (afuera = eventos, adentro = ambiente). Arranca en silencio. Requiere FastLED
+
+`sinfonia_natural` — Bosque + música en una escala celestial
+- Agua, aves, campanitas y una música que acompaña, todo en E · F# · G# · A · B · D# (Mi mayor sin el 6º grado). Hasta las aves cantan en la escala
+- POT3 = densidad como en industrial_matriz: abajo sólo el bosque, al subir entran los instrumentos en orden y sus notas por prioridad. POT2 = música ↔ naturaleza, POT4 = una vertiente grabada que suena continua
+- BTN2 = escena nueva con otros instrumentos (5 paletas: bosque, cristal, nocturno, amanecer, agua) · BTN3 un ave · BTN4 cascada de campanitas · BTN5 uno de 9 animales grabados (CC0, dentro del firmware, sin microSD). Partición Huge APP. Requiere FastLED
+
+### 4. Educación ambiental sonora
+
+**Museo bioacústico**
+
+Es una organización sin fines de lucro que busca conectar a la gente con la vida silvestre a través de la puesta en valor del patrimonio natural sonoro.
+
+https://museobioacustico.org/nosotros 
+
+**Escucha atenta - Sonidos de aves**
+
+Incorporando herramientas de inteligencia artificial y grabaciones de paisajes sonoros, detectan de manera fidedigna a las aves de chile y generan un repositorio para escuchar aves, con herramientas que vinculan la imagen del ave con su sonido y una descripción breve.
+
+sonidosdeaves.cl 
+
 ## Referentes de diseño
 
 `01. ARTISTAS Y OBRAS`
@@ -121,7 +185,6 @@ Rescatamos el uso de grabaciones de campo como una herramienta para registrar y 
 
 [4300 km: Grabaciones de campo de artistas chilenos](https://tsonamirecords.bandcamp.com/album/4300-km-grabaciones-de-campo-de-artistas-chilenos)
 
-## Estado del arte
 
 ----------
 
@@ -130,7 +193,7 @@ El proyecto consta de dos aristas: una máquina sonora y un pieza gráfica infor
 
 1. La máquina sonora que permite escuchar, silenciar y superponer los sonidos de distintas especies mediante perillas, generando composiciones sonoras que surgen de la combinación de sus voces. Así, el instrumento funciona tanto como un pequeño archivo de biodiversidad sonora como una herramienta de exploración y composición de un imaginario de paisaje sonoro. 
 
-2. Un folleto impreso en ambas caras, que nos permite profundizar en el conocimiento de las especies que construyen el paisaje sonoro y cómo estas se relacionan las unas con las otras.
+2. Un folleto-afiche impreso en ambas caras, que nos permite profundizar en el conocimiento de las especies que construyen el paisaje sonoro y cómo estas se relacionan las unas con las otras.
 
 ## Selección de especies y metodología
 Para la selección de especies, se utilizó la base de datos del [Listado de Especies Clasificadas desde el 1º al 20º Proceso de Clasificación RCE (actualizado a octubre de 2026)](https://clasificacionespecies.mma.gob.cl/procesos-de-clasificacion/) del Ministerio del Medio Ambiente.
@@ -227,9 +290,13 @@ La información se organizó en cuatro categorías: mamíferos, aves, anfibios e
 
 ## Desarrollo técnico
 ### Funcionamiento
-La máquina tendrá cuatro potenciómetros, uno por cada categoría: mamíferos, aves, insectos y anfibios. Cada uno tendrá la posibilidad de seleccionar uno de tres especies mediante rangos predefinidos. Cada uno de estos potenciómetros estará acompañado de otro potenciómetro que controlará la probabilidad de aparición del sonido. Cada vez que una especie suene, su velocidad, duración y volumen variarán aleatoriamente.
+La máquina tiene un botón de encendido y apagado, cuatro potenciómetros, uno por cada categoría: mamíferos, aves, insectos y anfibios. Cada uno tendrá la posibilidad de seleccionar uno de tres especies mediante rangos predefinidos. Cada uno de estos potenciómetros estará acompañado de otro potenciómetro que controlará la probabilidad de aparición del sonido. Además, cuenta con 2 potenciómetros generales: uno que controla el volumen de la máquina, y otro que maneja el paso del tiempo a través de las variables cada especie.
 
-Un noveno potenciómetro controlará el tempo general, definiendo cada cuánto se evalúan estas probabilidades. Además, habrá un botón de encendido y apagado que emitirá un sonido para indicar el estado de la máquina.
+Realizamos una página para explicar el funcionamiento de las probabilidades:
+
+![captura pagina web](./imagenes/funcionamiento-web.png)
+
+[Ver aquí](https://biosynth-probabilidades-catalinaoyanedel.bopbee.app/?v=1796698086)
 
 ### Diseño carcasa
 Proceso de diseño de carcasa:
@@ -248,9 +315,19 @@ Proceso de diseño de carcasa:
 
 ![vistas ortogonales](./imagenes/vistas-ortogonales.png)
 
-4. Corte láser:
+4. Generamos estos modelados para realizar nuestras perillas, un módulo para sostener el folleto y poder cerrar y abrir la caja de mejor manera, y bordes que sostuvieran la estructura.
 
-5. Impresión 3D:
+![perillas](./imagenes/perillas.png)
+![modulo](./imagenes/modulo.png)
+![bordes](./imagenes/bordes.png)
+
+5. Render final:
+![render carcasa](./imagenes/carcasa-render.png)
+
+6. Resultados:
+![carcasa 1](./imagenes/resultado-1.png)
+![carcasa 2](./imagenes/resultado-2.png)
+![folleto](./imagenes/resultado-3.png)
 
 ### Experiencia de usuario
 
@@ -300,6 +377,13 @@ Proceso de diseño de carcasa:
   
 ----
 
-- Haraway, D. J. (2019). Seguir con el problema. Generar parentesco en el Chthuluceno (H. Torres, Trad.). Consonni. (Obra original publicada en 2016). 
+- Haraway, D. J. (2019). Seguir con el problema. Generar parentesco en el Chthuluceno (H. Torres, Trad.). Consonni. (Obra original publicada en 2016).
+- Ladera Sur. (2022, 14 de julio). Entrevista a Bernie Krause, artista y uno de los pioneros de la ecología sonora. https://laderasur.com/articulo/entrevista-bernie-krause-artista-y-uno-de-los-pioneros-de-la-ecologia-sonora/
+- Nuwer, R. (2013, 18 de julio). This is what extinction sounds like. Smithsonian Magazine. https://www.smithsonianmag.com/smart-news/this-is-what-extinction-sounds-like-25252908/
+- TED. (2013, 12 de junio). The voice of the natural world | Bernie Krause [Video]. YouTube. https://www.youtube.com/watch?v=uTbA-mxo858
+- Shiffman, D. (2024). The Nature of Code: Simulating natural systems with JavaScript (Introducción). https://natureofcode.com/introduction/
+- Resnick, M. (2001). Tortugas, termitas y atascos de tráfico: exploraciones sobre micromundos masivamente paralelos. Gedisa.
+- Kolapse. (2024). Björk revive a los animales con AI. https://www.kolapse.com/contenido/76648-bjork-revive-a-los-animales-con-ai
+- GC Lab Chile. (s. f.). Percu-Synth [Repositorio de software]. GitHub. https://github.com/GC-Lab-Gonzalo/Percu-Synth
+- Ministerio del Medio Ambiente. (2026). Listado de especies clasificadas desde el 1° al 20° Proceso de Clasificación RCE (actualizado a octubre de 2026) [Conjunto de datos]. Gobierno de Chile. 
 
----
