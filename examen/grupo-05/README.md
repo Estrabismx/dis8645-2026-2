@@ -6,6 +6,20 @@
 *Santiago Cifuentes Vélez (santiagocifuvelez)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 *Tomás Antonio Catrileo Curihual (tomascatri)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+# Índice
+- Descripción conceptual del proyecto
+- Descripción técnica del proyecto
+- Descripción del proceso de desarrollo
+- Diagramas de flujo
+- Lista de materiales
+- Horas de trabajo
+- Declaración de uso de ia
+- 4 Aprendizajes importantes y cómo se aplican a su vida post taller
+- 4 Dificultades encontradas, y cómo se resolvieron
+- Referentes con análisis
+- Bibliografía 
+
+
 ### Decisiones  de diseño
 
 | Criterios | Descargables |
@@ -15,64 +29,6 @@
 | Bajo licencia del MIT | |
 | Lenguaje C++ | |
 | Artesanal | |
-
----
-
-# Descripción técnica del proyecto
-
-Te escucho sonar Santiago es un sampler físico tangible que permite recorrer acústicamente cuatro trayectos en los medios de transporte más comunes para les estudiantes universitaries (metro, micro, colectivo y bicicleta). Los cuatro parten desde la casa de cada integrante del grupo en la ciudad de Santiago de Chile y llegan al mismo lugar: el barrio universitario, específicamente la Universidad Diego Portales (República). Son cuatro caminos distintos que llegan a un mismo punto.
-
-## ¿Cómo funciona este mapa sonoro?
-
-El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 líneas que representan el trayecto de cada integrante (metro, micro, colectivo y bicicleta). Cada línea tiene 5 puntos de contacto, y cada punto tiene un sonido grabado de ese tramo del viaje. Las cuatro líneas llegan a un punto general, **República**, que tiene su propia grabación. En total son 21 sonidos pregrabados, guardados en una tarjeta microSD.
-
-**Todos los sonidos se activan solamente cuando se pone el dedo sobre el cobre.** Si nadie toca el mapa, el instrumento permanece en silencio.
-
-| LED de 5 mm: LEDs blancas para los recorridos, más dos LEDs verdes para sensores | 6 | $100 | [MechatronicStore](https://www.mechatronicstore.cl/led-alto-brillo-5mm-colores/) |
-
-## Paso a paso
-
-1. **Encender.** Al mover el switch a ON, la Raspberry Pi Pico 2 W prepara los dos sensores MPR121 y el DFPlayer Mini. El audio queda detenido y los LEDs apagados.
-2. **Tocar.** La persona toca con el dedo un punto de cobre, ya sea de una línea o el punto República.
-3. **Detectar el punto.** Cada punto de cobre está conectado a un electrodo de un sensor táctil capacitivo MPR121. Funciona como la pantalla táctil de un celular: el cuerpo de la persona cambia la carga eléctrica del cobre, y el sensor detecta ese cambio. Cada MPR121 tiene 12 electrodos, y usamos dos módulos (24 electrodos, de los cuales ocupamos 21). Los módulos se conectan a la Pico por I²C, cada uno en su propio bus, y le informan qué electrodos están siendo tocados. Cada electrodo corresponde a una pista. La sensibilidad se ajusta con dos umbrales en el código: 60 para detectar el toque y 20 para detectar que se soltó.
-4. **Reproducir.** La Pico identifica la pista (1 a 21) y le ordena al módulo DFPlayer Mini reproducirla. El DFPlayer lee el audio desde la microSD y lo reproduce por el parlante. Se enciende el LED del recorrido tocado y, al tocar República, se encienden los cuatro.
-5. **Mantener, deslizar o soltar.** Mientras el dedo siga en el punto, el sonido se repite en bucle. Si se desliza el dedo a otro punto, el sonido cambia. Al soltar todos los puntos, el audio se detiene y vuelve el silencio.
-6. **Varios puntos a la vez.** Si se tocan dos o más puntos, suena el último que se tocó. Si se suelta, vuelve el más reciente de los que siguen tocados.
-7. **Volumen.** La perilla regula el volumen de los sonidos tranquilos. Los sonidos clasificados como ruidosos y República tienen un volumen fijo que la perilla no modifica.
-
-## Reglas del instrumento
-
-- **Un solo sonido a la vez.** El instrumento no mezcla audios. Si se tocan varios puntos, suena el último tocado.
-- **La perilla solo baja los sonidos tranquilos.** Con los ruidosos no tiene efecto, como tampoco puede bajar la ciudad quien viaja en ella.
-- **El silencio es el estado de reposo.** Nada suena sin contacto del dedo.
-
-**A manera de resumen:**
-
-1. El instrumento se compone de 4 líneas de cobre que representan el recorrido de cada integrante, con 5 puntos cada una, y un punto general, República.
-2. Hay 21 sonidos pregrabados (4 líneas × 5 puntos + República), en coherencia con el transporte escogido.
-3. Los sonidos se clasifican en **tranquilos** y **ruidosos**.
-4. El cobre transmite el tacto del dedo a dos sensores capacitivos MPR121, que le informan a la Raspberry Pi Pico 2 W qué punto se está tocando.
-5. El DFPlayer Mini lee la microSD y reproduce el audio por el parlante, un sonido a la vez y en bucle mientras haya contacto.
-6. **Perilla = volumen** de los sonidos tranquilos.
-7. **Switch = on/off**.
-8. **LEDs de retroalimentación.** Se enciende el LED del recorrido tocado, o los cuatro si se toca República.
-
-## Reglas del instrumento
-
-- **Un solo sonido a la vez.** El instrumento no mezcla audios.
-- **La perilla solo baja los sonidos tranquilos.** Con los ruidosos no tiene efecto, como tampoco puede bajar la ciudad quien viaja en ella.
-- **El silencio es el estado de reposo.** Nada suena sin contacto del dedo.
-
-**A manera de resumen:**
-
-1. El instrumento se compone de 4 líneas de cobre que representan el recorrido de cada integrante, con 5 puntos cada una, y un punto general, República.
-2. Hay 21 sonidos pregrabados (4 líneas × 5 puntos + República), en coherencia con el transporte escogido.
-3. Los sonidos se clasifican en **tranquilos** y **ruidosos**.
-4. El dedo toca el cobre y la Raspberry Pi Pico 2 W identifica el punto por su voltaje, gracias a las escaleras de resistencias.
-5. El DFPlayer Mini lee la microSD y reproduce el audio por el parlante, un sonido a la vez y en bucle mientras haya contacto.
-6. **Perilla = volumen** de los sonidos tranquilos.
-7. **Switch = on/off.** Enciende o apaga la máquina.
-8. **LEDs de retroalimentación.** Cada línea tiene un LED que se enciende mientras alguien toca uno de sus puntos. Un LED verde indica que todo funciona bien y uno rojo indica un error.
 
 ---
 
@@ -116,15 +72,55 @@ Con esto, el proyecto busca responder: ¿cómo se habita y se experimenta el son
 
 ---
 
+# Descripción técnica del proyecto
+
+Te escucho sonar Santiago es un sampler físico tangible que permite recorrer acústicamente cuatro trayectos en los medios de transporte más comunes para les estudiantes universitaries (metro, micro, colectivo y bicicleta). Los cuatro parten desde la casa de cada integrante del grupo en la ciudad de Santiago de Chile y llegan al mismo lugar: el barrio universitario, específicamente la Universidad Diego Portales (República). Son cuatro caminos distintos que llegan a un mismo punto.
+
+## ¿Cómo funciona este mapa sonoro?
+
+El instrumento es un mapa abstraído de Santiago de Chile hecho de cobre, con 4 líneas que representan el trayecto de cada integrante (metro, micro, colectivo y bicicleta). Cada línea tiene 5 puntos de contacto, y cada punto tiene un sonido grabado de ese tramo del viaje. Las cuatro líneas llegan a un punto general, **República**, que tiene su propia grabación. En total son 21 sonidos pregrabados, guardados en una tarjeta microSD.
+
+**Todos los sonidos se activan solamente cuando se pone el dedo sobre el cobre.** Si nadie toca el mapa, el instrumento permanece en silencio.
+
+| LED de 5 mm: LEDs blancas para los recorridos, más dos LEDs verdes para sensores | 6 | $100 | [MechatronicStore](https://www.mechatronicstore.cl/led-alto-brillo-5mm-colores/) |
+
+## Paso a paso
+
+1. **Encender.** Al mover el switch a ON, la Raspberry Pi Pico 2 W prepara los dos sensores MPR121 y el DFPlayer Mini. El audio queda detenido y los LEDs apagados.
+2. **Tocar.** La persona toca con el dedo un punto de cobre, ya sea de una línea o el punto República.
+3. **Detectar el punto.** Cada punto de cobre está conectado a un electrodo de un sensor táctil capacitivo MPR121. Funciona como la pantalla táctil de un celular: el cuerpo de la persona cambia la carga eléctrica del cobre, y el sensor detecta ese cambio. Cada MPR121 tiene 12 electrodos, y usamos dos módulos (24 electrodos, de los cuales ocupamos 21). Los módulos se conectan a la Pico por I²C, cada uno en su propio bus, y le informan qué electrodos están siendo tocados. Cada electrodo corresponde a una pista. La sensibilidad se ajusta con dos umbrales en el código: 60 para detectar el toque y 20 para detectar que se soltó.
+4. **Reproducir.** La Pico identifica la pista (1 a 21) y le ordena al módulo DFPlayer Mini reproducirla. El DFPlayer lee el audio desde la microSD y lo reproduce por el parlante. Se enciende el LED del recorrido tocado y, al tocar República, se encienden los cuatro.
+5. **Mantener, deslizar o soltar.** Mientras el dedo siga en el punto, el sonido se repite en bucle. Si se desliza el dedo a otro punto, el sonido cambia. Al soltar todos los puntos, el audio se detiene y vuelve el silencio.
+6. **Varios puntos a la vez.** Si se tocan dos o más puntos, suena el último que se tocó. Si se suelta, vuelve el más reciente de los que siguen tocados.
+7. **Volumen.** La perilla regula el volumen de los sonidos tranquilos. Los sonidos clasificados como ruidosos y República tienen un volumen fijo que la perilla no modifica.
+
+## Reglas del instrumento
+
+- **Un solo sonido a la vez.** El instrumento no mezcla audios. Si se tocan varios puntos, suena el último tocado.
+- **La perilla solo baja los sonidos tranquilos.** Con los ruidosos no tiene efecto, como tampoco puede bajar la ciudad quien viaja en ella.
+- **El silencio es el estado de reposo.** Nada suena sin contacto del dedo.
+
+**A manera de resumen:**
+
+1. El instrumento se compone de 4 líneas de cobre que representan el recorrido de cada integrante, con 5 puntos cada una, y un punto general, República.
+2. Hay 21 sonidos pregrabados (4 líneas × 5 puntos + República), en coherencia con el transporte escogido.
+3. Los sonidos se clasifican en **tranquilos** y **ruidosos**.
+4. El cobre transmite el tacto del dedo a dos sensores capacitivos MPR121, que le informan a la Raspberry Pi Pico 2 W qué punto se está tocando.
+5. El DFPlayer Mini lee la microSD y reproduce el audio por el parlante, un sonido a la vez y en bucle mientras haya contacto.
+6. **Perilla = volumen** de los sonidos tranquilos.
+7. **Switch = on/off**.
+8. **LEDs de retroalimentación.** Se enciende el LED del recorrido tocado, o los cuatro si se toca República.
+---
+
 
 ## Registro sonoro
 
 Cada integrante grabó su recorrido casa-universidad en un medio de transporte distinto:
 
-1. Metro (Fran): Línea 1 y 5, Maipú - República
-2. Micro (Nico): E03 y 210, La Florida - República
-3. Colectivo (Tomás): Cerro Navia - República
-4. Bicicleta (Santi): San Miguel - República.............
+1. Metro (Fran): Línea 1 y 5, Maipú - República.
+2. Micro (Nico): E03 y 210, La Florida - República.
+3. Colectivo (Tomás): Cerro Navia - República.
+4. Bicicleta (Santi): San Miguel - República.
 
 **República** es el punto de llegada común de los cuatro recorridos y tiene una grabación propia.
 
@@ -134,13 +130,16 @@ Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general R
 
 | Sonido    | Metro     | Micro | Colectivo | Bicicleta |
 | -------- | --------- | ----- | --------- | --------- |
-| Sonido 1 | perro | pájaros | sonidos de las llaves | Reja de la casa al cerrarse para salir |
-| Sonido 2 | torniquete | tintineo micro | hola se paga | La cadena de la bicicleta al pedalear |
-| Sonido 3 | inicio metro | "permiso"s | radio sonando | La respiración agitada |
-| Sonido 4 | vendedores <br> ambulantes | cantante micro <br> (en su defecto, <br> alguien predicando) | direccionales sonando | Tomar agua |
-| Sonido 5 | Estación Central | sonido motor micro (ayuda) | se sube un pasajero | Los autos en la avenida |
+| Sonido 1 | Motor moto y perros. | Pájaros cantando. |Hola se paga.| Pájaros en la mañana antes de salir de casa.  |
+| Sonido 2 | Hombre insultos. | Pagar y saludar. | Personas gritando al colectivo para subirse.  | Canto del señor en el semáforo. |
+| Sonido 3 | Pelea señoras y guardias. | Persona predicando. |Persona saludando y subiéndose al colectivo.  | El viento de la velocidad.|
+| Sonido 4 | Audio retraso del metro. | Ruido micro al andar. | Motor y personas hablando.| La avenida.|
+| Sonido 5 | Poco espacio y coche de guagua. | Bajar y dar las gracias. | Persona molesta y sirena.| El taco intolerante de república. |
 
-**Punto general, República** 
+|República||
+|-|-|
+|Punto general.| Punto general. Mix de audios: Bomberos, torniquetes, personas hablando duro, vendedores, etc. 
+
 
 ## Retroalimentación para el usuario
 
@@ -218,31 +217,31 @@ Y por último, con las manos laboriosas de fran y nico, se hizo realidad nuestra
 
 ## Clasificación de los sonidos
 
-Clasificación hecha por el grupo (ver la sección de justicia acústica). La pista es el número del archivo en la microSD. Los sonidos ruidosos y República tienen un volumen fijo (17 de 30). En los demás, la perilla regula el volumen.
+Clasificación hecha por el grupo (ver la sección de justicia acústica en la descripción conceptual del proyecto). La pista de la tabla es el número del archivo en la microSD, los cuales van desde el 0001 hasta el 0021. Los sonidos clasificados como ruido tienen un volumen fijo. Los sonidos clasificados como tranquilos se puede regular su volumen con la perilla. 
 
 | Pista | Recorrido | Punto | Sonido | Clasificación | Volumen |
 | :---: | --- | :---: | --- | --- | --- |
-| 1 | Micro | 1 | pájaros | Tranquilo | Perilla |
-| 2 | Micro | 2 | tintineo micro | Tranquilo | Perilla |
-| 3 | Micro | 3 | "permiso"s | Tranquilo | Perilla |
-| 4 | Micro | 4 | cantante micro (en su defecto, alguien predicando) | Ruidoso | Fijo (17/30) |
-| 5 | Micro | 5 | sonido motor micro | Ruidoso | Fijo (17/30) |
-| 6 | Bicicleta | 1 | reja de la casa al cerrarse para salir | Tranquilo | Perilla |
-| 7 | Bicicleta | 2 | cadena de la bicicleta al pedalear | Tranquilo | Perilla |
-| 8 | Bicicleta | 3 | respiración agitada | Tranquilo | Perilla |
-| 9 | Bicicleta | 4 | tomar agua | Tranquilo | Perilla |
-| 10 | Bicicleta | 5 | autos en la avenida | Ruidoso | Fijo (17/30) |
-| 11 | Metro | 1 | perro | Ruidoso | Fijo (17/30) |
-| 12 | Metro | 2 | torniquete | Tranquilo | Perilla |
-| 13 | Metro | 3 | inicio metro | Tranquilo | Perilla |
-| 14 | Metro | 4 | vendedores ambulantes | Ruidoso | Fijo (17/30) |
-| 15 | Metro | 5 | Estación Central | Ruidoso | Fijo (17/30) |
-| 16 | Colectivo | 1 | sonidos de las llaves | Tranquilo | Perilla |
-| 17 | Colectivo | 2 | hola se paga | Tranquilo | Perilla |
-| 18 | Colectivo | 3 | radio sonando | Tranquilo | Perilla |
-| 19 | Colectivo | 4 | direccionales sonando | Ruidoso | Fijo (17/30) |
-| 20 | Colectivo | 5 | se sube un pasajero | Tranquilo | Perilla |
-| 21 | General | República | por definir | Por definir | Fijo (17/30) |
+| 0001 | Micro | 1 | pájaros | Tranquilo | Perilla |
+| 0002 | Micro | 2 | tintineo micro | Tranquilo | Perilla |
+| 0003 | Micro | 3 | "permiso"s | Tranquilo | Perilla |
+| 0004 | Micro | 4 | cantante micro (en su defecto, alguien predicando) | Ruidoso | Fijo (17/30) |
+| 0005 | Micro | 5 | sonido motor micro | Ruidoso | Fijo (17/30) |
+| 0006 | Bicicleta | 6 | reja de la casa al cerrarse para salir | Tranquilo | Perilla |
+| 0007 | Bicicleta | 7 | cadena de la bicicleta al pedalear | Tranquilo | Perilla |
+| 0008 | Bicicleta | 8 | respiración agitada | Tranquilo | Perilla |
+| 0009 | Bicicleta | 9 | tomar agua | Tranquilo | Perilla |
+| 00010 | Bicicleta | 10 | autos en la avenida | Ruidoso | Fijo (17/30) |
+| 0011 | Metro | 11 | perro | Ruidoso | Fijo (17/30) |
+| 0012 | Metro | 12 | torniquete | Tranquilo | Perilla |
+| 0013 | Metro | 13 | inicio metro | Tranquilo | Perilla |
+| 0014 | Metro | 14 | vendedores ambulantes | Ruidoso | Fijo (17/30) |
+| 0015 | Metro | 15 | Estación Central | Ruidoso | Fijo (17/30) |
+| 0016 | Colectivo | 16 | sonidos de las llaves | Tranquilo | Perilla |
+| 0017 | Colectivo | 17 | hola se paga | Tranquilo | Perilla |
+| 0018 | Colectivo | 18 | radio sonando | Tranquilo | Perilla |
+| 0019 | Colectivo | 19 | direccionales sonando | Ruidoso | Fijo (17/30) |
+| 0020 | Colectivo | 20 | se sube un pasajero | Tranquilo | Perilla |
+| 0021 | General | 21 (República) | por definir | Por definir | Fijo (17/30) |
 
 ---
 
