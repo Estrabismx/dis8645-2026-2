@@ -240,8 +240,6 @@ Nos referenciamos de la consola nintendo switch ya que es es fácil de entender,
 
 [Wikipedia - Oregon Trail](https://es.wikipedia.org/wiki/Oregon_Trail_(videojuego))
 
-[Steam - Scanner Sombre](://store.steampowered.com/app/475190/Scanner_Sombre/?l=spanish)
-
 [izotope - What is Panning in Music?](https://izotope.com/community/blog/what-is-panning-in-music) 
 
 
