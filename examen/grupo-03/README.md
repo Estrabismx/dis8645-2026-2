@@ -324,11 +324,6 @@ Proceso de diseño de carcasa:
 5. Render final:
 ![render carcasa](./imagenes/carcasa-render.png)
 
-6. Resultados:
-![carcasa 1](./imagenes/resultado-1.png)
-![carcasa 2](./imagenes/resultado-2.png)
-![folleto](./imagenes/resultado-3.png)
-
 ### Experiencia de usuario
 
 ### BOM: Lista de materiales
@@ -351,14 +346,69 @@ Proceso de diseño de carcasa:
 
 ### Funcionamiento código
 #### Audios
+El principal desafío fue definir una estandarización de los audios para no tener problemas con el almacenamiento de la Raspberry. Así, dejamos dos audios cortos por cada especie para que varíen entre ellos y no se escuche monótono, y con la IA se limpió los sonidos de fondo y se normalizaron en volumen entre ellos.
+
+Todos mantienen las siguientes características técnicas:
+| Característica | Especificación |
+| :--- | :--- |
+| Formato | `.wav` |
+| Duración | Máximo 5 segundos por especie |
+| Frecuencia de muestreo | 22.050 Hz |
+| Profundidad de bits | 16 bits |
+| Canales | Mono |
+| Edición | Eliminar silencios innecesarios |
+| Volumen | Normalizado, sin saturación |
+| Nombre de archivo | Nombre del animal en minúsculas, sin espacios ni tildes |
+```
 
 #### Código
 
+Estructura:
+
+```
+codigo/
+├── main.cpp
+  └── amplificador.h + amplificador.cpp
+  └── boton.h + boton.cpp
+  └── audios_pcm.h
+  └── audios.h + audios.cpp
+  └── categorias.h
+  └── multiplexor.h + multiplexor.cpp        
+  └── potenciometros.h + potenciometros.cpp
+  └── temporalidad.h + temporalidad.cpp       
+```
+
+Funcionamiento:
+
+| Archivo | Función |
+|---|---|
+| `multiplexor.h / .cpp` | Permite leer los diez potenciómetros utilizando una sola entrada analógica de la Raspberry Pi. Selecciona los canales del multiplexor y promedia las lecturas para reducir el ruido de la señal. |
+| `potenciometros.h / .cpp` | Interpreta las lecturas analógicas y las convierte en valores de selección de especie, probabilidad, temporalidad y volumen. También establece los rangos de calibración y el sentido de giro de las perillas. |
+| `boton.h / .cpp` | Detecta las pulsaciones del botón de encendido y apagado. Incorpora un sistema de antirrebote para evitar que una pulsación genere múltiples cambios de estado. |
+| `temporalidad.h / .cpp` | Contiene las matrices temporales de las doce especies desarrolladas a partir de sus tendencias poblacionales. Convierte los índices de presencia en BPM y calcula los intervalos entre sorteos. |
+| `audios.h / .cpp` | Organiza las 24 grabaciones según categoría, especie y variante. Permite acceder a las muestras, nombres y duraciones de los audios. |
+| `audios_pcm.h` | Almacena las 24 grabaciones como datos digitales PCM de 16 bits a 22.050 Hz, permitiendo reproducirlas directamente desde la memoria de la Raspberry Pi. |
+| `amplificador.h / .cpp` | Configura la comunicación I2S con el amplificador MAX98357A y administra el envío de las muestras de audio al parlante. |
+| `categorias.h` | Define e identifica las cuatro categorías animales para mantener una organización común entre las distintas bibliotecas. |
+| `main.cpp`| Integra todas las bibliotecas y coordina el funcionamiento de la máquina. Administra los sorteos de probabilidad, los tempos independientes, la elección aleatoria de las grabaciones, la superposición de sonidos y el monitor serial. |
+
+#### Uso de IA
+
 ### Resultados
+
+6. Resultados:
+![carcasa 1](./imagenes/resultado-1.png)
+![carcasa 2](./imagenes/resultado-2.png)
+![folleto](./imagenes/resultado-3.png)
 
 # Conclusiones
 ## Aprendizajes
+El mayor aprendizaje fue definir desde un inicio una división de tareas equitativa que pudiera gestionar distintas partes del proyecto, como lo fue el marco teórico e investigación necesaria, el desarrollo del código, el diseño de carcasa y armado de hardware, lo que nos permitió darle mayor energía a estas áreas y que todas funcionaran e hicieran sentido, manteniendo siempre la comunicación para entender cómo influía el trabajo de cada una en la otra, y ayudándonos cuando fue necesario.
+
+También, definimos metas semanales con las cuales debíamos cumplir cada una según su rol, para poder alcanzar nuestros propósitos según el tiempo que teníamos disponible.
+
 ## Dificultades
+Nuestra mayor dificultad fue el armado de la carcasa, pero que pensamos que podrían haber sido mucho más problemas si es que antes no hubieramos hecho prototipos del corte láser e impresiones. Tuvimos que ajustar detalles de diseño y volver a grabar en láser la madera porque no consideramos los tamaños de la estructura de los bordes, también arreglar tamaños de la perilla para que calzara bien con el potenciómetro.
 
 
 ## Bibliografía
