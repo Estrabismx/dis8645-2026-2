@@ -23,114 +23,29 @@ Nos interesa descubrir cuánto podemos seguir reconociendo de un sonido después
 
 Cada composición se forma a partir de distintos sonidos, por lo que cada resultado tiene características propias. Incluso cuando se utilizan los mismos parámetros de edición, los sonidos y las combinaciones que se generan entre ellos dan lugar a una composición diferente e irrepetible, debido a su origen.
 
-### 
+### Modificación de sonidos 
+
+Para saber como modificar nustros sonidos hicimos un analisis de referentes de musica como de tecnicas que
+
+#### Terminología
+
+**Sonido:** antes de ser grabado
+
+**Audio:** cuando ya fue grabado y está en modo edición
+
+**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios
+
+**Mezcla:** todo el conjunto de audios guardados sonando
+
 
 ### Referentes 
 
-### Brian Eno
+#### Pierre Schaeffer 
 
-Brian Eno y Música Ambiental
-
-Los experimentos de Brian Eno con loops de cinta se remontan hasta el álbum colaborativo de 1973 (No Pussyfooting), con Robert Fripp, guitarrista de King Crimson. Para la grabación de (No Pussyfooting), Eno empleó un experimento temprano de bucle de cinta sonido-a-sonido, en el que conectaba la guitarra de Robert Fripp a dos gravadoras que luego se reintroducían entre sí.
-
-Las melodías de guitarra de Fripp se grababan y luego rebotaban entre las dos máquinas de cinta, creando largos y desvanecidos retardos que se acumulaban hasta crear un paisaje sonoro denso. La duración del retardo se controlaba por la distancia física entre las dos máquinas.
-
-https://www.youtube.com/watch?v=BLISCdzW4y8
-
-### The Disintegration Loops  William Basinski
-
-The Disintegration Loops es una obra del compositor estadounidense William Basinski publicada a partir de 2002.
-
-Basinski recuperó antiguas grabaciones musicales que había realizado en cintas magnéticas durante los años ochenta. Al intentar digitalizarlas en 2001, descubrió que las cintas se estaban deteriorando con cada reproducción: las partículas magnéticas se desprendían progresivamente, provocando pérdidas y alteraciones en el sonido.
-
-### The Avalanches
-
-El grupo recopila fragmentos de distintas fuentes sonoras: discos antiguos, voces, instrumentos, sonidos de animales y grabaciones ambientales. Luego selecciona pequeños fragmentos, los recorta, modifica y combina para construir nuevas composiciones.
-
-En Since I Left You se utilizaron miles de samples, creando una especie de collage sonoro donde grabaciones de distintas épocas y procedencias se relacionan para formar una nueva pieza musical.
-
-### [Kaleidoloop](https://forum.critterandguitari.com/t/kaleidoloop-returns/10321)
-
-El Critter & Guitari Kaleidoloop es un sampler y looper portátil diseñado para grabar sonidos, crear bucles con estos y manipularlos en tiempo real. 
-
-Esta fue otra de las máquinas que apenas la vimos nos abrió muchas respuestas como también muchas preguntas. Partiendo desde cómo podría interactuar el usuario con la interfaz, ya sea en el gesto de acercarse a grabar su voz, o incluso abriendo la discusión sobre si el usuario tiende a grabar solo presionando una vez el botón o manteniéndolo presionado.
-
-La disposición de los componentes también nos dio a comprender ciertas importancias, por ejemplo que el micrófono esté extendido físicamente da a entender muy de inmediato que su función principal es grabar. Sin embargo, los botones al ser todos iguales y no tener ningún símbolo que los diferencie uno de otro (viéndolo desde frente) dejan una confusión al usuario al no comprender como se utilizan y tiende a buscar la respuesta en cómo se está reproduciendo el sonido, antes de ver el manual que contiene detrás por ejemplo. 
-
-Otra cosa que rescatamos al estar utilizando este aparato, fue que nos importa mucho que el usuario tenga ambas opciones de reproducir lo que está escuchando desde el mismo objeto o conectarlo a otro dispositivo amplificador.
-
-Además nosotras queremos representar visualmente cómo el sonido se va sumando hasta que ya no quede espacio para más audio. El Kaleidoloop muestra qué tan llena está la memoria a través de una lógica de un rango de 1 a 4 parpadeos de un led. Nosotras seguiremos este premisa de representar la capacidad de audios que se van almacenando, pero a través de una pantalla.
-
-<br>
-
-<img src="./imagenes/kaleidoloop.png" alt="" width="50%">
-
-<br>
-
-También desarmamos este aparato para ver el funcionamiento interno y nos dimos cuenta de que utiliza este chip. Algo que nos demuestra que existen otros tipos de controladores que son capaces de realizar cosas similares a las que estamos haciendo con la Raspi.
-
-#### [Circuito Integrado LPC2138FBD64](https://www.y-ic.com/pdf/Freescale-NXP-Semiconductors/LPC2138FBD64.html)
-
-<img src="./imagenes/lpc2138fbd64.jpg" alt="" width="20%">
-
-### [MOOG GRANDMOTHER](https://www.moogmusic.com/synthesizers/grandmother/)
-
-<br>
-
-El Grandmother de Moog, pertenece a una familia de sintetizadores analógicos semimodulares, que quiere decir que tiene 41 puntos de conexión para conectar con otros módulos de sonido, pero que también se puede usar individualmente sin conectar cables.
-Este es uno de nuestros principales referentes porque desde aquí pudimos interactuar de manera tangible para comprender como se modula el sonido a través de los efectos que se aplican a las ondas propias de los osciladores del sintetizador.
-
-Por otra parte, hay varias cosas que al momento de estar utilizando este dispositivo nos hicieron ruido respecto a la accesibilidad y organización de la interfaz, por ejemplo, el hecho de que nos costó demasiado encontrar el volumen general, el cuál estaba en un lugar con poca jerarquía visual y pasaba muy desapercibido al estar contiguo al efecto de reverb y, si bien estaba en la sección de output, habían perillas que parecían ser más importantes que esta.
-
-<img src="./imagenes/grandmother.jpg" alt="" width="50%">
-
-### [Mini Glitch](https://electricmojoguitars.com/products/tkog-mini-glitch)
-
-<br>
-
-Es un pedal que crea un glitch aleatorio en el sonido y sirve también para hacer looping experimental. Funciona capturando una muestra corta de señal y luego la repite, en otras palabras graba por sobre sí mismo y se realiza un feedback. Lo que rescatamos de este pedal es el funcionamiento que tiene: el bucle, el efecto de glitch y por sobre todo que use su propia señal para repetir es una lógica que nuestro proyecto busca al introducir audios sobre otros.
-
-<img src="./imagenes/mini-glitch.png" alt="" width="50%">
-
-<br>
-
-### [NYQUIST - Bit Crush](https://notpedals.com/products/nyquist)
-
-<br>
-
-Este es un pedal de efectos hechos con componentes analógicos. El efecto que produce es como el de pixelar el sonido, haciendo que este pierda nitidez. Nosotras rescatamos el efecto como tal y lo integramos a nuestra sección de edición de audio.
-
-### [OP-1 field](https://teenage.engineering/products/op-1)
-
-<br>
-
-El OP-1 field de Teenage Engineering es un sintetizador, sampler y caja de ritmos portátil que trabaja con la lógica de una grabadora de cinta de 4 pistas. Además, trae micrófono y parlante integrados, por lo que se puede grabar, intervenir y escuchar sin conectar nada más.
-
-Lo que rescatamos de este dispositivo es la grabación por capas, en la que cada nueva toma se suma a las anteriores en la cinta. Es muy parecido a como queremos que los audios se acumulen en nuestro `conjuntoDeAudios`. También nos interesó cómo su pantalla muestra de forma gráfica lo que está pasando con el sonido. A eso se suma que cada perilla tiene un color que se repite en la pantalla, lo que hace evidente qué parámetro se está modificando. Esto nos sirvió para pensar la relación entre nuestros sliders, los LEDs de cada efecto y la visualización de los audios acumulados.
-
-<img src="./imagenes/op-1.png" alt="" width="50%">
-
-<br>
-
-<img src="./imagenes/bit-crusher.webp" alt="" width="50%">
-
-<br>
-
-### [Iam Noise](https://www.instagram.com/i.am_noise/)
-
-Cuenta de instagram dedicada a realizar disitintas intervenciones a cassette, mediante las cuales explora el concepto de ruido, algo fundamental para nuestro trabajo, sumado a la experimentación de distintos formatos
-
-[![](./imagenes/sc26.png)](https://www.instagram.com/p/DfIXCBJxZp6/)
-
-Video que recomendamos
-
-### Mr tape (Modris Skaistkalns)
-
-El trabajo como dj de Modris Skaistkalns se basó en adaptar magnetófonos soviéticos de bobina abierta para mezclar, cortar y hacer scratch como si fueran tornamesas. Esto fue debiddo a su contexto, ya que en Letonia conseeguir vinilos occidentales era bastante complejo por el frío clima político (guerra fría). Esto nos habla de como con menos se puede hacer más y que la innovación viene acompañada de limitaciones
-
-https://www.youtube.com/watch?v=7Xuy0GAsnNQ
+Antes de las herramientas digitales, los sonidos se grababan y manipulaban mediante discos y cintas magnéticas. Con la llegada de las grabadoras de cinta, fue posible cortar fragmentos, unir distintas partes, repetir secciones mediante bucles (loops), cambiar la velocidad de reproducción e invertir el sentido de la cinta. También se podían reproducir varias grabaciones al mismo tiempo para mezclarlas y superponerlas, creando nuevas composiciones a partir de sonidos existentes.
 
 
+#### 
 
 #### Terminología
 
