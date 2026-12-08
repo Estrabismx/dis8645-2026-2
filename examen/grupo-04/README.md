@@ -1,10 +1,10 @@
 # grupo-04
 
-Fecha de entrega: 2026-11-20
+Fecha de entrega: 2026-12-09
 
 ## integrantes
 
-Emilia Contreras / [hazzaily](https://github.com/hazzaily) / Diagrama de flujo, esquemático, documentación.
+Emilia Contreras / [hazzaily](https://github.com/hazzaily) / Diagrama de flujo, esquemático, documentación, carcasa
 
 Kristel Ladrón de Guevara / [kristelagj](https://github.com/kristelagj) / Registro, documentación.
 
