@@ -23,24 +23,14 @@ Nos interesa descubrir cuánto podemos seguir reconociendo de un sonido después
 
 Cada composición se forma a partir de distintos sonidos, por lo que cada resultado tiene características propias. Incluso cuando se utilizan los mismos parámetros de edición, los sonidos y las combinaciones que se generan entre ellos dan lugar a una composición diferente e irrepetible, debido a su origen.
 
-### Modificación de sonidos 
 
-Para saber como modificar nustros sonidos hicimos un analisis de referentes de musica como de tecnicas que
+### Investigación sobre las modificaciones sonoras
 
-#### Terminología
-
-**Sonido:** antes de ser grabado
-
-**Audio:** cuando ya fue grabado y está en modo edición
-
-**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios
-
-**Mezcla:** todo el conjunto de audios guardados sonando
-
-### Referentes 
+Para comprender cómo podemos intervenir y transformar los sonidos en YERETA, realizamos un análisis de referentes musicales y técnicas de manipulación sonora. A partir de esta investigación, identificamos distintas formas de modificar un sonido, desde su grabación hasta su edición, almacenamiento y posterior combinación con otros registros.
 
 
-### Referentes
+
+#### Referentes conceptuales y análisis del sonido
 
 <table>
 <tr>
@@ -126,6 +116,128 @@ Para saber como modificar nustros sonidos hicimos un analisis de referentes de m
 </td>
 </tr>
 </table>
+
+Los seis referentes nos permitieron conocer distintas formas de trabajar con sonidos grabados, desde su manipulación mediante cintas magnéticas y loops hasta la edición, superposición y transformación de registros. Rescatamos especialmente las posibilidades de cortar, repetir, invertir, combinar y modificar sonidos, además de cómo estas técnicas permiten construir nuevas composiciones a partir de grabaciones
+
+#### Referentes técnicos y análisis de dispositivos
+
+<!-- 1. KALEIDOLOOP -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>Kaleidoloop – Critter & Guitari</h3>
+      <p>El Critter & Guitari Kaleidoloop es un sampler y looper portátil diseñado para grabar sonidos, crear bucles con ellos y manipularlos en tiempo real.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>La interacción del usuario con los botones y el micrófono para grabar sonidos.</li>
+        <li>El manual explicativo como apoyo para comprender el funcionamiento de la interfaz.</li>
+        <li>La posibilidad de reproducir el sonido desde el mismo dispositivo o conectarlo a un amplificador.</li>
+        <li>La representación de la capacidad de almacenamiento mediante parpadeos de un LED, que queremos desarrollar visualmente a través de una pantalla.</li>
+      </ul>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/kaleidoloop.png" width="100%">
+    </td>
+  </tr>
+</table>
+
+<!-- 2. MOOG GRANDMOTHER -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>Moog Grandmother</h3>
+      <p>El Grandmother de Moog es un sintetizador analógico semimodular que cuenta con 41 puntos de conexión para vincular distintos módulos de sonido. También puede utilizarse individualmente, sin conectar cables.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>La generación de sonidos mediante osciladores.</li>
+        <li>La modificación del sonido en tiempo real a través de perillas y controles.</li>
+        <li>La organización visual de la interfaz y la jerarquía de los parámetros.</li>
+      </ul>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/grandmother.jpg" width="100%">
+    </td>
+  </tr>
+</table>
+
+<!-- 3. BEHRINGER MODAMP MODULE 1005 -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>Behringer MODAMP MODULE 1005</h3>
+      <p>Es un módulo Eurorack que combina un modulador en anillo (Ring Modulator) y un amplificador controlado por voltaje (VCA). Permite combinar dos señales para generar nuevos sonidos.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>La combinación de dos señales para generar una nueva sonoridad.</li>
+        <li>La transformación del sonido mediante modulación.</li>
+        <li>El uso de perillas para modificar el resultado sonoro.</li>
+        <li>Su relación directa con el efecto Ring Modulator de YERETA.</li>
+      </ul>
+      <p><a href="https://www.importwave.cl/products/behringer-modamp-1005-ring-modulator-vca-modulo-eurorack">Ver producto</a></p>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/behringer-modamp-1005.webp" width="100%">
+    </td>
+  </tr>
+</table>
+
+<!-- 4. NYQUIST BIT CRUSH -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>Nyquist – Bit Crush</h3>
+      <p>Es un pedal de efectos que utiliza componentes analógicos y produce un efecto similar a pixelar el sonido, haciendo que pierda nitidez.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>El efecto Bit Crushing como recurso para modificar la calidad del sonido.</li>
+        <li>La transformación de la textura sonora.</li>
+        <li>Su incorporación en nuestra sección de edición de audio.</li>
+      </ul>
+      <p><a href="https://notpedals.com/products/nyquist">Ver producto</a></p>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/nyquist-bit-crush.jpg" width="100%">
+    </td>
+  </tr>
+</table>
+
+<!-- 5. OP-1 FIELD -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>OP-1 Field – Teenage Engineering</h3>
+      <p>Es un sintetizador, sampler y caja de ritmos portátil que trabaja con la lógica de una grabadora de cinta de cuatro pistas. Incorpora micrófono y parlante para grabar, intervenir y escuchar sonidos.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>La grabación por capas, donde cada nueva toma se suma a las anteriores.</li>
+        <li>La visualización gráfica del sonido en pantalla.</li>
+        <li>La relación entre los colores de las perillas y los parámetros que se muestran en pantalla.</li>
+        <li>La acumulación de audios, similar a nuestro <code>conjuntoDeAudios</code>.</li>
+      </ul>
+      <p><a href="https://teenage.engineering/products/op-1">Ver producto</a></p>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/op-1.jpg" width="100%">
+    </td>
+  </tr>
+</table>
+
+Los referentes técnicos nos permitieron comprender cómo se organizan las interfaces y cómo interactúa el usuario con botones, perillas y pantallas. También exploramos el funcionamiento de distintos efectos y sus posibilidades de modificación. Estos aprendizajes nos ayudaron a definir los controles, la interfaz y la visualización de los procesos.
+
+#### Terminología
+
+**Sonido:** antes de ser grabado.
+
+**Audio:** cuando ya fue grabado y está en modo edición.
+
+**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios.
+
+**Mezcla:** todo el conjunto de audios guardados sonando.
 
 ### Interfaz
 
