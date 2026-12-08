@@ -36,7 +36,7 @@ La idea es poner el foco en ese primer contacto humano, usando la tecnología so
 ## Descripción del proceso de desarrollo
 
 ## Diagramas de flujo
-
+![diagramaexamen](imagenes/diagramaexamen.png)
 ## Bajada de la visualización
 
 La visualización final está compuesta por cuatro figuras, de un color representante del grupo, cada una con su propio color y forma. Ninguna es igual a otra, pero todas componen el proyecto. Esa es la lógica de todo el proyecto, así como un sonido digital y una voz humana forman algo que no podría haber creado por separado, estas cuatro figuras conviven y construyen una visualización.
@@ -124,6 +124,7 @@ se detiene el sonido
 ```
 
 ## Esquemático  
+![esquematicoexamen](imagenes/esquematicoexamen.jpg)
 
 ## Lista de materiales
 (incluir lo conseguido prestado o de laboratorio de interacción digital)
