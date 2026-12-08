@@ -170,7 +170,7 @@ Los números entre paréntesis son los pines físicos de la Pico (1 a 40).
 
 ## Carcasa
 
-Nos referenciamos en consolas antiguas porque están más simplificados para el usuario. No son tan complejas de entender como las actuales, ya que sus botones eran específicos y no requerían combinaciones complejas.
+Nos referenciamos de la consola nintendo switch ya que es es fácil de entender, cada lado cuenta con sus respectivos botones y joystick, además para el usuario le es más facil de maniobrar y usar. 
 
 ---
 
