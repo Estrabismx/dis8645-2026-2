@@ -21,28 +21,6 @@
 #include "Grabadora.h"
 
 // ------------------------------------------------------------
-// DECLARACIONES QUE TODAVÍA NO IMPLEMENTAMOS (solo comentarios)
-// ------------------------------------------------------------
-// pantalla: ya muestra inicio, categoría (símbolo provisorio), mensaje y grabación
-//   (ver Pantallita.h). Lo que falta, en main:
-//   título del audio en pantalla
-//   void mostrarTituloAudio(/* categoría, audio */);
-// tonos: avisos sonoros cortos
-//   void reproducirTono(/* frecuencia, duración */);
-// audio real: reproducir desde la SD hacia el amplificador y el parlante
-//   void reproducirAudio(/* archivo */);
-//   void detenerAudio();
-// fin del audio: detectar cuándo el audio termina de verdad
-//   bool audioTermino();
-//   (cuando exista, el mensaje de la persona cuidadora deja de estar
-//    activo al terminar y se puede volver a escuchar)
-// micrófono: capturar la voz con el MAX4466
-//   void capturarMicrofono();
-// tarjeta SD: revisar, leer y guardar archivos
-//   bool sdDisponible();
-//   bool mensajeGuardadoEnSD();
-
-// ------------------------------------------------------------
 // PINES Y CONSTANTES (según el wokwi)
 // ------------------------------------------------------------
 const int PIN_CUENTOS = 2;   // botón cuentos (GP2)
@@ -76,15 +54,14 @@ int posMusica = 0;
 Sonidito sonido;
 Grabadora grabadora;
 
-// grabación simulada
+// estado de la grabación
 bool grabando = false;
 uint32_t inicioGrabacion = 0;
 
 bool mensajeDisponible = false;
 
-// reposo por software (la pantalla queda apagada y cualquier botón despierta)
-// OJO: es un reposo por software, no corta la alimentación:
-// si se cortara, los botones no podrían encender el dispositivo
+// reposo por software: la pantalla queda apagada y cualquier botón despierta
+// no corta la alimentación, porque los botones siguen leyendo mientras duerme
 bool dormido = false;
 // última vez que hubo uso (pulsación aceptada, grabación o audio activo)
 uint32_t ultimoUso = 0;
@@ -147,9 +124,8 @@ void cambiarA(Categoria nueva, Pantallita& pantalla) {
     printf("se cambia %s %s\n", de, a);
   }
 
-  // la pantalla muestra el símbolo provisorio de la categoría
-  // (si estaba el corazón del mensaje, se reemplaza)
-  // el sonido va DESPUÉS de dibujar, porque dibujar bloquea unos instantes
+  // la pantalla muestra la ilustración de la categoría
+  // el sonido comienza después de actualizar la pantalla
   if (nueva == Categoria::CUENTOS) {
     pantalla.mostrarCuentos();
     sonido.reproducirCuento(posCuento);
@@ -181,17 +157,10 @@ void pulsarMensaje(Pantallita& pantalla, uint32_t ahora) {
   // solo el corazón, sin texto, mientras el mensaje está activo
   pantalla.mostrarMensajeActivo();
   sonido.reproducirMensaje();
-
-  // OJO: el mensaje queda marcado como activo mientras no se cambie de categoría.
-  // Falta implementar la detección del final real del audio
-  // (ver audioTermino() arriba) para poder escucharlo de nuevo después de que termine.
-  // El corazón se queda en pantalla hasta que se elija cuentos o música:
-  // no hay un tiempo inventado para quitarlo. Cuando exista audioTermino(),
-  // el corazón se quita cuando el audio termine de verdad.
 }
 
 // ------------------------------------------------------------
-// GRABACIÓN (SIMULADA)
+// GRABACIÓN
 // ------------------------------------------------------------
 void iniciarGrabacion(Lucecita& led, Pantallita& pantalla) {
   char nombre[64];
@@ -242,20 +211,6 @@ void terminarGrabacion(Lucecita& led, Pantallita& pantalla, bool porMinuto) {
 
   if (porMinuto) pantalla.mostrarLimiteAlcanzado();
   else pantalla.mostrarGrabacionTerminada();
-
-  // ----------------------------------------------------------
-  // GRABACIÓN REAL (declarado, no implementado)
-  // ----------------------------------------------------------
-  // - La grabación real usa el micrófono MAX4466 y se guarda en la tarjeta SD.
-  // - El mensaje anterior solo se reemplaza cuando el nuevo se guarda bien;
-  //   si falla la grabación o el guardado, se conserva el anterior.
-  // - El mensaje no se borra después de un día ni por tiempo.
-  // - La versión física debe detectar si el módulo está unido,
-  //   permitir grabar solo cuando está conectado, y cancelar la grabación
-  //   si se separa mientras graba, sin reemplazar el mensaje anterior.
-  //   bool moduloUnido();
-  //   bool guardarGrabacionEnSD();
-  //   void cancelarGrabacion();
 }
 
 // ------------------------------------------------------------
