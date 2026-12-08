@@ -65,7 +65,7 @@ leyenda: ✅ sí, ❌ no, ? por confirmar.
 | es interactivo | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅  |
 | usa audios pregrabados | ? | ❌ | ✅ | ❌ | ✅ | ? | ✅ | ✅  |
 | usa síntesis de sonido en tiempo real | ? | ❌ | ? | ❌ | ❌ | ? | ❌ | ❌ |
-| usa micrófono | ? | ✅ | ❌ | ❌ | ❌ | ? | ✅ | ? |
+| usa micrófono | ? | ✅ | ❌ | ❌ | ❌ | ? | ✅ | ❌ |
 | usa sensores (distancia, luz, movimiento, etc.) | ? | ❌ | ❌ | ✅ | ✅ | ? | ❌ | ❌ |
 | usa botones o perillas | ? | ✅ | ✅ | ✅ | ✅ | ? | ✅ | ✅ |
 | usa luces o pantallas | ? | ✅ | ❌ | ✅ | ✅ | ? | ✅ | ❌ |
