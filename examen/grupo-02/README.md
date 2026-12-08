@@ -34,7 +34,27 @@ La idea es poner el foco en ese primer contacto humano, usando la tecnología so
 ## Descripción técnica del proyecto
 
 ## Descripción del proceso de desarrollo
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <img src="imagenes/proceso1.jpg" width="100%"><br>
+      <sub>Modelado 3D del proyecto final</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="imagenes/proceso2.jpg" width="100%"><br>
+      <sub>Pruebas de conexiones y código</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="imagenes/proceso3.jpg" width="100%"><br>
+      <sub>Impresión y pruebas de modelado 3D</sub>
+    </td>
+  </tr>
+</table>
 
+<p align="center">
+  <img src="imagenes/foto3dcarcasa.png" width="40%"><br>
+  <sub>Modelado 3D de las piezas finales</sub>
+</p>
 ## Diagramas de flujo
 ![diagramaexamen](imagenes/diagramaexamen.png)
 ## Bajada de la visualización
