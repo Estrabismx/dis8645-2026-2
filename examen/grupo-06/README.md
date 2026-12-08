@@ -96,6 +96,11 @@ Que rescatamos: Objeto pequeño, de madera, con parlante incorporado de 3 W.
 
 https://www.wired.com/2010/11/pocket-piano-a-beautiful-hand-made-circuit-bending-synth/ 
 
+# Proceso
+|   |   |   |   |
+| --- | --- | --- | --- |
+| <img src="/examen/grupo-06/imagenes/03.JPG" alt="03" width="100%"> | <img src="/examen/grupo-06/imagenes/05.JPG" alt="05" width="100%"> | <img src="/examen/grupo-06/imagenes/09.JPG" alt="09" width="100%"> | <img src="/examen/grupo-06/imagenes/18.JPG" alt="18" width="100%"> |
+| <img src="/examen/grupo-06/imagenes/21.JPG" alt="21" width="100%"> | <img src="/examen/grupo-06/imagenes/23.JPG" alt="23" width="100%"> | <img src="/examen/grupo-06/imagenes/24.JPG" alt="24" width="100%"> |   |
 ## Bibliografía referentes
 
 
