@@ -152,21 +152,35 @@ Con respecto al audio, Con respecto al audio, será paneo estéreo que es coloca
 
 ## Bill of Materials (BOM)
 
-| N.º | Componente | Cantidad | Precio (CLP) | Enlace |
-|:---:|---|:---:|---:|---|
-| 1 | Raspberry Pi Pico W con pines soldados (hacia abajo) | 1 | $11.290 | [Comprar](https://raspberrypi.cl/products/raspberry-pi-pico-w-con-conexion-wifi) |
-| 3 | Audífonos estéreo con jack 3,5 mm | 1 | $2.200 | [Comprar](https://www.instagram.com/impresiondigitalryr/)  |
-| 4 | Botones pulsadores | 2 | $500 | [Comprar](https://afel.cl/products/kit-boton-tactil-6x6x5-interruptor-5-unidades) |
-| 5 | Interruptor deslizante (dip switch) | 1 | $300 | [Comprar](https://www.mechatronicstore.cl/mini-switch-interruptor-proto-3-pin/?attribute_tamano=5.7x19.8mm&gad_source=1&gad_campaignid=22963321414&gbraid=0AAAAAqH0PVPTVAN6fsocfXnAEohDuLlhg&gclid=Cj0KCQiA2frXBhC_ARIsAPTFcdMu42zb8HK8XkSLshWaRKeFXZTj4N4wuSPT2Hx-EFNbEUKIZeBDWowaAt3vEALw_wcB) |
-| 6 | Potenciómetro 100 kΩ | 1 | $500 | [Comprar](https://afel.cl/products/potenciometro-10k-ohm) |
-| 7 | Sensor giroscopio MPU6050 (GY-521) | 2 | $4.000 | [Comprar](https://afel.cl/products/sensor-giroscopio-acelerometro-gy-521-mpu6050?variant=45125238915224&country=CL&currency=CLP&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&utm_term=&utm_campaign=@+Smart+Shopping+2&utm_source=adwords&utm_medium=ppc&hsa_acc=1808722794&hsa_cam=19569174895&hsa_grp=&hsa_ad=&hsa_src=x&hsa_tgt=&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=19560974580&gbraid=0AAAAADBMsFRk1PsXMSeyznFKAyCuN4hvy&gclid=Cj0KCQiA2frXBhC_ARIsAPTFcdPDwm8yk8GtXc9UsI5vPKAeW25GfOHtz_r5iiWCksDefua17uIzdc0aAh9LEALw_wcB) |
-| 8 | LCD 2004 (20x4) con módulo I2C | 1 | $7.853 | [Comprar](https://www.mercadolibre.cl/modulo-lcd-20x4-con-interfaz-2004-para-display/p/MLC2035293542) |
-| 9 | Conversor de nivel lógico (traductor) I2C 5V a 3.3V | 1 | $2.000 | [Comprar](https://afel.cl/products/conversor-de-nivel-logico-i2c-5v-a-3-3v?srsltid=AYCX9vJUmmicTz9JrkdNi7dlYMKtfUp1EhtzUKM3RpkZJUr4pLrNj4Cg) |
-| 12 | Regulador de voltaje (boost) a 5 V, ajustado a 5 V | 1 | $1.490 | [Comprar](https://www.mechatronicstore.cl/convertidor-dc-dc-step-up-mt3608-2a-regulable-boost/?gad_source=1&gad_campaignid=22963321414&gbraid=0AAAAAqH0PVPTVAN6fsocfXnAEohDuLlhg&gclid=Cj0KCQiA2frXBhC_ARIsAPTFcdPPmZqqtpm79VzlI_cAvMVh0R7eOpORpOEZA6IM7ZCAg5Pc-ZisR5waAuDeEALw_wcB) |
-| 14 | Cables Dupont | 1 | $2.000 | [Comprar](https://afel.cl/products/pack-60-cables-de-conexion) |
-| 15 | Cable micro-USB de datos | 1 | - | - |
-| 16 | Cable USB-C (cargar la batería por el TP4056) | 1 | - | - |
-| 17 | Soldador, estaño y cables finos | 1 | - | - |
+
+## Materiales – Grupo 04
+
+| Material | Cantidad | Precio unitario | Proveedor | Enlace |
+|---|---:|---:|---|---|
+| Raspberry Pi Pico 2W | 1 | $14.990 | MCI Electronics | [Ver producto](https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/) |
+| Cable micro USB | 1 | $2.190 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/cable-micro-usb-de-datos/) |
+| Kit 25 Botones Pulsadores | 1 | $2.390 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/kit-25-botones-pulsadores-switch-4-pines-con-tapas-de-colores-12x12mm-para-arduino/) |
+| Potenciómetro 100k | 4 | $490 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/potenciometro-rotacional-10k/?attribute_resistencia=100K) |
+| Cables Dupont (pack 60) | 1 | $2.500 | Afel | [Ver producto](https://afel.cl/products/pack-60-cables-de-conexion) |
+| Mini Switch Interruptor | 2 | $290 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/mini-switch-interruptor-proto-3-pin/) |
+| LCD 2004 con módulo I2C | 1 | $7.500 | Afel | [Ver producto](https://afel.cl/products/pantalla-2004-azul-con-interfaz-i2c) |
+| Conversor de nivel lógico I2C | 1 | $2.990 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/modulo-transductor-de-voltaje-bidireccional-8-bit-txs0108e-convertidor-de-nivel-logico/) |
+| Giroscopio MPU6050 (GY-521) | 3 | $4.000 | Afel | [Ver producto](https://afel.cl/products/sensor-giroscopio-acelerometro-gy-521-mpu6050) |
+| Regulador boost MT3608 | 1 | $1.490 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/convertidor-dc-dc-step-up-mt3608-2a-regulable-boost/) |
+| Cable USB-C | 1 | $2.190 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/cable-usb-tipo-c-a-usb-tipo-a-1mt/) |
+| Audífonos jack 3,5 mm | 2 | $1.500 | Afel | [Ver producto](https://afel.cl/products/modulo-interfaz-jack-audio) |
+| Soldador, estaño y cables finos | 1 | $0 | UDP | - |
+| Módulo DFPlayer - Mini MP3 Player | 2 | $0 | UDP | - |
+| Tarjeta SD 2GB | 2 | $0 | - | - |
+| Tabla perforada PCB | 2 | $0 | - | - |
+| Filamento PLA Azul Transparente | 1 | $9.990 | Todotoner | [Ver producto](https://www.todotoner.cl/impresoras/impresoras-3d/filamentos/pla-1kg-azul-transparente-todotoner) |
+| Resistencia 1k | 10 | $0 | - | - |
+| Impresión 3D | 1 | - | UDP | - |
+
+### Total
+
+**$53.780**
+
 
 ---
 
