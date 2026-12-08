@@ -326,29 +326,614 @@ Proceso de diseño de carcasa:
 
 ### Experiencia de usuario
 
+```mermaid
+flowchart TB
+subgraph FAUNA["SELECCIÓN DE ESPECIES"]
+  direction TB
+      AN["ANFIBIOS<br>1. Sapo de Atacama · Norte<br>2. Ranita de Los Queules · Centro<br>3. Ranita de Darwin · Sur"]
+      AV["AVES<br>1. Picaflor de Arica · Norte<br>2. Becacina pintada · Centro<br>3. Perdiz austral · Sur"]
+      IN["INSECTOS<br>1. Abejorro nativo · Norte<br>2. Madre de la culebra · Centro<br>3. Abeja negra · Sur"]
+      MA["MAMÍFEROS<br>1. Chinchilla · Norte<br>2. Chungungo · Centro<br>3. Zorro chilote · Sur"]
+end
+subgraph PROB["PROBABILIDAD DE APARICIÓN"]
+  direction TB
+      P1["Anfibios<br>Menor ↔ Mayor"]
+      P2["Aves<br>Menor ↔ Mayor"]
+      P3["Insectos<br>Menor ↔ Mayor"]
+      P4["Mamíferos<br>Menor ↔ Mayor"]
+end
+subgraph GENERAL["AJUSTES GENERALES"]
+  direction LR
+      T[Maneja el paso del tiempo a través de las variables de cada especie]
+      V["VOLUMEN<br>Menor ↔ Mayor"]
+end
+  A(["Inicio"]) --> B["Encender máquina"]
+  B --> C["Comienza el paisaje sonoro"]
+  C --> D["Manipulación libre de los controles"] & F{"¿Apagar máquina?"}
+  D --> AN & AV & IN & MA & P1 & P2 & P3 & P4 & T & V
+  AN --> E["La máquina reproduce los sonidos según los controles seleccionados"]
+  AV --> E
+  IN --> E
+  MA --> E
+  P1 --> E
+  P2 --> E
+  P3 --> E
+  P4 --> E
+  T --> E
+  V --> E
+  E --> C
+  F -- No --> D
+  F -- Sí --> G["Presionar botón de apagado"]
+  G --> H(["Fin"])
+
+
+
+
+  style A fill:#C8E6C9
+  style B fill:#f8ffe6
+  style C fill:#f8ffe6
+  style D fill:#FFF9C4
+  style F fill:#FFF9C4
+  style E fill:#f8ffe6
+  style G fill:#f8ffe6
+  style H fill:#C8E6C9
+  style FAUNA fill:#C8E6C9,stroke:#28253D
+  style GENERAL fill:#f8ffe6,stroke:#000000
+  style PROB stroke:#000000
+```
+
 ### BOM: Lista de materiales
 
-| Componente | Especificación | Cantidad | Precio (CLP) | Dónde comprar | 
-|---|---|---:|---:|---|
-| Multiplexor I2C | Módulo Multiplexor CD74HC4067 (16 canales) | 1 | $2.000 | [Afel](https://afel.cl/products/modulo-multiplexor-cd74hc4067?_pos=1&_sid=10698f577&_ss=r) |
-| Parlante | 8 Ω – 1 W | 1 | $3.290 | [Mechatronic Store](https://www.mechatronicstore.cl/altavoz-8-ohm-1w/) |
-| Amplificador | MAX98357A – I2S Class-D Mono Amplifier | 1 | $1.114 | [AliExpress](https://es.aliexpress.com/item/1005007629020891.html?invitationCode=NmNJM3JLWWZZS1FMUFFMQmtCMGZzc1ViQXIxOG1yRmxHY3ZrcTc2TzFsU2VQemFTZUJrNWVWT0s1MU1hdTAyWg&srcSns=sns_Copy&spreadType=socialShare&social_params=22243417448&bizType=ProductDetail&spreadCode=NmNJM3JLWWZZS1FMUFFMQmtCMGZzc1ViQXIxOG1yRmxHY3ZrcTc2TzFsU2VQemFTZUJrNWVWT0s1MU1hdTAyWg&aff_fcid=b2fb14cd2e1c4e359da75f150cac31ce-1795048981407-09999-_mOqQo0f&tt=MG&aff_fsk=_mOqQo0f&aff_platform=default&sk=_mOqQo0f&aff_trace_key=b2fb14cd2e1c4e359da75f150cac31ce-1795048981407-09999-_mOqQo0f&shareId=22243417448&businessType=ProductDetail&platform=AE&terminal_id=a4e6610a1d834a91a02e63493c836ef4&afSmartRedirect=y) |
-| Potenciómetro | B100K – 100 kΩ | 10 | $500 | [Afel](https://afel.cl/products/potenciometro-100k-ohm?_pos=7&_sid=9e0d7b4a3&_ss=r) |
-| Cable Dupont | Emisor-receptor (pack 20 u.) | 1 pack | $1.000 | [Afel](https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra?_pos=10&_sid=aaf1449e0&_ss=r) |
-| Cable Dupont | Receptor-receptor (pack 20 u.) | 1 pack | $1.000 | [Afel](https://afel.cl/products/pack-20-cables-de-conexion-hembra-hembra?_pos=9&_sid=aaf1449e0&_ss=r) |
-| Cable Dupont | Emisor-emisor (pack 20 u.) | 1 pack | $1.000 | [Afel](https://afel.cl/products/pack-20-cables-de-conexion-macho-macho?_pos=8&_sid=3f3b26861&_ss=r) |
-| Botón | Táctil 12 × 12 × 7,3 mm | 1 | $100 | [Afel](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor?_pos=1&_sid=699a10ff2&_ss=r) |
-| Módulo micro SD | Lector de tarjeta micro SD | 1 | $2.500 | [Afel](https://afel.cl/products/lector-micro-sd?variant=45125228363928&country=CL&currency=CLP&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&utm_term=&utm_campaign=@+Smart+Shopping&utm_source=adwords&utm_medium=ppc&hsa_acc=1808722794&hsa_cam=18405560573&hsa_grp=&hsa_ad=&hsa_src=x&hsa_tgt=&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=17613659948&gbraid=0AAAAADBMsFTN_gh9R6uq0a2pF9xf_kgnV&gclid=Cj0KCQiAtvXXBhC2ARIsAJc8SUSguyj6IVfNbUJedOtDKN_4iNUrlwUZ9uejr6jYonCG1e7MDeGT9PIaAifsEALw_wcB) |
-| Raspberry Pi Pico 2 W | Microcontrolador RP2350 – Wi-Fi / Bluetooth | 1 | $16.990 | [Mechatronic Store](https://www.mechatronicstore.cl/raspberry-pi-pico-2-w-raspberry-pi-rp2350-chip/?srsltid=AYCX9vLHVZO-tqr38lJI7R4GWZtZJnGg0Fjlj3rPMl8QFogm7r1N2Y4Z) |
+| Ítem | Material / componente | Proveedor | Cantidad | Precio unitario | Precio total | Estado | Link de compra |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| 1 | Raspberry Pi Pico 2W | MCI Electronics | 1 | $14.990 | $14.990 | Prestada | [Comprar](https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/) |
+| 2 | Cable micro USB | Mechatronic Store | 1 | $2.190 | $2.190 | Propia | [Comprar](https://www.mechatronicstore.cl/cable-micro-usb-de-datos/) |
+| 3 | Protoboard | Mechatronic Store | 1 | $3.790 | $3.790 | Propia | [Comprar](https://www.mechatronicstore.cl/breadboard-830-puntos-mb102/) |
+| 4 | Potenciómetro B100K | Afel | 10 | $500 | $4.500 | Comprado | [Comprar](https://afel.cl/products/potenciometro-100k-ohm) |
+| 5 | Parlante | Afel | 1 | $3.000 | $3.000 | Propia | [Comprar](https://afel.cl/products/mini-parlante-altavoz-de-3w) |
+| 6 | Botón pulsador | Afel | 1 | $100 | $100 | Comprado | [Comprar](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) |
+| 7 | Multiplexor CD74HC4067 | Afel | 1 | $2.000 | $2.000 | Comprado | [Comprar](https://afel.cl/products/modulo-multiplexor-cd74hc4067) |
+| 8 | Cables Dupont macho-macho | Afel | 1 pack | $1.000 | $1.000 | Comprado | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-macho) |
+| 9 | Cables Dupont macho-hembra | Afel | 1 pack | $1.000 | $1.000 | Comprado | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra) |
+| 10 | Cables Dupont hembra-hembra | Afel | 1 pack | $1.000 | $1.000 | Comprado | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-hembra-hembra) |
+| 11 | Amplificador MAX98357A (I2S) | Mercado Libre | 1 | $1.114 | $1.114 | Comprado | [Comprar](https://listado.mercadolibre.cl/max98357a) |
+| 12 | Filamento PLA Cherry | Todotoner | 1 | $10.990 | $10.990 | Comprado | [Comprar](https://www.todotoner.cl/) |
+| 13 | Filamento PLA Verde | Todotoner | 1 | $13.890 | $13.890 | Comprado | [Comprar](https://www.todotoner.cl/impresoras/impresoras-3d/filamentos/pla-mate-esun-verde-1kg?source_impresee=9xt5tay9hwe7zu2ey8anu25ieu) |
+| 14 | Resistencia 10 kΩ | Mechatronic Store | 1 | $100 | $100 | Propia | [Comprar](https://www.mechatronicstore.cl/resistencia/) |
+| 15 | Plancha terciado 3 mm | Imperial | 1 | $9.310 | $9.310 | Comprado | [Comprar](https://www.imperial.cl/terciados/terciado-eucaliptus-rosado-3mm-144x220mt/product/104758) |
+| 16 | Tornillo M3 con tuerca | Sodimac | 4 packs | $1.290 | $5.160 | Comprado | [Comprar](https://www.sodimac.cl/sodimac-cl/articulo/112740533/Perno-cabeza-boton-M3-x-8-mm-c-tuerca-pavonado-negro-4u/112740535) |
+
+
 
 ### Esquemático
+
 ![esquemático](./imagenes/esquematico.png)
 
+```mermaid
+flowchart TB
+subgraph ENTRADAS["1. ENTRADAS Y CONTROLES"]
+      A1["Potenciómetro de especies<br>Anfibios"]
+      A2["Potenciómetro de especies<br>Aves"]
+      A3["Potenciómetro de especies<br>Insectos"]
+      A4["Potenciómetro de especies<br>Mamíferos"]
+      B1["Potenciómetro de probabilidad<br>Anfibios"]
+      B2["Potenciómetro de probabilidad<br>Aves"]
+      B3["Potenciómetro de probabilidad<br>Insectos"]
+      B4["Potenciómetro de probabilidad<br>Mamíferos"]
+      C1["Potenciómetro de tempo/tiempo"]
+      C2["Potenciómetro de volumen"]
+      D["Botón de encendido y apagado"]
+end
+subgraph CONTROL["2. UNIDAD DE CONTROL"]
+      E["Multiplexor CD74HC4067<br>Canales C0–C9"]
+      F["Raspberry Pi Pico 2 W<br>Procesamiento del código"]
+end
+subgraph AUDIO["3. SALIDA DE AUDIO"]
+      G["Amplificador MAX98357A"]
+      H["Parlante 8 Ω"]
+end
+  A1 -- Señal analógica --> E
+  A2 -- Señal analógica --> E
+  A3 -- Señal analógica --> E
+  A4 -- Señal analógica --> E
+  B1 -- Señal analógica --> E
+  B2 -- Señal analógica --> E
+  B3 -- Señal analógica --> E
+  B4 -- Señal analógica --> E
+  C1 -- Señal analógica --> E
+  C2 -- Señal analógica --> E
+  E -- SIG: señal analógica --> F
+  F -- S0, S1, S2 y S3:<br>selección de canales --> E
+  D -- Señal digital --> F
+  F -- Audio digital I2S<br>BCLK, LRC y DIN --> G
+  G -- Señal de audio amplificada --> H
+
+
+
+
+   A1:::input
+   A2:::input
+   A3:::input
+   A4:::input
+   B1:::input
+   B2:::input
+   B3:::input
+   B4:::input
+   C1:::input
+   C2:::input
+   D:::input
+   E:::control
+   F:::control
+   G:::output
+   H:::output
+  classDef input fill:#F8FFE6,stroke:#A2B77A,color:#333
+  classDef control fill:#DCEBFA,stroke:#719AC4,color:#243B55
+  classDef output fill:#FCE4EC,stroke:#C8879D,color:#49303A
+  style G fill:#F8FFE6,stroke:#A2B77A
+  style H fill:#F8FFE6,stroke:#A2B77A
+  style ENTRADAS fill:#DCEBFA,stroke:#719AC4
+  style AUDIO fill:#FFF9C4,stroke:#A2B77A
+```
+
 ### Funcionamiento código
+#### Pseudocógido
+```cpp
+//////////////////////////////////////////
+// DATOS
+//////////////////////////////////////////
+
+categorias = [mamiferos, aves, anfibios, insectos]
+especiesPorCategoria = 3
+audiosPorEspecie = 2
+
+especies[mamiferos] = [chinchilla, chungungo, zorroChilote]
+especies[aves] = [picaflorArica, becacinaPintada, perdizAustral]
+especies[anfibios] = [sapoAtacama, ranitaQueules, ranitaDarwin]
+especies[insectos] = [abejorroNativo, madreCulebra, abejaNegra]
+
+// Cada especie cuenta con dos grabaciones diferentes.
+audios[categoria][especie][grabacion]
+
+// Matrices de presencia según las tendencias poblacionales.
+// Cada especie tiene cinco valores propios.
+matrizTemporal[categoria][especie] = [indice0, indice25,
+                                      indice50, indice75, indice100]
+
+posicionesTemporales = [0, 25, 50, 75, 100]
+
+
+//////////////////////////////////////////
+// ESTADO GENERAL
+//////////////////////////////////////////
+
+maquinaEncendida = verdadero
+temporalidadActual = 0
+volumenActual = 0
+
+// Estado independiente de cada categoría.
+
+para cada categoria en categorias:
+
+    especieActual[categoria] = ninguna
+    probabilidadActual[categoria] = 0
+    indicePresencia[categoria] = 0
+    tempoActual[categoria] = 0
+    tiempoProximoPaso[categoria] = 0
+    sonidoActivo[categoria] = ninguno
+
+
+//////////////////////////////////////////
+// PROGRAMA PRINCIPAL
+//////////////////////////////////////////
+
+inicio:
+
+    iniciarMultiplexor()
+    iniciarPotenciometros()
+    iniciarBoton()
+    iniciarAmplificador()
+    cargarAudios()
+
+    revisarControles()
+
+    repetir siempre:
+
+        si botonEncendidoPresionado():
+
+            si maquinaEncendida:
+                apagarMaquina()
+
+            sino:
+                encenderMaquina()
+
+        si maquinaEncendida:
+
+            revisarTemporalidad()
+            revisarVolumen()
+
+            para cada categoria en categorias:
+
+                revisarEspecie(categoria)
+                revisarProbabilidad(categoria)
+                actualizarSonido(categoria)
+
+                si tiempoActual() >= tiempoProximoPaso[categoria]:
+
+                    darPaso(categoria)
+
+                    tiempoProximoPaso[categoria] =
+                        tiempoActual() +
+                        duracionDePaso(tempoActual[categoria])
+
+            mezclarSonidos()
+            aplicarVolumen()
+            enviarAudioAlAmplificador()
+
+        sino:
+
+            enviarSilencioAlAmplificador()
+
+
+//////////////////////////////////////////
+// ENCENDIDO Y APAGADO
+//////////////////////////////////////////
+
+funcion encenderMaquina():
+
+    maquinaEncendida = verdadero
+
+    revisarControles()
+
+    para cada categoria en categorias:
+
+        tiempoProximoPaso[categoria] = tiempoActual()
+
+    mostrarEnConsola("Maquina encendida")
+
+
+funcion apagarMaquina():
+
+    maquinaEncendida = falso
+    quedarEnReposo()
+
+    mostrarEnConsola("Maquina apagada")
+
+
+funcion quedarEnReposo():
+
+    para cada categoria en categorias:
+
+        detenerSonido(categoria)
+
+    enviarSilencioAlAmplificador()
+
+
+//////////////////////////////////////////
+// PULSOS INDEPENDIENTES
+//////////////////////////////////////////
+
+// Cada categoría tiene su propio reloj.
+// El tempo depende de la tendencia poblacional
+// de la especie seleccionada.
+
+funcion darPaso(categoria):
+
+    si especieActual[categoria] es ninguna:
+
+        retornar
+
+    // Evito que una especie se superponga consigo misma.
+
+    si estaSonando(categoria):
+
+        retornar
+
+    // Realizo un sorteo según la probabilidad
+    // definida por el usuario para esa categoría.
+
+    si probabilidadActual[categoria] > 0:
+
+        azar = numeroAleatorio(0, 99)
+
+        si azar < probabilidadActual[categoria]:
+
+            lanzarSonido(categoria)
+
+
+//////////////////////////////////////////
+// REPRODUCCION DE AUDIOS
+//////////////////////////////////////////
+
+funcion lanzarSonido(categoria):
+
+    si no estaSonando(categoria):
+
+        especie = especieActual[categoria]
+
+        // Elijo al azar una de las dos grabaciones.
+        // No existe una alternancia obligatoria.
+
+        grabacion = numeroAleatorio(1, 2)
+
+        reproducir(audios[categoria][especie][grabacion])
+
+
+funcion actualizarSonido(categoria):
+
+    si terminoElAudio(categoria):
+
+        sonidoActivo[categoria] = ninguno
+
+
+//////////////////////////////////////////
+// LECTURA DE CONTROLES
+//////////////////////////////////////////
+
+funcion revisarControles():
+
+    revisarTemporalidad()
+    revisarVolumen()
+
+    para cada categoria en categorias:
+
+        revisarEspecie(categoria)
+        revisarProbabilidad(categoria)
+        calcularTempo(categoria)
+
+
+//////////////////////////////////////////
+// SELECCION DE ESPECIES
+//////////////////////////////////////////
+
+funcion revisarEspecie(categoria):
+
+    posicion = leerPerillaEspecie(categoria)
+
+    // Invierto la lectura para que coincida
+    // con el sentido visual de la carcasa.
+
+    posicion = 4095 - posicion
+
+    nuevaEspecie = convertirAEspecie(posicion)
+
+    si nuevaEspecie es distinta de especieActual[categoria]:
+
+        detenerSonido(categoria)
+
+        especieActual[categoria] = nuevaEspecie
+
+        calcularTempo(categoria)
+
+        mostrarEnConsola(categoria, nuevaEspecie)
+
+
+//////////////////////////////////////////
+// CALIBRACION DE ESPECIES
+//////////////////////////////////////////
+
+funcion convertirAEspecie(posicion):
+
+    // EDITAR ESTOS VALORES PARA CALZAR LAS ESPECIES
+    // CON LAS MARCAS VISUALES DE LA CARCASA.
+
+    limiteEspecie1 = 1366
+    limiteEspecie2 = 2731
+
+    si posicion < limiteEspecie1:
+
+        retornar especie1
+
+    sino si posicion < limiteEspecie2:
+
+        retornar especie2
+
+    sino:
+
+        retornar especie3
+
+
+//////////////////////////////////////////
+// PROBABILIDAD
+//////////////////////////////////////////
+
+// Cada categoría tiene una perilla independiente.
+// La probabilidad determina si ocurre un evento
+// sonoro en cada oportunidad de reproducción.
+
+funcion revisarProbabilidad(categoria):
+
+    posicion = leerPerillaProbabilidad(categoria)
+
+    posicion = 4095 - posicion
+
+    nuevaProbabilidad = convertirRango(posicion,
+                                      0, 4095, 0, 100)
+
+    probabilidadActual[categoria] = nuevaProbabilidad
+
+    si existeCambioRelevante(nuevaProbabilidad):
+
+        mostrarEnConsola(categoria, nuevaProbabilidad)
+
+
+//////////////////////////////////////////
+// TEMPORALIDAD GLOBAL
+//////////////////////////////////////////
+
+// La temporalidad representa el recorrido
+// desde el pasado hasta el presente.
+
+// Cada especie responde de manera diferente
+// según su propia tendencia poblacional.
+
+funcion revisarTemporalidad():
+
+    posicion = leerPerillaTemporalidad()
+
+    posicion = 4095 - posicion
+
+    porcentaje = convertirRango(posicion,
+                                0, 4095, 0, 100)
+
+    nuevaTemporalidad = obtenerPosicionTemporal(porcentaje)
+
+    si nuevaTemporalidad es distinta de temporalidadActual:
+
+        temporalidadActual = nuevaTemporalidad
+
+        para cada categoria en categorias:
+
+            calcularTempo(categoria)
+
+        mostrarEnConsola(temporalidadActual)
+
+
+//////////////////////////////////////////
+// POSICIONES TEMPORALES
+//////////////////////////////////////////
+
+// Divido el recorrido de la perilla en cinco zonas.
+// Cada posición física tiene una respuesta temporal.
+// No existen interpolaciones entre los valores
+// de las matrices.
+
+funcion obtenerPosicionTemporal(porcentaje):
+
+    si porcentaje <= 12:
+
+        retornar 0
+
+    sino si porcentaje <= 37:
+
+        retornar 25
+
+    sino si porcentaje <= 62:
+
+        retornar 50
+
+    sino si porcentaje <= 87:
+
+        retornar 75
+
+    sino:
+
+        retornar 100
+
+
+//////////////////////////////////////////
+// CALCULO DEL TEMPO
+//////////////////////////////////////////
+
+funcion calcularTempo(categoria):
+
+    especie = especieActual[categoria]
+
+    si especie es ninguna:
+
+        retornar
+
+    // Consulto la matriz de tendencia poblacional
+    // de la especie en la posición temporal actual.
+
+    indicePresencia[categoria] =
+        consultarMatriz(categoria, especie, temporalidadActual)
+
+    // Convierto el índice de presencia en BPM.
+
+    tempoActual[categoria] =
+        indicePresencia[categoria] * 0.6
+
+    actualizarIntervaloSinReiniciarReloj(categoria)
+
+    mostrarEnConsola(especie,
+                     indicePresencia[categoria],
+                     tempoActual[categoria])
+
+
+funcion duracionDePaso(tempo):
+
+    si tempo <= 0:
+
+        retornar infinito
+
+    retornar 60000 / tempo
+
+
+//////////////////////////////////////////
+// MEZCLA DE AUDIO
+//////////////////////////////////////////
+
+// Las cuatro categorías pueden sonar simultáneamente.
+// Una especie no puede superponerse consigo misma.
+
+// Mezclo las muestras de los audios que se
+// encuentran reproduciéndose en ese momento.
+
+funcion mezclarSonidos():
+
+    mezcla = silencio
+
+    para cada categoria en categorias:
+
+        si estaSonando(categoria):
+
+            muestra = obtenerMuestraAudio(categoria)
+
+            mezcla = mezcla + muestra
+
+    controlarSaturacion(mezcla)
+
+
+//////////////////////////////////////////
+// VOLUMEN GENERAL
+//////////////////////////////////////////
+
+// La escala visual del volumen ocupa solamente
+// la segunda mitad del recorrido de la perilla.
+
+// La primera mitad permanece en silencio.
+// La segunda mitad aumenta progresivamente
+// desde 0 hasta 100.
+
+funcion revisarVolumen():
+
+    posicion = leerPerillaVolumen()
+
+    posicion = 4095 - posicion
+
+    si posicion <= 2047:
+
+        volumenActual = 0
+
+    sino:
+
+        volumenActual = convertirRango(posicion,
+                                       2048, 4095, 0, 100)
+
+
+funcion aplicarVolumen():
+
+    mezclaFinal = mezcla * (volumenActual / 100)
+
+
+//////////////////////////////////////////
+// SALIDA DE AUDIO
+//////////////////////////////////////////
+
+// Envío la mezcla de los sonidos al amplificador
+// MAX98357A mediante el protocolo I2S.
+
+funcion enviarAudioAlAmplificador():
+
+    enviarMezclaI2S(mezclaFinal)
+
+    reproducirPorParlante()
+```
 #### Audios
 El principal desafío fue definir una estandarización de los audios para no tener problemas con el almacenamiento de la Raspberry. Así, dejamos dos audios cortos por cada especie para que varíen entre ellos y no se escuche monótono, y con la IA se limpió los sonidos de fondo y se normalizaron en volumen entre ellos.
 
 Todos mantienen las siguientes características técnicas:
+
 | Característica | Especificación |
 | :--- | :--- |
 | Formato | `.wav` |
@@ -359,7 +944,6 @@ Todos mantienen las siguientes características técnicas:
 | Edición | Eliminar silencios innecesarios |
 | Volumen | Normalizado, sin saturación |
 | Nombre de archivo | Nombre del animal en minúsculas, sin espacios ni tildes |
-```
 
 #### Código
 
@@ -392,7 +976,73 @@ Funcionamiento:
 | `categorias.h` | Define e identifica las cuatro categorías animales para mantener una organización común entre las distintas bibliotecas. |
 | `main.cpp`| Integra todas las bibliotecas y coordina el funcionamiento de la máquina. Administra los sorteos de probabilidad, los tempos independientes, la elección aleatoria de las grabaciones, la superposición de sonidos y el monitor serial. |
 
+```mermaid
+flowchart TB
+   A(["Inicio"]) --> B["Inicialización de bibliotecas y componentes"]
+   B --> C["Configurar Raspberry Pi Pico 2 W"]
+   C --> D["Configurar multiplexor, ADC, botón y audio"]
+   D --> E["Iniciar sistema de reproducción"]
+   E --> F["Seleccionar canal del multiplexor"]
+   F --> G["Enviar código binario mediante S0, S1, S2 y S3"]
+   G --> H["Leer señal analógica desde SIG"]
+   H --> I["Obtener valor del potenciómetro"]
+   I --> J["Interpretar y convertir el valor"]
+   J --> K["Identificar especie seleccionada"] & L["Obtener probabilidad de aparición"] & M["Obtener valor de tempo/tiempo"] & N["Obtener valor de volumen"]
+   K --> O["Actualizar parámetros de reproducción"]
+   L --> O
+   M --> O
+   N --> O
+   O --> P{"¿Botón encendido?"}
+   P -- No --> Q["Mantener reproducción detenida"]
+   Q --> F
+   P -- Sí --> R["Evaluar probabilidad de aparición"]
+   R --> S{"¿Se reproduce la especie?"}
+   S -- No --> T["Continuar con el ciclo de reproducción"]
+   S -- Sí --> U["Seleccionar archivo de audio de la especie"]
+   U --> V["Procesar audio según tempo y volumen"]
+   V --> W["Enviar señal digital mediante I2S"]
+   W --> X["Amplificar señal de audio"]
+   X --> Y["Reproducir sonido en el parlante"]
+   T --> F
+   Y --> F
+
+
+    A:::start
+    B:::process
+    C:::process
+    D:::process
+    E:::process
+    F:::process
+    G:::process
+    H:::process
+    I:::process
+    J:::process
+    K:::process
+    L:::process
+    M:::process
+    N:::process
+    O:::process
+    P:::decision
+    Q:::process
+    R:::process
+    S:::decision
+    U:::process
+    V:::process
+    W:::audio
+    X:::audio
+    Y:::audio
+   classDef start fill:#C8E6C9,stroke:#638B67,color:#243B27
+   classDef process fill:#F8FFE6,stroke:#A2B77A,color:#333
+   classDef decision fill:#FFF2C6,stroke:#C5A64A,color:#333
+   classDef audio fill:#DCEBFA,stroke:#719AC4,color:#243B55
+   style T fill:#F8FFE6
+   style W fill:#FFE0B2,stroke:#FF6D00
+   style X fill:#FFE0B2,stroke:#FF6D00
+   style Y fill:#FFE0B2,stroke:#FF6D00
+```
+
 #### Uso de IA
+El uso de IA fue crucial para poder
 
 ### Resultados
 
@@ -400,6 +1050,8 @@ Funcionamiento:
 ![carcasa 1](./imagenes/resultado-1.png)
 ![carcasa 2](./imagenes/resultado-2.png)
 ![folleto](./imagenes/resultado-3.png)
+Video
+
 
 # Conclusiones
 ## Aprendizajes
@@ -407,9 +1059,63 @@ El mayor aprendizaje fue definir desde un inicio una división de tareas equitat
 
 También, definimos metas semanales con las cuales debíamos cumplir cada una según su rol, para poder alcanzar nuestros propósitos según el tiempo que teníamos disponible.
 
+## Carta Gantt
+
+| Actividad | 13–15 Nov | 16–22 Nov | 23–29 Nov | 30 Nov–6 Dic | 7–8 Dic |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Investigación y conceptualización** | | | | | |
+| Investigación conceptual | ● | ● | | | |
+| Búsqueda de referentes | ● | ● | | | |
+| Conceptualización de la máquina | ● | ● | | | |
+| Investigación y selección de especies | ● | ● | ● | | |
+| Recopilación de audios | | ● | ● | | ● |
+| Investigación de tendencias poblacionales | | ● | ● | | |
+| Construcción de matrices temporales | | | ● | ● | |
+| Definición de variables sonoras | | ● | ● | | |
+| **Programación** | | | | | |
+| Desarrollo de lógica computacional | | ● | ● | | |
+| Creación de bibliotecas C/C++ | | ● | ● | ● | |
+| Simulación en Wokwi | | ● | ● | | |
+| Migración a Visual Studio Code | | | ● | | |
+| Integración de audios | | | ● | ● | ● |
+| Desarrollo de módulo interactivo HTML | | | ● | ● | |
+| Correcciones y optimización del código | | | ● | ● | ● |
+| **Electrónica** | | | | | |
+| Selección de componentes | | ● | | | |
+| Desarrollo esquemático en KiCad | | ● | ● | | |
+| Compra de componentes | | ● | ● | | |
+| Montaje y conexiones | | | ● | ● | |
+| Pruebas en Raspberry Pi | | | ● | ● | ● |
+| Integración del amplificador | | | ● | ● | |
+| Ajustes y pruebas de funcionamiento | | | | ● | ● |
+| **Diseño y fabricación** | | | | | |
+| Exploración formal de la máquina | | ● | ● | | |
+| Distribución de componentes | | ● | ● | | |
+| Diseño de iconografía | | | ● | ● | |
+| Desarrollo del sistema gráfico | | | ● | ● | |
+| Prototipado en cartón | | | ● | ● | |
+| Modelado 3D | | | ● | ● | |
+| Desarrollo de planos y archivos | | | ● | ● | |
+| Compra de materiales | | | ● | ● | |
+| Corte y grabado láser | | | | ● | |
+| Impresión 3D | | | | ● | ● |
+| Armado y terminaciones | | | | ● | ● |
+| Diseño del folleto | | | | ● | ● |
+| **Documentación y entrega** | | | | | |
+| Marco teórico | ● | ● | ● | ● | |
+| Estado del arte | |  |  | ● | ●| 
+| Documentación del proceso | | ● | ● | ● | ● |
+| Documentación técnica | | | | ● | ● |
+| Registro del uso de IA | | | | ● | ● |
+| Referencias bibliográficas | | | ● | ● | ● |
+| Preparación de presentación final | | | | ● | ● |
+
+**●** Periodo de desarrollo de la actividad.
+
+*Distribución semanal aproximada del proceso de desarrollo.*
+
 ## Dificultades
 Nuestra mayor dificultad fue el armado de la carcasa, pero que pensamos que podrían haber sido mucho más problemas si es que antes no hubieramos hecho prototipos del corte láser e impresiones. Tuvimos que ajustar detalles de diseño y volver a grabar en láser la madera porque no consideramos los tamaños de la estructura de los bordes, también arreglar tamaños de la perilla para que calzara bien con el potenciómetro.
-
 
 ## Bibliografía
 
