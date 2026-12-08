@@ -231,13 +231,13 @@ Los referentes técnicos nos permitieron comprender cómo se organizan las inter
 
 #### Terminología
 
-**Sonido:** antes de ser grabado.
+**Sonido:** Antes de ser grabado.
 
-**Audio:** cuando ya fue grabado y está en modo edición.
+**Audio:** Cuando ya fue grabado y está en modo edición.
 
-**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios.
+**Audio guardado:** Fue editado, o no, y ya está guardado en el conjunto de audios.
 
-**Mezcla:** todo el conjunto de audios guardados sonando.
+**Mezcla:** Todo el conjunto de audios guardados sonando.
 
 ### Interfaz
 
