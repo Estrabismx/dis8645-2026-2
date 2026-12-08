@@ -189,6 +189,7 @@ mientras true hacer;
 FIN MIENTRAS
 ```
 ## Esquemático
+![imagen](imagenes/esquematico.png)
 
 ## Proceso investigativo
 
