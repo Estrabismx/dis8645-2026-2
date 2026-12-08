@@ -1,0 +1,9 @@
+codigo 6 (cambios desde el codigo 5)
+
+Esta versión integra las primeras ilustraciones del dispositivo. Se agregan Ilustraciones.h y los recursos gráficos de cuentos, música y mensaje.
+
+La pantalla inicial muestra a los tres personajes juntos. Luego, cada categoría muestra su propia imagen: el zorrito para cuentos, el pajarito para música y la burbujita con corazón para el mensaje.
+
+Las imágenes se transforman en máscaras binarias para poder dibujarlas desde el código con la pantalla ILI934X, sin cargar archivos PNG durante el funcionamiento. También se mantiene la resolución objetivo de 480 x 320 para la pantalla comprada, aunque Wokwi utiliza una pantalla simulada de menor resolución.
+
+La integración visual queda incorporada al código, pero todavía falta comprobar el encuadre en la pantalla física y probar el firmware completo con los componentes reales.
