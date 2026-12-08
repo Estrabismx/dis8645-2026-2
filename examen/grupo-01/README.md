@@ -6,10 +6,10 @@
 - [23 - Camila Ramírez](https://www.github.com/Estrabismx)
 - [29 - Bianka Vilchez](https://www.github.com/biankavilchez)
 
-## YERETA
+## YARETA
 ### Dispositivo de experimentación sonora
 
-YERETA nace del interés por explorar cómo se puede transformar un sonido a través de la intervención humana y tecnológica. El proyecto busca entender qué características de un sonido se mantienen y cuáles cambian cuando es grabado, editado y combinado con otros registros. A partir de la acumulación y superposición de estos sonidos, el dispositivo permite crear una composición sonora formada por diferentes registros que se relacionan entre sí.
+YARETA nace del interés por explorar cómo se puede transformar un sonido a través de la intervención humana y tecnológica. El proyecto busca entender qué características de un sonido se mantienen y cuáles cambian cuando es grabado, editado y combinado con otros registros. A partir de la acumulación y superposición de estos sonidos, el dispositivo permite crear una composición sonora formada por diferentes registros que se relacionan entre sí.
 
 Esta inquietud se relaciona con las ideas de R. Murray Schafer en ***Nunca vi un sonido***, donde plantea que ***Todo sonido es nuevo** y que ***Ningún sonido puede ser repetido de manera exacta». También señala que «un sonido oído una vez no es lo mismo que un sonido oído dos veces, así como un sonido oído antes no es lo mismo que un sonido oído después*** Esto nos lleva a entender que cada vez que escuchamos un sonido nunca se escuchara de la misma forma debido a su origen. 
 
@@ -17,7 +17,7 @@ Por otra parte, Federico Miyara explica que ***el oído puede analizar los compo
 
 Al poner ambas perspectivas en diálogo surge una tensión: si cada experiencia sonora es diferente, pero somos capaces de reconocer ciertos rasgos de un sonido, ¿qué sucede cuando esos rasgos comienzan a transformarse? ¿Hasta qué punto podemos modificar un sonido antes de que deje de ser reconocible como aquello que le dio origen?
 
-Desde esta reflexión, **YERETA** busca explorar dos ideas:
+Desde esta reflexión, **YARETA** busca explorar dos ideas:
 
 Nos interesa descubrir cuánto podemos seguir reconociendo de un sonido después de modificarlo y combinarlo con otros. Es decir, qué características nos permiten identificar su origen y cuáles pueden cambiar durante el proceso de edición y superposición.
 
