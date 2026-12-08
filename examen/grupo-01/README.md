@@ -6,7 +6,7 @@
 - [23 - Camila Ramírez](https://www.github.com/Estrabismx)
 - [29 - Bianka Vilchez](https://www.github.com/biankavilchez)
 
-## Roles de trabajo
+#### Roles de trabajo
 
 | Sección | Lidera | Apoya | Qué incluye |
 |---|---|---|---|
@@ -21,6 +21,7 @@
 | Documentación | Dayana Pañitrur | Bianka Vilchez | README, diagramas, BOM, horas de trabajo |
 
 ## YARETA
+
 ### Dispositivo de experimentación sonora
 
 YARETA nace del interés por explorar cómo se puede transformar un sonido a través de la intervención humana y tecnológica. El proyecto busca entender qué características de un sonido se mantienen y cuáles cambian cuando es grabado, editado y combinado con otros registros. A partir de la acumulación y superposición de estos sonidos, el dispositivo permite crear una composición sonora formada por diferentes registros que se relacionan entre sí.
@@ -44,7 +45,7 @@ Para comprender cómo podemos intervenir y transformar los sonidos en YERETA, re
 
 
 
-#### Referentes conceptuales y análisis del sonido
+## Referentes conceptuales y análisis del sonido
 
 <table>
 <tr>
@@ -133,7 +134,7 @@ Para comprender cómo podemos intervenir y transformar los sonidos en YERETA, re
 
 Los seis referentes nos permitieron conocer distintas formas de trabajar con sonidos grabados, desde su manipulación mediante cintas magnéticas y loops hasta la edición, superposición y transformación de registros. Rescatamos especialmente las posibilidades de cortar, repetir, invertir, combinar y modificar sonidos, además de cómo estas técnicas permiten construir nuevas composiciones a partir de grabaciones
 
-#### Referentes técnicos y análisis de dispositivos
+### Referentes técnicos y análisis de dispositivos
 
 <!-- 1. KALEIDOLOOP -->
 <table>
@@ -243,7 +244,7 @@ Los seis referentes nos permitieron conocer distintas formas de trabajar con son
 
 Los referentes técnicos nos permitieron comprender cómo se organizan las interfaces y cómo interactúa el usuario con botones, perillas y pantallas. También exploramos el funcionamiento de distintos efectos y sus posibilidades de modificación. A partir de estos referentes, seleccionamos los efectos que consideramos que nos pueden servir.
 
-#### Terminología
+### Terminología
 
 **Sonido:** Antes de ser grabado.
 
@@ -254,9 +255,7 @@ Los referentes técnicos nos permitieron comprender cómo se organizan las inter
 **Mezcla:** Todo el conjunto de audios guardados sonando.
 
 
-### Interfaz 
-
-#### Microcontrolador: Daisy Seed
+## Microcontrolador: Daisy Seed
 
 ![](./imagenes/daisy-pod.jpg)
 
@@ -264,63 +263,51 @@ La Daisy Seed es un microcontrolador especializado en procesamiento de audio dig
 
 Seleccionamos esta plataforma por su capacidad de procesamiento de audio, memoria y posibilidades de programación, que nos permiten trabajar con la grabación, edición, aplicación de efectos y reproducción de sonidos. La utilizamos junto a la Daisy Pod Rev5, que facilita la conexión de controles físicos y componentes necesarios para el funcionamiento del dispositivo.
 
-### BOM
+##  Interfaz 
 
-| # | Item | Cant. | Valor | Link | Imagen |
-| - | -------------------- | ----- | ------- | ---- | ------ |
-| 1 | Raspberry Pi Pico 2W | 01 | $14.990 | <https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/> | <img src="./imagenes/pi-pico-2w.png" alt="" width="100%"> |
-| 2 | Micrófono I2S INMP441 | 01 | $5.890<sup><b>1</b> | <https://www.mechatronicstore.cl/modulo-microfono-i2s-inmp441/> | <img src="./imagenes/microfono.jpg" alt="" width="100%"> |
-| 3 | PCM5102A decodificador DAC | 01 | $1.122<sup><b>2</b> | <https://es.aliexpress.com/item/1005006104038963.html> | ![](./imagenes/pcm.avif) |
-| 4 | Módulo PAM8302 | 01 | $720<sup><b>2</b> | https://es.aliexpress.com/item/1005007274382818.html | ![](./imagenes/amp.avif) |
-| 5 | Pantalla LCD Oled Azul y Amarillo 0,96 | 01 | $4.500 | https://afel.cl/products/pantalla-lcd-oled-azul-y-amarillo-0-96 | ![](./imagenes/pantalla.jpg)
-| 6 | Módulo Multiplexor CD74HC4067 | 02 | $2.000 | https://afel.cl/products/modulo-multiplexor-cd74hc4067 | ![](./imagenes/multi.webp) |
-| 7 | Botones | 12 | $1.500 | https://afel.cl/products/kit-boton-tactil-6x6x5-interruptor-5-unidades | ![](./imagenes/botones.png) |
-| 8 | Potenciometros | 2 | $2.330 | https://es.aliexpress.com/item/1005009244496972.html | ![](./imagenes/potenciometro.png) |
-| 9 | Luces led | 9 | $1.138 |https://es.aliexpress.com/item/1005003144912658.html | ![](./imagenes/led.png) |
-| 10 | Slider | 3 | $1.973 | https://es.aliexpress.com/item/1005010380785910.html | ![](./imagenes/slider.png) |
-| 11 | 74HC595 | 2 | $4.000 | https://afel.cl/products/pack-5-chips-74hc595-shift-registers | ![](./imagenes/registro.png) |
-| 12 | 74HC4051 | 1 | $2.300 | https://www.mechatronicstore.cl/multiplexor-analogico-cjmcu-4051-8-canales/ | ![](./imagenes/multiplexor2.png) |
-| 13 | Lector SD Card | 1 | $1.000 | https://afel.cl/products/modulo-lector-tarjetas-sd | ![](./imagenes/lector.png) |
-| 14 | Parlante | 1 | $3.000 | https://afel.cl/products/mini-parlante-altavoz-de-3w | ![](./imagenes/parlante.png) |
-| 15 | PCB perforada | 4 | $3.153 | https://es.aliexpress.com/item/1005012773468288.html| ![](./imagenes/pcb.png) |
-| 16 | Pin Header 1 x20 | 2 | $500 | https://afel.cl/products/regleta-macho-hembra-pin-header | ![](./imagenes/header.png) |
+Para el desarrollo de la interfaz, tomamos como punto de partida el funcionamiento de la Daisy Pod Rev5, considerando sus capacidades, beneficios y limitaciones. 
 
-
-El dispositivo presenta una interfaz organizada en tres modos principales, cada uno con su propia jerarquía, que se deglosan en dos flujos de operación: 
+El dispositivo presenta una interfaz organizada en tres modos principales, cada uno con su propia jerarquía, que se desglosan en dos flujos de operación: 
 
 1. reproducción
-2. secuencia de grabación, edición y guardado.
+2. secuencia de grabación, edición y guardado
 
+### Flujo 1. Reproducción
 
-| Zona | Elemento | Función |
+| Elemento | Función |
+|---|---|
+| **Parlante** | Canal de salida por donde se reproduce el audio. |
+| **Pantalla** | Visualiza la información de los audios almacenados. |
+| **Botón REPRODUCCIÓN / DETENER** | Permite iniciar o detener la reproducción de los audios registrados. |
+| **Perilla de volumen** | Regula el volumen general de reproducción. |
+
+### Flujo 2. Grabación, edición y guardado
+
+| Etapa | Elemento | Función |
 |---|---|---|
-| **Reproducción** | Parlante | Canal de salida por donde se reproduce el audio. |
-| | Pantalla | Visualiza la información de los audios almacenados. |
-| | Botón reproducción / Detener | Permite iniciar o detener la reproducción de los audios registrados. |
-| | Perilla de volumen | Regula el volumen general de reproducción. |
 | **Grabación** | Micrófono | Medio de entrada por donde se captura el sonido. |
 | | Botón GRABAR | Activa la captura de sonido durante 10 segundos. |
 | | Pantalla | Muestra la cuenta regresiva de grabación. |
 | **Edición** | Perilla Encoder | Permite seleccionar los 8 efectos disponibles. |
-| | 2 perillas  | Permiten modificar los parámetros de los efectos seleccionados. |
-| | Botón Encoder | Guarda las modificaciones que realiza cada efecto. |
-
+| | 2 perillas | Permiten modificar los parámetros de los efectos seleccionados. |
+| | Botón Encoder | Confirma y guarda las modificaciones realizadas en cada efecto. |
+| **Guardado** | Botón GUARDAR | Almacena el audio editado en el conjunto de audios. |
 
 <br>
 
-#### Coreografía
+### Coreografía
 
-##### 01. Encendido del dispositivo
+#### 01. Encendido del dispositivo
 
 - Se enciende el dispositivo al conectarlo a 5V. La pantalla muestra el nombre del proyecto como presentación inicial.
 
-##### 02. Zona de grabación
+#### 02. Zona de grabación
 
 - Presionar una vez el botón grabar para activar el micrófono e iniciar la captura de un nuevo sonido.
 - La pantalla muestra una cuenta regresiva de 6 segundos, durante los cuales el micrófono captura el sonido del entorno.
 - Al finalizar la cuenta regresiva **o** presionar el botón para terminar de grabar, el registro queda almacenado temporalmente y disponible para su posterior edición.
 
-##### 03. zona de edición
+#### 03. zona de edición
 
 - Una vez finalizada la grabación, se habilitan los controles de edición para intervenir el nuevo audio, con este último sonando en bucle.
 - Girar la perilla asociada a los efectos para seleccionar una de las nueve posiciones disponibles, siendo la primera el estado neutro, es decir, sin efecto.
@@ -331,7 +318,7 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 - Una vez finalizada la edición, presionar el botón GUARDAR para almacenar el audio intervenido.
 - El dispositivo incorpora el audio modificado junto con los audios anteriores, dejándolo disponible para su reproducción.
 
-##### 04. Zona de reproducción
+#### 04. Zona de reproducción
 
 - Al pasar a la fase de reproducción la pantalla muestra la información de los registros sonoros almacenados, incluyendo la cantidad de audios y sus representaciones gráficas.
 - Presionar el botón de reproducción para escuchar los audios acumulados.
