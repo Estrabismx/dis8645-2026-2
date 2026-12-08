@@ -11,7 +11,7 @@
 
 YARETA nace del interés por explorar cómo se puede transformar un sonido a través de la intervención humana y tecnológica. El proyecto busca entender qué características de un sonido se mantienen y cuáles cambian cuando es grabado, editado y combinado con otros registros. A partir de la acumulación y superposición de estos sonidos, el dispositivo permite crear una composición sonora formada por diferentes registros que se relacionan entre sí.
 
-Esta inquietud se relaciona con las ideas de R. Murray Schafer en ***Nunca vi un sonido***, donde plantea que ***Todo sonido es nuevo** y que ***Ningún sonido puede ser repetido de manera exacta». También señala que «un sonido oído una vez no es lo mismo que un sonido oído dos veces, así como un sonido oído antes no es lo mismo que un sonido oído después*** Esto nos lleva a entender que cada vez que escuchamos un sonido nunca se escuchara de la misma forma debido a su origen. 
+Esta inquietud se relaciona con las ideas de R. Murray Schafer en ***Nunca vi un sonido***, donde plantea que ***Todo sonido es nuevo*** y que ***Ningún sonido puede ser repetido de manera exacta». También señala que «un sonido oído una vez no es lo mismo que un sonido oído dos veces, así como un sonido oído antes no es lo mismo que un sonido oído después*** Esto nos lleva a entender que cada vez que escuchamos un sonido nunca se escuchara de la misma forma debido a su origen. 
 
 Por otra parte, Federico Miyara explica que ***el oído puede analizar los componentes de un sonido y distinguirlos entre sí, incluso cuando ocurren al mismo tiempo***. También plantea que ****los sonidos nos entregan información sobre el entorno y que sus características influyen en la forma en que interpretamos lo que escuchamos***. Esto permite entender que reconocemos los sonidos tanto por sus características, por la información que obtenemos al escucharlos y por como lo imterpretamos.
 
@@ -37,25 +37,51 @@ Para saber como modificar nustros sonidos hicimos un analisis de referentes de m
 
 **Mezcla:** todo el conjunto de audios guardados sonando
 
-
 ### Referentes 
 
+<div style="display: flex; align-items: center; gap: 24px;">
+
+  <div style="flex: 1;">
+     
 #### Pierre Schaeffer 
 
 Antes de las herramientas digitales, los sonidos se grababan y manipulaban mediante discos y cintas magnéticas. Con la llegada de las grabadoras de cinta, fue posible cortar fragmentos, unir distintas partes, repetir secciones mediante bucles (loops), cambiar la velocidad de reproducción e invertir el sentido de la cinta. También se podían reproducir varias grabaciones al mismo tiempo para mezclarlas y superponerlas, creando nuevas composiciones a partir de sonidos existentes.
 
+  </div>
 
-#### 
+  <div style="flex: 1;">
+    <img src="./imagenes/pierre-schaeffer.jpg" width="100%">
+  </div>
 
-#### Terminología
+</div>
 
-**Sonido:** antes de ser grabado
+#### Brian Eno 
 
-**Audio:** cuando ya fue grabado y está en modo edición
+Los experimentos de Brian Eno con loops de cinta se remontan hasta el álbum colaborativo de 1973 (No Pussyfooting), junto a Robert Fripp, guitarrista de King Crimson. Para la grabación de este álbum, Eno empleó un experimento temprano de bucle de cinta sonido-a-sonido, en el que conectaba la guitarra de Robert Fripp a dos grabadoras que luego se reintroducían entre sí.
 
-**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios
+#### William Basinski: The Disintegration Loops
 
-**Mezcla:** todo el conjunto de audios guardados sonando
+Basinski recuperó antiguas grabaciones musicales que había realizado en cintas magnéticas durante los años ochenta. Al intentar digitalizarlas en 2001, descubrió que las cintas se estaban deteriorando con cada reproducción: las partículas magnéticas se desprendían progresivamente, provocando pérdidas y alteraciones en el sonido.
+
+#### The Avalanches: Since I Left You
+
+El grupo recopila fragmentos de distintas fuentes sonoras: discos antiguos, voces, instrumentos, sonidos de animales y grabaciones ambientales. Luego selecciona pequeños fragmentos, los recorta, modifica y combina para construir nuevas composiciones.
+
+En Since I Left You se utilizaron miles de samples, creando una especie de collage sonoro donde grabaciones de distintas épocas y procedencias se relacionan para formar una nueva pieza musical.
+
+#### Mr Tape: Modris Skaistkalns
+
+El trabajo como DJ de Modris Skaistkalns se basó en adaptar magnetófonos soviéticos de bobina abierta para mezclar, cortar y hacer scratch como si fueran tornamesas. Esto se debió a su contexto, ya que en Letonia conseguir vinilos occidentales era bastante complejo por el frío clima político de la Guerra Fría.
+
+#### Salomé Voegelin: Cassette Album y Curatorial Performances
+
+En Cassette Album, publicado por Flaming Pines, se reúne el trabajo de distintos artistas que crean composiciones a partir de instrucciones o partituras para cinta magnética (tape scores) desarrolladas por Voegelin.
+
+Cada artista interpreta estas instrucciones de manera particular, dando lugar a distintas composiciones sonoras. El proyecto explora las posibilidades de la cinta magnética como medio para grabar, almacenar, repetir y transformar sonidos.
+
+Por otra parte, en sus Curatorial Performances, Voegelin trabaja con la simultaneidad de distintos elementos, como voces, textos, composiciones y sonidos.
+
+
 
 ### Interfaz
 
