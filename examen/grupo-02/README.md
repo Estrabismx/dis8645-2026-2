@@ -33,10 +33,49 @@ La idea es poner el foco en ese primer contacto humano, usando la tecnología so
 
 ## Descripción técnica del proyecto
 
+
 ## Descripción del proceso de desarrollo
+
+Partimos del proyecto 3, que fue nuestro gran avance de propuesta y el primer paso hacia este trabajo final. Desde ahí, el desarrollo tuvo cuatro etapas:
+
+**1. Idea y referentes.** Buscamos referentes y fuimos afinando la propuesta. Durante las clases hicimos lluvias de ideas sobre lo que se podía lograr y las cosas que había que descartar.
+
+**2. Materiales y sonidos.** En la semana de avances nos enfocamos en comprar los materiales y armamos el Excel con la lista. Grabamos notas de guitarra, pero no era lo que queríamos, así que, a partir de lo que nos recomendó Aarón, creamos nuestras propias melodías de piano en GarageBand.
+
+**3. Código, conexiones y carcasa.** Empezamos el código de a poco y probamos las conexiones en protoboard. Al mismo tiempo, diseñamos la carcasa en 3D y la imprimimos para hacer pruebas de ajuste. Cerca del examen tuvimos que conectar el código con los audios, y la voz saturaba el sonido. Lo resolvimos simplificando el micrófono para que solo detecte si hay voz y con qué intensidad.
+
+**3. Visuales en p5.js.** Después de definir el sonido, pasamos a las visuales. En p5.js hicimos una previsualización en el computador con los 4 audios que ya habíamos grabado, uno para cada uno de los 4 botones, para ver cómo se verían las figuras y cómo reaccionaban a las notas.
+
+**4. Integración y documentación.** El domingo 06-12-2026 logramos que todo funcionara junto: conexiones, código y visuales. Los días previos al examen nos enfocamos en terminar el README y las carcasas finales.
+
+En las fotos se ve parte de este proceso: el modelado 3D, las pruebas de conexiones y código, y la impresión de la carcasa.
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <img src="imagenes/proceso1.jpg" width="100%"><br>
+      <sub>Modelado 3D del proyecto final</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="imagenes/proceso2.jpg" width="100%"><br>
+      <sub>Pruebas de conexiones y código</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="imagenes/proceso3.jpg" width="100%"><br>
+      <sub>Impresión y pruebas de modelado 3D</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="imagenes/foto3dcarcasa.png" width="40%"><br>
+  <sub>Modelado 3D de las piezas finales</sub>
+</p>
+
 
 ## Diagramas de flujo
 
+![diagramaexamen](imagenes/diagramaexamen.png)
 ## Bajada de la visualización
 
 La visualización final está compuesta por cuatro figuras, de un color representante del grupo, cada una con su propio color y forma. Ninguna es igual a otra, pero todas componen el proyecto. Esa es la lógica de todo el proyecto, así como un sonido digital y una voz humana forman algo que no podría haber creado por separado, estas cuatro figuras conviven y construyen una visualización.
@@ -124,6 +163,7 @@ se detiene el sonido
 ```
 
 ## Esquemático  
+![esquematicoexamen](imagenes/esquematicoexamen.jpg)
 
 ## Lista de materiales
 (incluir lo conseguido prestado o de laboratorio de interacción digital)
