@@ -50,86 +50,91 @@ Con respecto al audio, Con respecto al audio, será paneo estéreo que es coloca
 
 ## Clases y código del proyecto
 
-| N.º | Clase | Qué hace |
-|:---:|---|---|
-| 1 | **Boton** | Lee cuando lo pulsan y avisa una sola vez por pulsación. Se usa para disparo, inicio/pausa/reanudar y el interruptor dip switch (encendido/apagado). |
-| 2 | **Perilla** | Lee el potenciómetro con el ADC y entrega el volumen de 0 a 100 %. |
-| 3 | **Inclinacion** | Lee el sensor giroscopio: al inclinarlo en el eje X, la nave se mueve hacia ese lado (izquierda o derecha). |
-| 4 | **Pantalla** | Maneja la LCD 2004: vidas, nivel, puntos y las animaciones de inicio, level up y game over. |
-| 5 | **MotorAudio** | Reproduce los 14 sonidos por el canal izquierdo, derecho o ambos, sin bloquear el juego. En el físico los envía por I2S al Pico Audio Pack. |
-| 6 | **Nave** | Guarda el sector, las vidas (máx. 3) y los puntos, y da una vida extra cada 100 puntos. |
-| 7 | **Dificultad** | Lleva el tiempo de juego (sin contar la pausa) y el nivel, que sube cada 15 s. |
-| 8 | **Amenaza** | Es un enemigo o un obstáculo que aparece, se acerca y llega. Solo el enemigo se puede disparar. |
-| 9 | **GestorAmenazas** | Crea amenazas al azar, las actualiza y resuelve el disparo. |
-| 10 | **Juego** | Coordina todo con los estados apagado, espera, jugando, pausa y game over. |
-
----
-
-## Tabla de sonidos (ordenada por frecuencia, de grave a agudo)
-
-Un ser humano con audición sana suele escuchar sonidos en un rango aproximado de 20 Hz a 20.000 Hz (20 kHz).
-
-| Tipo | Frecuencia | N° | Sonido | Significado | Duración | Canal |
-|------|-----------:|:--:|--------|-------------|----------|-------|
-| Grave | 200 ↔ 300 Hz | 8 | Impacto | Tu nave recibió daño | 4 alternancias de 30 ms | Ambos |
-| Grave | 400 → 200 Hz | 11 | Derrota | La partida terminó | 250 ms cada nota | Ambos |
-| Grave | 600 → 200 Hz | 7 | Explosión | Enemigo eliminado | 5 pasos de 40 ms | Sector del enemigo |
-| Grave | 220 Hz | 4 | Ataque | El enemigo atacó | 400 ms | Sector del enemigo |
-| Medio | 300 Hz | 5 | Obstáculo | Asteroide, hay que esquivarlo | 4 pulsos de 60 ms | Sector del obstáculo |
-| Medio | 600 → 400 Hz | 13 | Pausa | Partida pausada o reanudada | 100 ms cada nota | Ambos |
-| Medio | 440 → 660 → 880 Hz | 1 | Inicio | La partida comenzó | 80 ms cada nota | Ambos |
-| Medio | 523 → 659 → 784 → 1047 Hz | 10 | Recompensa | Vida extra o puntos adicionales | 90 ms cada nota | Ambos |
-| Medio | 700 Hz | 9 | Última vida | Te queda una sola vida | 3 pitidos, se repite cada 3 s | Ambos |
-| Agudo | 880 Hz | 2 | Enemigo presente | Hay un enemigo en ese sector | 120 ms | Sector del enemigo |
-| Agudo | 1000 Hz | 12 | Puntaje final | Comunica tu puntaje | 1 pitido por cada 10 puntos | Ambos |
-| Agudo | 1200 Hz | 3 | Enemigo se acerca | El enemigo va a atacar pronto | 2 pitidos de 50 ms con 50 ms de pausa | Sector del enemigo |
-| Muy agudo | 1500 Hz | 6 | Disparo | Tu nave disparó | 30 ms | Sector de tu nave |
-
-
-### Qué significa tener más o menos Hz
-
-| Rango | Cómo suena | Uso en el juego |
-|-------|------------|-----------------|
-| Menos de 250 Hz | Grave, profundo, pesado | Peligro y amenaza: ataque, daño, derrota |
-| 250 a 700 Hz | Medio, neutro | Obstáculos, pausa, avisos de estado |
-| 700 a 1200 Hz | Agudo, claro | Información: enemigo presente, enemigo se acerca |
-| Más de 1200 Hz | Muy agudo, corto | Acciones rápidas: disparo |
-
-- **Más Hz = más agudo**, se asocia con algo pequeño, rápido o informativo.
-- **Menos Hz = más grave**, se asocia con algo pesado o peligroso.
-- **Sonidos que suben** se sienten positivos (inicio, recompensa). **Sonidos que bajan** se sienten como pérdida o final (explosión, derrota).
-- **Pitidos rápidos repetidos** transmiten urgencia.
-- **N°:** número de identificación del sonido en el código y la documentación. No cambia cómo suena.
-- **Límite del hardware:** los parlantes de 0,5 W casi no reproducen por debajo de ~200 Hz.
-
----
-
-## Conexiones
-
-Los números entre paréntesis son los pines físicos de la Pico (1 a 40).
-
-| Componente | Pin del componente | Va conectado a |
+| Clase | Archivos | Qué hace |
 |---|---|---|
-| Botón disparo | Terminal 1 / terminal 2 | GP2 (pin 4) / GND |
-| Botón inicio | Terminal 1 / terminal 2 | GP3 (pin 5) / GND |
-| Interruptor | Dos terminales | En serie con el positivo, entre TP4056 y boost |
-| (Para el interruptor dip switch) | Cable fijo | GP4 (pin 6) a GND |
-| Potenciómetro (volumen) | Extremo 1 / centro / extremo 3 | 3V3 (pin 36) / GP26 (pin 31) / AGND (pin 33) |
-| sensor giroscopio | VCC / GND | 3V3 (pin 36) / GND |
-| sensor giroscopio | SDA / SCL | GP6 (pin 9) / GP7 (pin 10) |
-| Conversor (traductor) protege a la pico de los 5v de la pantalla | LV / HV / GND | 3V3 / 5 V del boost / GND |
-| Conversor (traductor) | LV1 / LV2 | GP6 / GP7 |
-| LCD 2004 | VCC / GND | 5 V del boost / GND |
-| LCD 2004 | SDA / SCL | HV1 / HV2 del convertidor |
-| Pico Audio Pack (salida y amplificador audio estéreo) | Datos / BCK / LRCK | GP9 (pin 12) / GP10 (pin 14) / GP11 (pin 15) |
-| Pico Audio Pack | Mute | GP22 (pin 29), por verificar |
-| Pico Audio Pack | 3V3 / GND | 3V3 (pin 36) / GND, alimentación por verificar |
-| Audífonos | Jack 3,5 mm | Salida de audífonos del Audio Pack (interruptor de ganancia en bajo) |
-| Bateria LiPo | + / − | B+ / B− del TP4056 |
-| Módulo cargador | OUT+ / OUT− | Interruptor, luego boost (IN+ / IN−) |
-| Regulador de voltaje (Boost) (sube el 3,7 V de la Lipo a 5V para LCD | OUT 5 V) | VSYS (pin 39), LCD y convertidor de nivel |
-| Regulador de voltaje (Boost) | GND | GND común de todo |
+| Juego | juego.h, juego.cpp | Coordina la partida. Gestiona el estado de espera, el inicio, la pausa y la derrota, y decide cuándo mostrar mensajes o reproducir sonidos. |
+| Boton | boton.h, boton.cpp | Lee los botones de disparo e inicio/pausa y el mini switch. Filtra el rebote de los contactos para evitar lecturas dobles. |
+| Perilla | perilla.h, perilla.cpp | Lee el potenciómetro y convierte su posición en un valor para ajustar el volumen. |
+| Inclinacion | inclinacion.h, inclinacion.cpp | Lee el sensor MPU6050 y determina si la nave está en el sector izquierdo o derecho según la inclinación. |
+| Pantalla | pantalla.h, pantalla.cpp | Actualiza la LCD con los mensajes del juego, las vidas, el nivel y el puntaje. |
+| MotorAudio | motor_audio.h, motor_audio.cpp | Controla el DFPlayer. Selecciona la pista según el evento y el lado, gestiona el volumen y aplica prioridades entre los efectos. |
+| Nave | nave.h, nave.cpp | Guarda el sector de la nave, las vidas y el puntaje. Aplica el daño y las recompensas de vida extra. |
+| Dificultad | dificultad.h, dificultad.cpp | Lleva el tiempo de partida y ajusta la frecuencia de aparición y la velocidad de acercamiento de los enemigos al subir de nivel. |
+| Amenaza | amenaza.h, amenaza.cpp | Representa a un enemigo individual y controla sus fases de aparición, acercamiento y ataque. |
+| GestorAmenazas | gestor_amenazas.h, gestor_amenazas.cpp | Genera enemigos a la izquierda o a la derecha, actualiza sus fases y comprueba si un disparo acierta a un enemigo en el sector de la nave. |
 
+---
+
+## Conexiones y colores del cableado
+
+| Componente | Terminal | Conectar a | Color |
+|---|---|---|---|
+| **Pico 2 W** | VBUS (40) | Riel de 5 V | Rojo |
+| Pico 2 W | 3V3 OUT (36) | Riel de 3,3 V | Naranjo |
+| Pico 2 W | GND (38) | Riel GND de la protoboard | Negro |
+| Pico 2 W | GP6 (9) | Fila compartida de SDA | Amarillo |
+| Pico 2 W | GP7 (10) | Fila compartida de SCL | Azul |
+| **Botón de disparo** | Un contacto | GP2 (4) | Verde |
+| Botón de disparo | Otro contacto | Riel GND | Negro |
+| **Botón de inicio/pausa** | Un contacto | GP3 (5) | Morado |
+| Botón de inicio/pausa | Otro contacto | Riel GND | Negro |
+| **Mini Switch Proto 3 P** | Centro | GP4 (6) | Blanco |
+| Mini Switch Proto 3 P | Un extremo | Riel GND | Negro |
+| Mini Switch Proto 3 P | Otro extremo | Libre | — |
+| **Perilla de volumen, 100 kΩ** | Un extremo | Riel de 3,3 V | Naranjo |
+| Perilla de volumen | Centro | GP26 (31) | Verde |
+| Perilla de volumen | Otro extremo | Riel GND | Negro |
+| **Sensor MPU6050 (GY-521)** | VCC | Riel de 3,3 V | Naranjo |
+| Sensor MPU6050 | GND | GND de la Pico (23) | Negro |
+| Sensor MPU6050 | SDA | Fila compartida de SDA | Amarillo |
+| Sensor MPU6050 | SCL | Fila compartida de SCL | Azul |
+| **Traductor HW-221** | VA y OE | Riel de 3,3 V | Naranjo |
+| Traductor HW-221 | VB | Riel de 5 V | Rojo |
+| Traductor HW-221 | GND | Riel GND | Negro |
+| Traductor HW-221 | A1 | Fila compartida de SDA | Amarillo |
+| Traductor HW-221 | A2 | Fila compartida de SCL | Azul |
+| Traductor HW-221 | B1 | SDA de la LCD | Amarillo |
+| Traductor HW-221 | B2 | SCL de la LCD | Azul |
+| **Pantalla LCD 2004 I²C** | VCC | Riel de 5 V | Rojo |
+| Pantalla LCD 2004 I²C | GND | Riel GND | Negro |
+| **DFPlayer Mini** | VCC | Riel de 5 V | Rojo |
+| DFPlayer Mini | GND | Riel GND | Negro |
+| DFPlayer Mini | RX | GP8 (11), con una resistencia de 1 kΩ en serie | Morado |
+| DFPlayer Mini | TX | GP9 (12), conexión opcional si TX entrega 3,3 V | Blanco |
+| **Jack estéreo** | TIP | DAC_L del DFPlayer, canal izquierdo | Verde |
+| Jack estéreo | RING1 | DAC_R del DFPlayer, canal derecho | Morado |
+| Jack estéreo | RING2 | Riel GND para audífonos TRRS CTIA | Negro |
+| Jack estéreo | SLEEVE | Libre con audífonos TRRS CTIA | — |
+
+- **Alimentación:** mantener separados los rieles de 5 V y 3,3 V. El corte total de energía se hace con un interruptor de alimentación USB antes de la Pico.
+- **Mini switch:** controla el estado del juego al unir GP4 con GND. Usar el switch en lugar de un puente directo.
+- **Audio:** insertar en el DFPlayer la microSD con las 19 pistas.
+
+---
+
+| Pista | Qué significa en el juego | De dónde se oye |
+|---|---|---|
+| `0001` | Pulsas **Inicio** para comenzar o reanudar la partida. | Ambos oídos |
+| `0002` | Recibes un impacto y pierdes una vida. La partida sigue. | Ambos oídos |
+| `0003` | Te queda una sola vida. | Ambos oídos |
+| `0004` | Recompensa de vida extra al alcanzar un múltiplo de 100 puntos. | Ambos oídos |
+| `0005` | Derrota. Te quedaste sin vidas. | Ambos oídos |
+| `0006` | Puntaje final. Un pitido por cada 10 puntos, hasta 30 pitidos. | Ambos oídos |
+| `0007` | Pones la partida en pausa. | Ambos oídos |
+| `0008` | Subes de nivel. | Ambos oídos |
+| `0009` | Aparece un enemigo. Se oyen pulsos graves espaciados. | Izquierdo |
+| `0010` | Aparece un enemigo. Se oyen pulsos graves espaciados. | Derecho |
+| `0011` | El enemigo se acerca. Los mismos pulsos suenan más rápido. | Izquierdo |
+| `0012` | El enemigo se acerca. Los mismos pulsos suenan más rápido. | Derecho |
+| `0013` | Esquivas un ataque enemigo. | Izquierdo |
+| `0014` | Esquivas un ataque enemigo. | Derecho |
+| `0015` | Pista silenciosa reservada para conservar la numeración. | — |
+| `0016` | Pista silenciosa reservada para conservar la numeración. | — |
+| `0017` | Disparas el láser y fallas. | Izquierdo |
+| `0018` | Disparas el láser y fallas. | Derecho |
+| `0019` | Aciertas. Suena el láser, luego un estallido con una cola grave. | Izquierdo |
+| `0020` | Aciertas. Suena el láser, luego un estallido con una cola grave. | Derecho |
+| `0021` | **Enciendes el juego.** Suena la bienvenida al aparecer «NAVE DE SONIDO», antes de pulsar **Inicio**. | Ambos oídos |
 ---
 
 ## Diagramas de flujo
