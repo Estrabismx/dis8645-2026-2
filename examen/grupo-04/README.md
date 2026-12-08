@@ -6,17 +6,15 @@ Fecha de entrega: 2026-12-09
 
 Emilia Contreras / [hazzaily](https://github.com/hazzaily) / Diagrama de flujo, esquemático, documentación, carcasa
 
-Kristel Ladrón de Guevara / [kristelagj](https://github.com/kristelagj) / Registro, documentación.
+Kristel Ladrón de Guevara / [kristelagj](https://github.com/kristelagj) / Diagrama de flujo, registro, documentación.
 
-Monserrat Paredes / [Monserrat-Paredes](https://github.com/Monserrat-Paredes) / Código, documentación.
+Monserrat Paredes / [Monserrat-Paredes](https://github.com/Monserrat-Paredes) / Código, registro, documentación.
 
 Katalina Riquelme / [riyakatalinaa](https://github.com/riyakatalinaa) / Diagrama de flujo, documentación, carcasa.
 
 ---
 
 ## Importante 
-
-Todas las imágenes y gifs son de nuestra autoría (excepto imagenes de referentes)
 
 Todos los gifs e imágenes se encuentran subidos en la carpeta de "imagenes".
 
@@ -168,9 +166,25 @@ Los números entre paréntesis son los pines físicos de la Pico (1 a 40).
 
 ---
 
-## Carcasa
+## Modelado carcasa
 
 Nos referenciamos de la consola nintendo switch ya que es es fácil de entender, cada lado cuenta con sus respectivos botones y joystick, además para el usuario le es más facil de maniobrar y usar. 
+
+![conexiones carcasa 1](./imagenes/conexiones.jpg)
+
+![conexiones carcasa 2](./imagenes/conexiones-2.jpg)
+
+![interior carcasa](./imagenes/interior-carcasa.jpg)
+
+![grabado botones](./imagenes/grabado-boton.jpg)
+
+![grabado nombre](./imagenes/grabado-nombre.jpg)
+
+---
+
+## Carcasa final 
+
+![]()
 
 ---
 
