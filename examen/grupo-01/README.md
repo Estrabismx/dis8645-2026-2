@@ -1,14 +1,10 @@
 # grupo-01
 
-## YARETA
-
 ## integrantes
 
 - [19 - Dayana Pañitrur](https://www.github.com/dayanapanitrur)
 - [23 - Camila Ramírez](https://www.github.com/Estrabismx)
 - [29 - Bianka Vilchez](https://www.github.com/biankavilchez)
-
-## sobre el proyecto
 
 ## YERETA
 ### Dispositivo de experimentación sonora
