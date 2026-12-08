@@ -23,24 +23,14 @@ Nos interesa descubrir cuánto podemos seguir reconociendo de un sonido después
 
 Cada composición se forma a partir de distintos sonidos, por lo que cada resultado tiene características propias. Incluso cuando se utilizan los mismos parámetros de edición, los sonidos y las combinaciones que se generan entre ellos dan lugar a una composición diferente e irrepetible, debido a su origen.
 
-### Modificación de sonidos 
 
-Para saber como modificar nustros sonidos hicimos un analisis de referentes de musica como de tecnicas que
+### Investigación sobre las modificaciones sonoras
 
-#### Terminología
-
-**Sonido:** antes de ser grabado
-
-**Audio:** cuando ya fue grabado y está en modo edición
-
-**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios
-
-**Mezcla:** todo el conjunto de audios guardados sonando
-
-### Referentes 
+Para comprender cómo podemos intervenir y transformar los sonidos en YERETA, realizamos un análisis de referentes musicales y técnicas de manipulación sonora. A partir de esta investigación, identificamos distintas formas de modificar un sonido, desde su grabación hasta su edición, almacenamiento y posterior combinación con otros registros.
 
 
-### Referentes
+
+#### Referentes conceptuales y análisis del sonido
 
 <table>
 <tr>
@@ -127,6 +117,9 @@ Para saber como modificar nustros sonidos hicimos un analisis de referentes de m
 </tr>
 </table>
 
+Los seis referentes nos permitieron conocer distintas formas de trabajar con sonidos grabados, desde su manipulación mediante cintas magnéticas y loops hasta la edición, superposición y transformación de registros. Rescatamos especialmente las posibilidades de cortar, repetir, invertir, combinar y modificar sonidos, además de cómo estas técnicas permiten construir nuevas composiciones a partir de grabaciones
+
+#### Referentes técnicos y análisis de dispositivos
 
 <!-- 1. KALEIDOLOOP -->
 <table>
@@ -233,6 +226,18 @@ Para saber como modificar nustros sonidos hicimos un analisis de referentes de m
     </td>
   </tr>
 </table>
+
+Los referentes técnicos nos permitieron comprender cómo se organizan las interfaces y cómo interactúa el usuario con botones, perillas y pantallas. También exploramos el funcionamiento de distintos efectos y sus posibilidades de modificación. Estos aprendizajes nos ayudaron a definir los controles, la interfaz y la visualización de los procesos.
+
+#### Terminología
+
+**Sonido:** antes de ser grabado.
+
+**Audio:** cuando ya fue grabado y está en modo edición.
+
+**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios.
+
+**Mezcla:** todo el conjunto de audios guardados sonando.
 
 ### Interfaz
 
