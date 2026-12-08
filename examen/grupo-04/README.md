@@ -242,6 +242,9 @@ Nos referenciamos de la consola nintendo switch ya que es es fácil de entender,
 
 [Steam - Scanner Sombre](://store.steampowered.com/app/475190/Scanner_Sombre/?l=spanish)
 
+[izotope - What is Panning in Music?](https://izotope.com/community/blog/what-is-panning-in-music) 
+
+
 ---
 
 ## Prompts usados
