@@ -28,21 +28,21 @@ Visualizar proyecto: https://wokwi.com/projects/481081755198213121
 
 ## Idea principal
 
-Insano444 se basa en crear un juego donde el usuario debe interactuar con el sistema mediante botones pulsadores y utilizar el sonido como principal medio de comunicación para comprender lo que sucede durante la partida.
+**Insano444** se un juego donde el usuario debe interactuar con el sistema mediante botones pulsadores y utilizar el sonido como principal medio de comunicación para comprender lo que sucede durante la partida.
 
-El juego consiste en controlar una nave espacial que debe sobrevivir a diferentes ataques de enemigos, esquivando obstáculos y eliminando adversarios mediante disparos. A medida que transcurre el tiempo, la dificultad aumenta progresivamente, generando nuevos desafíos que exigen mayor atención y capacidad de reacción. A través de diferentes señales sonoras. El jugador podrá identificar la ubicación de los enemigos, anticipar ataques, reconocer daños en su nave y recibir información sobre su desempeño.
+El juego consiste en controlar una nave espacial que debe sobrevivir a diferentes ataques de enemigos y eliminándolos mediante disparos. A medida que transcurre el tiempo, la dificultad aumenta progresivamente, generando nuevos desafíos que exigen mayor atención y capacidad de reacción. A través de diferentes señales sonoras el jugador podrá identificar la ubicación de los enemigos, anticipar ataques, reconocer daños en su nave y recibir información sobre su desempeño.
 
-El jugador deberá interpretar las señales auditivas para tomar decisiones, desplazarse entre diferentes posiciones y disparar contra los enemigos antes de recibir un ataque.  La partida termina cuando la nave pierde todas sus vidas. El sistema comunica el resultado mediante una secuencia sonora y permite iniciar una nueva partida.
+El jugador deberá interpretar las señales auditivas para tomar decisiones, desplazarse entre diferentes posiciones y disparar contra los enemigos antes de recibir un ataque. La partida termina cuando la nave pierde todas sus vidas. El sistema comunica el resultado mediante una secuencia sonora y permite iniciar una nueva partida.
 
 ## Proceso
 
-A partir de nuestro proyecto 2, nos interesó seguir trabajando en máquinas que interactúan con el usuario además de minimizar el uso de pantallas reduciendo a 1 o menos. Por esta razón, nos guiamos por la línea de la audición, que pasa cuando el ser humano solo debe seguir pasos a través de este sentido además del tacto. 
+A partir de nuestro proyecto 2, una máquina de escribir a través de perillas y botones, nos interesó seguir trabajando en máquinas que interactúan con el usuario, además de minimizar el uso de pantallas reduciéndolas a 1 o menos. Por esta razón, nos guiamos por la línea de la audición, porque **¿Qué pasa cuando el ser humano solo debe seguir pasos a través de este sentido además del tacto?**
 
-Es por esto que como grupo nos limitamos al uso de una sola pantalla la cual entrega información relevante para el jugador (ya sea para saber cuando inicia el juego, cuando está en pausa, instrucciones, cuántas vidas tiene, en qué nivel va, y animaciones), mas no lo ayuda a visualizar de dónde viene el sonido, lo que hace el juego más desafiante.
+Es por esto que como grupo nos limitamos al uso de una sola pantalla, la cual entrega información relevante para el jugador (ya sea para saber cuando inicia el juego, cuando está en pausa, instrucciones, cuántas vidas tiene, en qué nivel va, y animaciones), mas no lo ayuda a visualizar de dónde viene el sonido, lo que hace el juego mucho más desafiante.
 
-Esto nos llevó a reflexionar sobre las obras de Christine Sun Kim y como ella vive en un mundo donde solo le guía la visión y el tacto, pero no la audición, entonces ¿qué pasa si tu no logras ver que hay a tu alrededor pero debes esquivarlo de todas formas? Es por eso que nació este juego, con el fin de llevar al humano a entender cuando se limita un sentido. 
+Esto nos llevó a reflexionar sobre la obra de Christine Sun Kim y cómo ella vive en un mundo donde solo le guía la visión y el tacto, pero no la audición, entonces **¿qué pasa si tu no logras ver que hay a tu alrededor pero debes esquivarlo de todas formas?** Es por eso que nació este juego, con el fin de llevar al humano a entender lo que implica depender de un solo sentido.
 
-Con respecto al audio, Con respecto al audio, será paneo estéreo que es colocar o mover un sonido a cualquier punto del campo estéreo de un sistema de reproducción estéreo.
+Con respecto al audio, utilizamos paneo estéreo, que es colocar o mover un sonido a cualquier punto del campo estéreo de un sistema de reproducción.
 
 ---
 
@@ -138,33 +138,46 @@ Con respecto al audio, Con respecto al audio, será paneo estéreo que es coloca
 
 ## Diagramas de flujo
 
-
+![diagrama de flujo](./imagenes/diagramaDeFlujo-examen-grupo04.jpg)
 
 ---
 
 ## Esquemáticos
 
 
-
 ---
 
 ## Bill of Materials (BOM)
 
-| N.º | Componente | Cantidad | Precio (CLP) | Enlace |
-|:---:|---|:---:|---:|---|
-| 1 | Raspberry Pi Pico W con pines soldados (hacia abajo) | 1 | $11.290 | [Comprar](https://raspberrypi.cl/products/raspberry-pi-pico-w-con-conexion-wifi) |
-| 3 | Audífonos estéreo con jack 3,5 mm | 1 | $2.200 | [Comprar](https://www.instagram.com/impresiondigitalryr/)  |
-| 4 | Botones pulsadores | 2 | $500 | [Comprar](https://afel.cl/products/kit-boton-tactil-6x6x5-interruptor-5-unidades) |
-| 5 | Interruptor deslizante (dip switch) | 1 | $300 | [Comprar](https://www.mechatronicstore.cl/mini-switch-interruptor-proto-3-pin/?attribute_tamano=5.7x19.8mm&gad_source=1&gad_campaignid=22963321414&gbraid=0AAAAAqH0PVPTVAN6fsocfXnAEohDuLlhg&gclid=Cj0KCQiA2frXBhC_ARIsAPTFcdMu42zb8HK8XkSLshWaRKeFXZTj4N4wuSPT2Hx-EFNbEUKIZeBDWowaAt3vEALw_wcB) |
-| 6 | Potenciómetro 100 kΩ | 1 | $500 | [Comprar](https://afel.cl/products/potenciometro-10k-ohm) |
-| 7 | Sensor giroscopio MPU6050 (GY-521) | 2 | $4.000 | [Comprar](https://afel.cl/products/sensor-giroscopio-acelerometro-gy-521-mpu6050?variant=45125238915224&country=CL&currency=CLP&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&utm_term=&utm_campaign=@+Smart+Shopping+2&utm_source=adwords&utm_medium=ppc&hsa_acc=1808722794&hsa_cam=19569174895&hsa_grp=&hsa_ad=&hsa_src=x&hsa_tgt=&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=19560974580&gbraid=0AAAAADBMsFRk1PsXMSeyznFKAyCuN4hvy&gclid=Cj0KCQiA2frXBhC_ARIsAPTFcdPDwm8yk8GtXc9UsI5vPKAeW25GfOHtz_r5iiWCksDefua17uIzdc0aAh9LEALw_wcB) |
-| 8 | LCD 2004 (20x4) con módulo I2C | 1 | $7.853 | [Comprar](https://www.mercadolibre.cl/modulo-lcd-20x4-con-interfaz-2004-para-display/p/MLC2035293542) |
-| 9 | Conversor de nivel lógico (traductor) I2C 5V a 3.3V | 1 | $2.000 | [Comprar](https://afel.cl/products/conversor-de-nivel-logico-i2c-5v-a-3-3v?srsltid=AYCX9vJUmmicTz9JrkdNi7dlYMKtfUp1EhtzUKM3RpkZJUr4pLrNj4Cg) |
-| 12 | Regulador de voltaje (boost) a 5 V, ajustado a 5 V | 1 | $1.490 | [Comprar](https://www.mechatronicstore.cl/convertidor-dc-dc-step-up-mt3608-2a-regulable-boost/?gad_source=1&gad_campaignid=22963321414&gbraid=0AAAAAqH0PVPTVAN6fsocfXnAEohDuLlhg&gclid=Cj0KCQiA2frXBhC_ARIsAPTFcdPPmZqqtpm79VzlI_cAvMVh0R7eOpORpOEZA6IM7ZCAg5Pc-ZisR5waAuDeEALw_wcB) |
-| 14 | Cables Dupont | 1 | $2.000 | [Comprar](https://afel.cl/products/pack-60-cables-de-conexion) |
-| 15 | Cable micro-USB de datos | 1 | - | - |
-| 16 | Cable USB-C (cargar la batería por el TP4056) | 1 | - | - |
-| 17 | Soldador, estaño y cables finos | 1 | - | - |
+
+## Materiales – Grupo 04
+
+| Material | Cantidad | Precio unitario | Proveedor | Enlace |
+|---|---:|---:|---|---|
+| Raspberry Pi Pico 2W | 1 | $14.990 | MCI Electronics | [Ver producto](https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/) |
+| Cable micro USB | 1 | $2.190 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/cable-micro-usb-de-datos/) |
+| Kit 25 Botones Pulsadores | 1 | $2.390 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/kit-25-botones-pulsadores-switch-4-pines-con-tapas-de-colores-12x12mm-para-arduino/) |
+| Potenciómetro 100k | 4 | $490 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/potenciometro-rotacional-10k/?attribute_resistencia=100K) |
+| Cables Dupont (pack 60) | 1 | $2.500 | Afel | [Ver producto](https://afel.cl/products/pack-60-cables-de-conexion) |
+| Mini Switch Interruptor | 2 | $290 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/mini-switch-interruptor-proto-3-pin/) |
+| LCD 2004 con módulo I2C | 1 | $7.500 | Afel | [Ver producto](https://afel.cl/products/pantalla-2004-azul-con-interfaz-i2c) |
+| Conversor de nivel lógico I2C | 1 | $2.990 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/modulo-transductor-de-voltaje-bidireccional-8-bit-txs0108e-convertidor-de-nivel-logico/) |
+| Giroscopio MPU6050 (GY-521) | 3 | $4.000 | Afel | [Ver producto](https://afel.cl/products/sensor-giroscopio-acelerometro-gy-521-mpu6050) |
+| Regulador boost MT3608 | 1 | $1.490 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/convertidor-dc-dc-step-up-mt3608-2a-regulable-boost/) |
+| Cable USB-C | 1 | $2.190 | Mechatronic Store | [Ver producto](https://www.mechatronicstore.cl/cable-usb-tipo-c-a-usb-tipo-a-1mt/) |
+| Audífonos jack 3,5 mm | 2 | $1.500 | Afel | [Ver producto](https://afel.cl/products/modulo-interfaz-jack-audio) |
+| Soldador, estaño y cables finos | 1 | $0 | UDP | - |
+| Módulo DFPlayer - Mini MP3 Player | 2 | $0 | UDP | - |
+| Tarjeta SD 2GB | 2 | $0 | - | - |
+| Tabla perforada PCB | 2 | $0 | - | - |
+| Filamento PLA Azul Transparente | 1 | $9.990 | Todotoner | [Ver producto](https://www.todotoner.cl/impresoras/impresoras-3d/filamentos/pla-1kg-azul-transparente-todotoner) |
+| Resistencia 1k | 10 | $0 | - | - |
+| Impresión 3D | 1 | - | UDP | - |
+
+### Total
+
+**$53.780**
+
 
 ---
 
@@ -192,27 +205,33 @@ Nos referenciamos de la consola nintendo switch ya que es es fácil de entender,
 
 ## Referentes
 
+Desglosamos nuestros referentes en distintas categorías.
+
+ - **Referentes de juego:**
+
  1. **Scanner Sombre:** En él exploras una cueva en completa oscuridad usando un escáner LIDAR portátil y un visor de realidad aumentada que iluminan el entorno con nubes de puntos de colores. Este cuenta con un escáner LIDAR, que dispara puntos que revelan la forma y distancia de los túneles y obstáculos en la oscuridad. En este trabajo nos referenciamos a este juego por el hecho de que físicamente te involucras en el juego, si tu no te mueves o exploras, no sucederá nada o simplemente serás eliminado.
 
- 2. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. Este es el mantra/guía de nuestro juego, ya que deseamos que el usuario solo se guíe o en su mayoría se guíe por el sonido. 
+ 2. **Oregon trail:** Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Nos ayudó de punto de partida para entender juegos que no necesariamente tienen animaciones para ser jugados, si no que solo texto y ahí debes tomar decisiones.
 
- 3. **Oregon trail:** Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Nos ayudó de punto de partida para entender juegos que no necesariamente tienen animaciones para ser jugados, si no que solo texto y ahí debes tomar decisiones. 
+ 3. **Atari 2600 - Atari - 1981 Asteroids:** La idea de juego retro y la simplicidad de ellos, como por ejemplo aquí la meta es disparar y eliminar a la mayoría de enemigos posibles. Gracias a este juego nos basamos en que se tratara nuestro juego y lo simple que eran estos juegos.
 
- 4. **Atari 2600 - Atari - 1981 Asteroids:** La idea de juego retro y la simplicidad de ellos, como por ejemplo aquí la meta es disparar y eliminar a la mayoría de enemigos posibles. Gracias a este juego nos basamos en que se tratara nuestro juego y lo simple que eran estos juegos. 
+ 4. **Bop It:** Por el uso de sólo audio para realizar una acción; su formato pequeño y transportable.
+
+ - **Referentes de carcasa:**
 
  5. **Game Boy Advance:** Simplicidad de estructura mecánica del aparato. Tener los botones justos y necesarios para lograr un objetivo sin demasiada dificultad para comprenderlos.
 
- 6. **Bop It:** Por el uso de sólo audio para realizar una acción; su formato pequeño y transportable.
+ 6. **Control de Wii:** Utiliza el mismo sensor (giroscopio) que utilizaremos; para los juegos que necesitan detectar la posición del control, como mario kart, club penguin, tenis, entre otros.
 
- 7. **Bohemian Rhapsody de Queen y Left and Right de Charlie Puth feat. Jungkook:** Elegimos estos dos referentes por el uso del paneo en ambas melodías, esto se refiere a que parte del audio se escucha como que el audio se moviera de izquierda a derecha o viceversa, que es lo que queremos lograr con el juego.
-    
- 9. **Control de Wii:** Utiliza el mismo sensor (giroscopio) que utilizaremos; para los juegos que necesitan detectar la posición del control, como mario kart, club penguin, tenis, entre otros.
+ - **Referentes de audio:**
 
- 10. **Super mario bros:** Lo utilizamos de referencia para los sonidos al subir de nivel o perder, esto debido a que es bastante reconocible a día de hoy.
+ 7. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. Este es el mantra/guía de nuestro juego, ya que deseamos que el usuario solo se guíe o en su mayoría se guíe por el sonido. 
 
- 11. **Cover de Look What You Made Me Do de Taylor Swift como audio 3D por Officially3D:** Lo escogimos porque es una representación del audio binaural.
+ 8. **Bohemian Rhapsody de Queen y Left and Right de Charlie Puth feat. Jungkook:** Elegimos estos dos referentes por el uso del paneo en ambas melodías, esto se refiere a que parte del audio se escucha como que el audio se moviera de izquierda a derecha o viceversa, que es lo que queremos lograr con el juego.
 
+ 9. **Super mario bros:** Lo utilizamos de referencia para los sonidos al subir de nivel o perder, esto debido a que es bastante reconocible a día de hoy.
 
+ 10. **Cover de Look What You Made Me Do de Taylor Swift como audio 3D por Officially3D:** Lo escogimos porque es una representación del audio binaural.
 
 ---
 
@@ -240,10 +259,11 @@ Nos referenciamos de la consola nintendo switch ya que es es fácil de entender,
 
 [izotope - What is Panning in Music?](https://izotope.com/community/blog/what-is-panning-in-music) 
 
+[ArtForum - El Arte de Christine Sun Kim](https://www.artforum.com/features/christine-sun-kim-mara-mills-whitney-museum-review-1234728306/) 
 
 ---
 
 ## Prompts usados
 
-[Chats con Claude](https://github.com/disenoUDP/dis8645-2026-2-procesos-2/tree/main/00-proyecto-3/grupo-04/codigos/proyecto03_prompt.pdf)
+[Chats con Claude](falta link)
 
