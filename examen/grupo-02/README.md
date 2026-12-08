@@ -124,6 +124,7 @@ se detiene el sonido
 ```
 
 ## Esquemático  
+![esquematicoexamen](imagenes/esquematicoexamen.jpg)
 
 ## Lista de materiales
 (incluir lo conseguido prestado o de laboratorio de interacción digital)
