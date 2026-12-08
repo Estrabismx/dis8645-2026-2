@@ -36,11 +36,11 @@ El jugador deberá interpretar las señales auditivas para tomar decisiones, des
 
 ## Proceso
 
-A partir de nuestro proyecto 2, una máquina de escribir a través de perillas y botones, nos interesó seguir trabajando en máquinas que interactúan con el usuario, además de minimizar el uso de pantallas reduciéndolas a 1 o menos. Por esta razón, nos guiamos por la línea de la audición, ¿Qué pasa cuando el ser humano solo debe seguir pasos a través de este sentido además del tacto.?
+A partir de nuestro proyecto 2, una máquina de escribir a través de perillas y botones, nos interesó seguir trabajando en máquinas que interactúan con el usuario, además de minimizar el uso de pantallas reduciéndolas a 1 o menos. Por esta razón, nos guiamos por la línea de la audición, porque **¿Qué pasa cuando el ser humano solo debe seguir pasos a través de este sentido además del tacto?**
 
 Es por esto que como grupo nos limitamos al uso de una sola pantalla, la cual entrega información relevante para el jugador (ya sea para saber cuando inicia el juego, cuando está en pausa, instrucciones, cuántas vidas tiene, en qué nivel va, y animaciones), mas no lo ayuda a visualizar de dónde viene el sonido, lo que hace el juego mucho más desafiante.
 
-Esto nos llevó a reflexionar sobre la obra de Christine Sun Kim y cómo ella vive en un mundo donde solo le guía la visión y el tacto, pero no la audición, entonces ¿qué pasa si tu no logras ver que hay a tu alrededor pero debes esquivarlo de todas formas? Es por eso que nació este juego, con el fin de llevar al humano a entender lo que implica depender de un solo sentido.
+Esto nos llevó a reflexionar sobre la obra de Christine Sun Kim y cómo ella vive en un mundo donde solo le guía la visión y el tacto, pero no la audición, entonces **¿qué pasa si tu no logras ver que hay a tu alrededor pero debes esquivarlo de todas formas?** Es por eso que nació este juego, con el fin de llevar al humano a entender lo que implica depender de un solo sentido.
 
 Con respecto al audio, utilizamos paneo estéreo, que es colocar o mover un sonido a cualquier punto del campo estéreo de un sistema de reproducción.
 
