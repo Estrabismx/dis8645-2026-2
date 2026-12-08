@@ -76,6 +76,7 @@ En las fotos se ve parte de este proceso: el modelado 3D, las pruebas de conexio
 ## Diagramas de flujo
 
 ![diagramaexamen](imagenes/diagramaexamen.png)
+
 ## Bajada de la visualización
 
 La visualización final está compuesta por cuatro figuras, de un color representante del grupo, cada una con su propio color y forma. Ninguna es igual a otra, pero todas componen el proyecto. Esa es la lógica de todo el proyecto, así como un sonido digital y una voz humana forman algo que no podría haber creado por separado, estas cuatro figuras conviven y construyen una visualización.
@@ -171,11 +172,11 @@ se detiene el sonido
 | Material | Proveedor | Precio unitario | Enlace | Cantidad grupo-02 | Cantidad total | Precio total |  
 |---|---|---:|---|---:|---:|---:|
 | raspberry pi pico 2w | MCI Electronics | $14.990 | [Comprar](https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/) | 1 | 1 | $14.990 |
+| raspberry Pi 4 | mcielectronics | $226.980 | [Comprar](https://mcielectronics.cl/shop/product/raspberry-pi-4-modelo-b-8gb-ram-raspberry-pi-28296/?srsltid=AY6E960n0ciQ0OAyd1OSM2V35JHJIjybt6hYSquXQiJIXYmvKHrZ2Jc8) | 1 | 1 | $226.980 |
 | cable micro usb | Mechatronic Store | $2.190 | [Comprar](https://www.mechatronicstore.cl/cable-micro-usb-de-datos/) | 1 | 1 | $2.190 | 
 | protoboard | Mechatronic Store | $3.790 | [Comprar](https://www.mechatronicstore.cl/breadboard-830-puntos-mb102/) | 4 | 4 | $15.160| 
 | parlante | Afel | $3.000 | [Comprar](https://afel.cl/products/mini-parlante-altavoz-de-3w) | 1 | 1 | $3.000 | 
 | boton pulsador | Afel | $100 | [Comprar](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) | 5 | 5 | $500 |
-| Proyector | Mercado Libre | $35.450 | [Comprar](https://www.mercadolibre.cl/proyector-android-h300p-philco-usb-hdmi-smart-4k-compatible-con-audio-video-imagen-textos/p/MLC61688106?p) | 1 | 1 | $48.499 | 
 | cables dupont macho-macho (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-macho) | 1 | 1 | $1.000 | 
 | cables dupont macho-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra) | 1 | 1 | $1.000 |
 | cables dupont hembra-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-hembra-hembra) | 1 | 1 | $1.000 | 
@@ -185,16 +186,16 @@ se detiene el sonido
 | Amplificador PAM8403 3w x 2 con Potenciometro | Afel | $2.500 | [Comprar](https://afel.cl/products/amplificador-pam8403-3w-x-2-con-potenciometro/) | 1 | 1 | $2.500 |
 | Impresión 3D para soporte Láser | LID - UDP | — | — | — | — | $0 |
 
- total: $110.329 
-
+  total: $288.810
+  
  ## Origen de los materiales
 
 - **Raspberry Pi Pico 2 W:** prestada por el LID.
+-  **Raspberry Pi 4:** prestada por mateo 
 - **Cable micro USB:** comprado por el grupo.
 - **Protoboards:** aportadas por cada integrante del grupo.
 - **Parlante:** aportado por el grupo.
 - **Botones pulsadores:** comprados por el grupo.
-- **Proyector:** prestado gracias a Renata Arévalo.
 - **Cables:** comprados por el grupo.
   - Pack de 20 cables dupont macho-macho
   - Pack de 20 cables dupont macho-hembra
