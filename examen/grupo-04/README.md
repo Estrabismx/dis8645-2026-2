@@ -16,7 +16,7 @@ Katalina Riquelme / [riyakatalinaa](https://github.com/riyakatalinaa) / Diagrama
 
 ## Importante 
 
-Todas las imágenes y gifs son de nuestra autoría.
+Todas las imágenes y gifs son de nuestra autoría (excepto imagenes de referentes)
 
 Todos los gifs e imágenes se encuentran subidos en la carpeta de "imagenes".
 
