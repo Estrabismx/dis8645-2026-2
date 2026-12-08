@@ -28,21 +28,21 @@ Visualizar proyecto: https://wokwi.com/projects/481081755198213121
 
 ## Idea principal
 
-Insano444 se basa en crear un juego donde el usuario debe interactuar con el sistema mediante botones pulsadores y utilizar el sonido como principal medio de comunicación para comprender lo que sucede durante la partida.
+**Insano444** se un juego donde el usuario debe interactuar con el sistema mediante botones pulsadores y utilizar el sonido como principal medio de comunicación para comprender lo que sucede durante la partida.
 
-El juego consiste en controlar una nave espacial que debe sobrevivir a diferentes ataques de enemigos, esquivando obstáculos y eliminando adversarios mediante disparos. A medida que transcurre el tiempo, la dificultad aumenta progresivamente, generando nuevos desafíos que exigen mayor atención y capacidad de reacción. A través de diferentes señales sonoras. El jugador podrá identificar la ubicación de los enemigos, anticipar ataques, reconocer daños en su nave y recibir información sobre su desempeño.
+El juego consiste en controlar una nave espacial que debe sobrevivir a diferentes ataques de enemigos y eliminándolos mediante disparos. A medida que transcurre el tiempo, la dificultad aumenta progresivamente, generando nuevos desafíos que exigen mayor atención y capacidad de reacción. A través de diferentes señales sonoras el jugador podrá identificar la ubicación de los enemigos, anticipar ataques, reconocer daños en su nave y recibir información sobre su desempeño.
 
-El jugador deberá interpretar las señales auditivas para tomar decisiones, desplazarse entre diferentes posiciones y disparar contra los enemigos antes de recibir un ataque.  La partida termina cuando la nave pierde todas sus vidas. El sistema comunica el resultado mediante una secuencia sonora y permite iniciar una nueva partida.
+El jugador deberá interpretar las señales auditivas para tomar decisiones, desplazarse entre diferentes posiciones y disparar contra los enemigos antes de recibir un ataque. La partida termina cuando la nave pierde todas sus vidas. El sistema comunica el resultado mediante una secuencia sonora y permite iniciar una nueva partida.
 
 ## Proceso
 
-A partir de nuestro proyecto 2, nos interesó seguir trabajando en máquinas que interactúan con el usuario además de minimizar el uso de pantallas reduciendo a 1 o menos. Por esta razón, nos guiamos por la línea de la audición, que pasa cuando el ser humano solo debe seguir pasos a través de este sentido además del tacto. 
+A partir de nuestro proyecto 2, una máquina de escribir a través de perillas y botones, nos interesó seguir trabajando en máquinas que interactúan con el usuario, además de minimizar el uso de pantallas reduciéndolas a 1 o menos. Por esta razón, nos guiamos por la línea de la audición, ¿Qué pasa cuando el ser humano solo debe seguir pasos a través de este sentido además del tacto.?
 
-Es por esto que como grupo nos limitamos al uso de una sola pantalla la cual entrega información relevante para el jugador (ya sea para saber cuando inicia el juego, cuando está en pausa, instrucciones, cuántas vidas tiene, en qué nivel va, y animaciones), mas no lo ayuda a visualizar de dónde viene el sonido, lo que hace el juego más desafiante.
+Es por esto que como grupo nos limitamos al uso de una sola pantalla, la cual entrega información relevante para el jugador (ya sea para saber cuando inicia el juego, cuando está en pausa, instrucciones, cuántas vidas tiene, en qué nivel va, y animaciones), mas no lo ayuda a visualizar de dónde viene el sonido, lo que hace el juego mucho más desafiante.
 
-Esto nos llevó a reflexionar sobre las obras de Christine Sun Kim y como ella vive en un mundo donde solo le guía la visión y el tacto, pero no la audición, entonces ¿qué pasa si tu no logras ver que hay a tu alrededor pero debes esquivarlo de todas formas? Es por eso que nació este juego, con el fin de llevar al humano a entender cuando se limita un sentido. 
+Esto nos llevó a reflexionar sobre la obra de Christine Sun Kim y cómo ella vive en un mundo donde solo le guía la visión y el tacto, pero no la audición, entonces ¿qué pasa si tu no logras ver que hay a tu alrededor pero debes esquivarlo de todas formas? Es por eso que nació este juego, con el fin de llevar al humano a entender lo que implica depender de un solo sentido.
 
-Con respecto al audio, Con respecto al audio, será paneo estéreo que es colocar o mover un sonido a cualquier punto del campo estéreo de un sistema de reproducción estéreo.
+Con respecto al audio, utilizamos paneo estéreo, que es colocar o mover un sonido a cualquier punto del campo estéreo de un sistema de reproducción.
 
 ---
 
@@ -191,27 +191,33 @@ Nos referenciamos de la consola nintendo switch ya que es es fácil de entender,
 
 ## Referentes
 
+Desglosamos nuestros referentes en distintas categorías.
+
+ - **Referentes de juego:**
+
  1. **Scanner Sombre:** En él exploras una cueva en completa oscuridad usando un escáner LIDAR portátil y un visor de realidad aumentada que iluminan el entorno con nubes de puntos de colores. Este cuenta con un escáner LIDAR, que dispara puntos que revelan la forma y distancia de los túneles y obstáculos en la oscuridad. En este trabajo nos referenciamos a este juego por el hecho de que físicamente te involucras en el juego, si tu no te mueves o exploras, no sucederá nada o simplemente serás eliminado.
 
- 2. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. Este es el mantra/guía de nuestro juego, ya que deseamos que el usuario solo se guíe o en su mayoría se guíe por el sonido. 
+ 2. **Oregon trail:** Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Nos ayudó de punto de partida para entender juegos que no necesariamente tienen animaciones para ser jugados, si no que solo texto y ahí debes tomar decisiones.
 
- 3. **Oregon trail:** Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Nos ayudó de punto de partida para entender juegos que no necesariamente tienen animaciones para ser jugados, si no que solo texto y ahí debes tomar decisiones. 
+ 3. **Atari 2600 - Atari - 1981 Asteroids:** La idea de juego retro y la simplicidad de ellos, como por ejemplo aquí la meta es disparar y eliminar a la mayoría de enemigos posibles. Gracias a este juego nos basamos en que se tratara nuestro juego y lo simple que eran estos juegos.
 
- 4. **Atari 2600 - Atari - 1981 Asteroids:** La idea de juego retro y la simplicidad de ellos, como por ejemplo aquí la meta es disparar y eliminar a la mayoría de enemigos posibles. Gracias a este juego nos basamos en que se tratara nuestro juego y lo simple que eran estos juegos. 
+ 4. **Bop It:** Por el uso de sólo audio para realizar una acción; su formato pequeño y transportable.
+
+ - **Referentes de carcasa:**
 
  5. **Game Boy Advance:** Simplicidad de estructura mecánica del aparato. Tener los botones justos y necesarios para lograr un objetivo sin demasiada dificultad para comprenderlos.
 
- 6. **Bop It:** Por el uso de sólo audio para realizar una acción; su formato pequeño y transportable.
+ 6. **Control de Wii:** Utiliza el mismo sensor (giroscopio) que utilizaremos; para los juegos que necesitan detectar la posición del control, como mario kart, club penguin, tenis, entre otros.
 
- 7. **Bohemian Rhapsody de Queen y Left and Right de Charlie Puth feat. Jungkook:** Elegimos estos dos referentes por el uso del paneo en ambas melodías, esto se refiere a que parte del audio se escucha como que el audio se moviera de izquierda a derecha o viceversa, que es lo que queremos lograr con el juego.
-    
- 9. **Control de Wii:** Utiliza el mismo sensor (giroscopio) que utilizaremos; para los juegos que necesitan detectar la posición del control, como mario kart, club penguin, tenis, entre otros.
+ - **Referentes de audio:**
 
- 10. **Super mario bros:** Lo utilizamos de referencia para los sonidos al subir de nivel o perder, esto debido a que es bastante reconocible a día de hoy.
+ 7. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. Este es el mantra/guía de nuestro juego, ya que deseamos que el usuario solo se guíe o en su mayoría se guíe por el sonido. 
 
- 11. **Cover de Look What You Made Me Do de Taylor Swift como audio 3D por Officially3D:** Lo escogimos porque es una representación del audio binaural.
+ 8. **Bohemian Rhapsody de Queen y Left and Right de Charlie Puth feat. Jungkook:** Elegimos estos dos referentes por el uso del paneo en ambas melodías, esto se refiere a que parte del audio se escucha como que el audio se moviera de izquierda a derecha o viceversa, que es lo que queremos lograr con el juego.
 
+ 9. **Super mario bros:** Lo utilizamos de referencia para los sonidos al subir de nivel o perder, esto debido a que es bastante reconocible a día de hoy.
 
+ 10. **Cover de Look What You Made Me Do de Taylor Swift como audio 3D por Officially3D:** Lo escogimos porque es una representación del audio binaural.
 
 ---
 
@@ -239,10 +245,11 @@ Nos referenciamos de la consola nintendo switch ya que es es fácil de entender,
 
 [izotope - What is Panning in Music?](https://izotope.com/community/blog/what-is-panning-in-music) 
 
+[ArtForum - El Arte de Christine Sun Kim](https://www.artforum.com/features/christine-sun-kim-mara-mills-whitney-museum-review-1234728306/) 
 
 ---
 
 ## Prompts usados
 
-[Chats con Claude](https://github.com/disenoUDP/dis8645-2026-2-procesos-2/tree/main/00-proyecto-3/grupo-04/codigos/proyecto03_prompt.pdf)
+[Chats con Claude](falta link)
 
