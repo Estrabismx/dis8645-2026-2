@@ -325,7 +325,7 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 - Presionar nuevamente el botón para detener.
 - Girar la perilla contigua al parlante para ajustar el volumen general.
 
-#### Pantalla 
+### Pantalla 
 
 ##### Encendido del dispositivo 
 
@@ -408,34 +408,6 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 
 ##### Secuencia general de funcionamiento
 
-```text
-ENCENDIDO
-    |
-    v
-PRESENTACIÓN DEL PROYECTO
-    |
-    v
-ANIMACIÓN INICIAL
-    |
-    v
-NEUTRO / PREPRODUCCIÓN
-    |
-    v
-GRABACIÓN
-    |
-    v
-EDICIÓN
-    |
-    v
-GUARDADO
-    |
-    v
-NEUTRO / PREPRODUCCIÓN
-    |
-    v
-NUEVO AUDIO INCORPORADO
-```
-
 La secuencia se repite cada vez que se graba y guarda un nuevo audio.
 Se genera una transición de desvanecer entre cada uno de los momentos.
 
@@ -458,6 +430,8 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
 
 
 #### Audio 
+
+![](./imagenes/logica-audios.png)
 
 1. **Duración total**: el dispositivo cuenta con un ciclo de reproducción de 60 segundos.
 
