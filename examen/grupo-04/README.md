@@ -1,10 +1,10 @@
 # grupo-04
 
-Fecha de entrega: 2026-11-20
+Fecha de entrega: 2026-12-09
 
 ## integrantes
 
-Emilia Contreras / [hazzaily](https://github.com/hazzaily) / Diagrama de flujo, esquemático, documentación.
+Emilia Contreras / [hazzaily](https://github.com/hazzaily) / Diagrama de flujo, esquemático, documentación, carcasa
 
 Kristel Ladrón de Guevara / [kristelagj](https://github.com/kristelagj) / Registro, documentación.
 
@@ -170,51 +170,33 @@ Los números entre paréntesis son los pines físicos de la Pico (1 a 40).
 
 ## Carcasa
 
-Nos referenciamos en consolas antiguas porque están más simplificados para el usuario. No son tan complejas de entender como las actuales, ya que sus botones eran específicos y no requerían combinaciones complejas.
+Nos referenciamos de la consola nintendo switch ya que es es fácil de entender, cada lado cuenta con sus respectivos botones y joystick, además para el usuario le es más facil de maniobrar y usar. 
 
 ---
 
 ## Referentes
 
- 1. **Scanner Sombre:** En él exploras una cueva en completa oscuridad usando un escáner LIDAR portátil y un visor de realidad aumentada que iluminan el entorno con nubes de puntos de colores. Este cuenta con un escaneo LIDAR, que dispara puntos que revelan la forma y distancia de los túneles y obstáculos en la oscuridad.
+ 1. **Scanner Sombre:** En él exploras una cueva en completa oscuridad usando un escáner LIDAR portátil y un visor de realidad aumentada que iluminan el entorno con nubes de puntos de colores. Este cuenta con un escáner LIDAR, que dispara puntos que revelan la forma y distancia de los túneles y obstáculos en la oscuridad. En este trabajo nos referenciamos a este juego por el hecho de que físicamente te involucras en el juego, si tu no te mueves o exploras, no sucederá nada o simplemente serás eliminado.
 
-![scanner-sombre](./imagenes/scanner-sombre.jpg)
+ 2. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. Este es el mantra/guía de nuestro juego, ya que deseamos que el usuario solo se guíe o en su mayoría se guíe por el sonido. 
 
- 2. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. 
+ 3. **Oregon trail:** Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Este juego cuenta con solo texto y así debes jugar seleccionando una opción. Nos ayudó de punto de partida para entender juegos que no necesariamente tienen animaciones para ser jugados, si no que solo texto y ahí debes tomar decisiones. 
 
-![echoes-of-bats-and-men](./imagenes/echoes-of-bats-and-men.jpg)
-
- 3. **Oregon trail:** Este juego cuenta con solo texto y así debes jugar seleccionando una opción.
-
-![oregon-trail](./imagenes/oregon-trail.jpg)
-
- 4. **Atari 2600 - Atari - 1981 Asteroids:** La idea de juego retro y la simplicidad de ellos, como por ejemplo aquí la meta es disparar y eliminar a la mayoría de enemigos posibles. 
+ 4. **Atari 2600 - Atari - 1981 Asteroids:** La idea de juego retro y la simplicidad de ellos, como por ejemplo aquí la meta es disparar y eliminar a la mayoría de enemigos posibles. Gracias a este juego nos basamos en que se tratara nuestro juego y lo simple que eran estos juegos. 
 
  5. **Game Boy Advance:** Simplicidad de estructura mecánica del aparato. Tener los botones justos y necesarios para lograr un objetivo sin demasiada dificultad para comprenderlos.
 
-![Nintendo-Game-Boy](./imagenes/nintendo-game-boy.jpg)
-
  6. **Bop It:** Por el uso de sólo audio para realizar una acción; su formato pequeño y transportable.
 
-![Bop-it](./imagenes/bop-it.jpg)
-
  7. **Bohemian Rhapsody de Queen y Left and Right de Charlie Puth feat. Jungkook:** Elegimos estos dos referentes por el uso del paneo en ambas melodías, esto se refiere a que parte del audio se escucha como que el audio se moviera de izquierda a derecha o viceversa, que es lo que queremos lograr con el juego.
+    
+ 9. **Control de Wii:** Utiliza el mismo sensor (giroscopio) que utilizaremos; para los juegos que necesitan detectar la posición del control, como mario kart, club penguin, tenis, entre otros.
 
-![Portada Bohemian Rhapsody](./imagenes/bohemian-rhapsody.jpeg)
+ 10. **Super mario bros:** Lo utilizamos de referencia para los sonidos al subir de nivel o perder, esto debido a que es bastante reconocible a día de hoy.
 
-![Portada Left and Right de Charlie Puth feat. Jungkook](./imagenes/left-and-right.jpeg)
+ 11. **Cover de Look What You Made Me Do de Taylor Swift como audio 3D por Officially3D:** Lo escogimos porque es una representación del audio binaural.
 
- 8. **Control de Wii:** Utiliza el mismo sensor (giroscopio) que utilizaremos; para los juegos que necesitan detectar la posición del control, como mario kart, club penguin, tenis, entre otros.
 
-![Wii Controller](./imagenes/wii-controller.jpeg)
-
- 9. **Super mario bros:** Lo utilizamos de referencia para los sonidos al subir de nivel o perder, esto debido a que es bastante reconocible a día de hoy.
-
-![Super Mario Bros](./imagenes/super-mario-bros.jpeg)
-
- 10. **Cover de Look What You Made Me Do de Taylor Swift como audio 3D por Officially3D:** Lo escogimos porque es una representación del audio binaural.
-
-![Cover LWYMMD de Taylor Swift](./imagenes/reputation.jpeg)
 
 ---
 
@@ -240,7 +222,8 @@ Nos referenciamos en consolas antiguas porque están más simplificados para el 
 
 [Wikipedia - Oregon Trail](https://es.wikipedia.org/wiki/Oregon_Trail_(videojuego))
 
-[Steam - Scanner Sombre](://store.steampowered.com/app/475190/Scanner_Sombre/?l=spanish)
+[izotope - What is Panning in Music?](https://izotope.com/community/blog/what-is-panning-in-music) 
+
 
 ---
 
