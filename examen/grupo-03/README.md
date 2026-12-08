@@ -1042,15 +1042,43 @@ flowchart TB
 ```
 
 #### Uso de IA
-El uso de IA fue crucial para poder
+El uso de IA fue crucial para poder hacer un desarrollo correcto del código y también para poder entender el funcionamiento de lo que queríamos lograr.
+
+**Matrices temporales**
+
+"Estaba pensando en trabajar con una matriz de 5 puntos (0, 25, 50, 75 y 100) donde 0 sea el pasado y 100 el presente. Genera las matrices de nuestras 12 especies en base a sus tendencias poblacionales y estados de conservación. Ojo que la información tiene que venir de fuentes oficiales."
+
+**Traducción de datos a sonido**
+
+"Cómo podemos llevar esta información poblacional a variables sonoras? La idea es que mientras menos presencia tenga una especie menos se escuche dentro del paisaje sonoro."
+
+**Relación entre tempo y probabilidad**
+
+"Tenemos dos variables que queremos trabajar por separado que son la temporalidad y la probabilidad. Estaba pensando en trabajar con pulsos donde en cada uno exista una probabilidad de que suene la especie. Como se relacionaría esto con el tempo?"
+
+**Visualización interactiva de variables**
+
+"Genera un gráfico interactivo en HTML de las 12 especies donde pueda modificar la temporalidad y ver cómo se comportan las variables. Que aparezca la probabilidad aparte. Gráficamente utiliza solo verdes y burdeos."
+
+**Capacidad de almacenamiento**
+
+"Pensando en los sonidos de las 12 especies y que quizás tengamos dos por especie me van a caber todos en la memoria de la Raspberry o necesitaremos una SD?"
+
+**Variabilidad de los sonidos**
+
+"Se nos ocurrió agregar dos sonidos por especie para que suene más diverso todavía. Necesito que el código escoja aleatoriamente uno de los dos cada vez que le toque sonar."
+
+**Validación del código y esquemático**
+
+"Te adjunto el esquemático de KiCad y los códigos. Revisa que los pines de todas las bibliotecas coincidan con el esquemático. Ojo que este ya lo revisamos nosotras así que hay que corregir el código en base a él."
+
 
 ### Resultados
 
-6. Resultados:
 ![carcasa 1](./imagenes/resultado-1.png)
 ![carcasa 2](./imagenes/resultado-2.png)
 ![folleto](./imagenes/resultado-3.png)
-Video
+[Sonido](https://youtu.be/7U6Kkt0DVa0)
 
 
 # Conclusiones
@@ -1115,7 +1143,7 @@ También, definimos metas semanales con las cuales debíamos cumplir cada una se
 *Distribución semanal aproximada del proceso de desarrollo.*
 
 ## Dificultades
-Nuestra mayor dificultad fue el armado de la carcasa, pero que pensamos que podrían haber sido mucho más problemas si es que antes no hubieramos hecho prototipos del corte láser e impresiones. Tuvimos que ajustar detalles de diseño y volver a grabar en láser la madera porque no consideramos los tamaños de la estructura de los bordes, también arreglar tamaños de la perilla para que calzara bien con el potenciómetro.
+Nuestra mayor dificultad fue el armado de la carcasa, pero que pensamos que podrían haber sido mucho más problemas si es que antes no hubieramos hecho prototipos del corte láser e impresiones. Tuvimos que ajustar detalles de diseño y volver a grabar en láser la madera porque no consideramos los tamaños de la estructura de los bordes, también arreglar tamaños de la perilla para que calzara bien con el potenciómetro. Nos sorprendimos que en cuanto a hardware no tuvimos ninguna dificultad, y con el código solo fuimos ajustando detalles, de los cuales ninguno nos presentó un gran problema.
 
 ## Bibliografía
 
