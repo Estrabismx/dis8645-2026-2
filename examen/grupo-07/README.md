@@ -87,7 +87,7 @@ Las tres fichas de Radioteca publican sus grabaciones bajo la licencia [CC BY-NC
 
 | Leo · Cuentos | Pío · Música | Mensaje · Voz familiar |
 | :---: | :---: | :---: |
-| ![Leo, personaje de cuentos](recursos/personajes_leo_v2.svg) | ![Pío, personaje de música](recursos/personajes_pio_v2.svg) | ![Mensaje, personaje de la voz familiar](recursos/personajes_mensaje_v2.svg) |
+| ![Leo, personaje de cuentos](imagenes/personajes_leo_v2.svg) | ![Pío, personaje de música](imagenes/personajes_pio_v2.svg) | ![Mensaje, personaje de la voz familiar](imagenes/personajes_mensaje_v2.svg) |
 
 *Figura 3. Leo, Pío y Mensaje. Ilustraciones originales del Grupo 07 (2026), versión 2, utilizadas en la interfaz del código 10.*
 
@@ -228,7 +228,7 @@ flowchart TD
 
 **Esquemático de la entrega · revisión 4 · 7 de diciembre de 2026.** El plano muestra la Pico 2 W, los cuatro pulsadores, el LED con resistencia de 220 Ω, el lector microSD, la ILI9488, el amplificador MAX98357A y el micrófono MAX4466. Incluye un condensador de 100 µF junto al lector y otro de 100 µF junto al micrófono.
 
-![Esquemático de En un ratito, revisión 4](recursos/esquematico.png)
+![Esquemático de En un ratito, revisión 4](pdfs/esquematico.pdf)
 
 *Figura 5. Esquemático elaborado por el Grupo 07 en KiCad para el Proyecto 03. Vista exportada del PDF adjunto.*
 
