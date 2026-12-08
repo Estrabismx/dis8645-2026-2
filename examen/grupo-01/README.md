@@ -227,7 +227,7 @@ Los seis referentes nos permitieron conocer distintas formas de trabajar con son
   </tr>
 </table>
 
-Los referentes técnicos nos permitieron comprender cómo se organizan las interfaces y cómo interactúa el usuario con botones, perillas y pantallas. También exploramos el funcionamiento de distintos efectos y sus posibilidades de modificación. Estos aprendizajes nos ayudaron a definir los controles, la interfaz y la visualización de los procesos.
+Los referentes técnicos nos permitieron comprender cómo se organizan las interfaces y cómo interactúa el usuario con botones, perillas y pantallas. También exploramos el funcionamiento de distintos efectos y sus posibilidades de modificación. A partir de estos referentes, seleccionamos los efectos que consideramos que nos pueden servir.
 
 #### Terminología
 
@@ -260,11 +260,6 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 | | 2 perillas  | Permiten modificar los parámetros de los efectos seleccionados. |
 | | Botón Encoder | Guarda las modificaciones que realiza cada efecto. |
 
-#### Carcasa
-
-![](./imagenes/carcasa-bocetos1.png)
-
-![](./imagenes/carcasa-bocetos2.png)
 
 <br>
 
@@ -539,19 +534,13 @@ Se genera una transición de desvanecer entre cada uno de los momentos.
 | Código: pantalla y luces | Bianka Vilchez | n/a | Dibujo en la TFT, LEDs, transiciones |
 | Documentación | Dayana Pañitrur | Bianka Vilchez | README, diagramas, BOM, horas de trabajo |
 
-|   |   |   |   |
-| --- | --- | --- | --- |
-| <img src="./imagenes/drive/00.jpg" alt="00" width="100%"> | <img src="./imagenes/drive/01.jpg" alt="01" width="100%"> | <img src="./imagenes/drive/02.jpg" alt="02" width="100%"> | <img src="./imagenes/drive/03.jpg" alt="03" width="100%"> |
-| <img src="./imagenes/drive/04.jpg" alt="04" width="100%"> | <img src="./imagenes/drive/05.jpg" alt="05" width="100%"> | <img src="./imagenes/drive/06.jpg" alt="06" width="100%"> | <img src="./imagenes/drive/07.jpg" alt="07" width="100%"> |
-| <img src="./imagenes/drive/08.jpg" alt="08" width="100%"> | <img src="./imagenes/drive/09.jpg" alt="09" width="100%"> | <img src="./imagenes/drive/10.jpg" alt="10" width="100%"> | <img src="./imagenes/drive/11.jpg" alt="11" width="100%"> |
-| <img src="./imagenes/drive/12.jpg" alt="12" width="100%"> | <img src="./imagenes/drive/13.jpg" alt="13" width="100%"> | <img src="./imagenes/drive/14.jpg" alt="14" width="100%"> | <img src="./imagenes/drive/15.jpg" alt="15" width="100%"> |
-| <img src="./imagenes/drive/16.jpg" alt="16" width="100%"> | <img src="./imagenes/drive/17.jpg" alt="17" width="100%"> | <img src="./imagenes/drive/18.jpg" alt="18" width="100%"> | <img src="./imagenes/drive/19.jpg" alt="19" width="100%"> |
-| <img src="./imagenes/drive/20.jpg" alt="20" width="100%"> | <img src="./imagenes/drive/21.jpg" alt="21" width="100%"> | <img src="./imagenes/drive/22.jpg" alt="22" width="100%"> | <img src="./imagenes/drive/23.jpg" alt="23" width="100%"> |
-| <img src="./imagenes/drive/24.jpg" alt="24" width="100%"> | <img src="./imagenes/drive/25.jpg" alt="25" width="100%"> | <img src="./imagenes/drive/26.jpg" alt="26" width="100%"> | <img src="./imagenes/drive/27.jpg" alt="27" width="100%"> |
-| <img src="./imagenes/drive/28.jpg" alt="28" width="100%"> | <img src="./imagenes/drive/29.jpg" alt="29" width="100%"> | <img src="./imagenes/drive/30.jpg" alt="30" width="100%"> | <img src="./imagenes/drive/31.jpg" alt="31" width="100%"> |
-| <img src="./imagenes/drive/32.jpg" alt="32" width="100%"> | <img src="./imagenes/drive/33.jpg" alt="33" width="100%"> | <img src="./imagenes/drive/34.jpg" alt="34" width="100%"> | <img src="./imagenes/drive/35.jpg" alt="35" width="100%"> |
-| <img src="./imagenes/drive/36.jpg" alt="36" width="100%"> | <img src="./imagenes/drive/37.jpg" alt="37" width="100%"> |   |   |
 
+
+#### Carcasa
+
+![](./imagenes/carcasa-bocetos1.png)
+
+![](./imagenes/carcasa-bocetos2.png)
 
 ### BOM
 
