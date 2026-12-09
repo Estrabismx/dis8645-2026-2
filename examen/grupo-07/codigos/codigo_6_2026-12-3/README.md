@@ -1,12 +1,25 @@
-# código 6
+# Código 6 - integración de ilustraciones
 
-Esta versión integra las primeras ilustraciones del dispositivo. Se agregan Ilustraciones.h y los recursos gráficos de cuentos, música y mensaje.
+## Cambios
 
-La pantalla inicial muestra a los tres personajes juntos. Luego, cada categoría muestra su propia imagen: el zorrito para cuentos, el pajarito para música y la burbujita con corazón para el mensaje.
+- Fondo crema (RGB 248, 241, 224) y texto negro.
+- Pantalla inicial: muestra los tres personajes en pequeño.
+- Cuentos: zorrito leyendo.
+- Música: pajarito con nota musical.
+- Mensaje activo: burbujita con corazón.
+- Ilustraciones.h contiene máscaras de 1 bit listas para dibujarse con el controlador ILI934X.
+- assets conserva los PNG transparentes usados para generar las máscaras.
+- La resolución se mantiene en 480×320 para la pantalla comprada.
 
-Las imágenes se transforman en máscaras binarias para poder dibujarlas desde el código con la pantalla ILI9488, sin cargar archivos PNG durante el funcionamiento. También se mantiene la resolución objetivo de 480 x 320 para la pantalla.
+## Sobre el efecto de aparición
 
-La integración visual queda incorporada al código, pero todavía falta comprobar el encuadre en la pantalla y probar el firmware completo con los componentes reales.
+El código no implementa una animación de deslizamiento. La pantalla recibe los píxeles por SPI en bloques, así que el dibujo se actualiza progresivamente y puede parecer un barrido.
+
+## Archivos tocados
+
+- Pantallita.cpp: colores, renderizado de personajes y asignación a cada vista.
+- Pantallita.h: comentarios de los estados actualizados.
+- Ilustraciones.h: datos compactos de las tres ilustraciones.
 
 ## Cómo pasamos las ilustraciones a código
 
