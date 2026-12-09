@@ -167,24 +167,34 @@ Acordamos qué sonidos grabar. Cada línea tiene 5 sonidos, y el punto general R
 |-|-|
 |Punto general.| Punto general. Mix de audios: Sirena de bomberos, sonidos de torniquetes de la universidad, estudiantes en República 180 conversando y riendo, vendedor ambulante.
 
+## Clasificación de los sonidos
 
-## Retroalimentación para le usuarie
+Clasificación hecha por el grupo (ver la sección de justicia acústica en la descripción conceptual del proyecto). La pista de la tabla es el número del archivo en la microSD, los cuales van desde el 0001 hasta el 0021. Los sonidos clasificados como ruidosos tienen un volumen fijo (30 de 30). En los sonidos clasificados como tranquilos, el volumen se regula con la perilla.
 
-Tomando como referencia a Dan Saffer y sus planteamientos sobre el diseño de interacción, entendemos la retroalimentación como una parte fundamental de la relación entre la pieza y le usuarie. Cada acción necesita generar una respuesta que le permita reconocer lo que está sucediendo y comprender cómo sus gestos afectan la experiencia. En nuestro proyecto, esta comunicación se construye a través de luces, sonidos y cambios de volumen, que no solo indican el funcionamiento del instrumento, sino que también acompañan y dan sentido a la interacción.
-
-Para ello, definimos cuatro momentos de retroalimentación:
-
-1. **Encendido de la pieza:** cuando le usuarie cambia el switch de OFF a ON, las luces ubicadas en la parte superior izquierda se iluminan en forma de escalera, desde abajo (bicicleta) hacia arriba (metro), repitiendo el movimiento dos veces para indicar que el instrumento está encendido.
-
-![on](./imagenes/luces-caminos.gif)
-
-2. **Contacto con una placa:** cuando le usuarie toca una placa, se activa el sonido correspondiente a ese punto del mapa y, al mismo tiempo, se enciende el LED asociado al recorrido al que pertenece. De esta manera, la respuesta visual permite reconocer qué trayecto está siendo escuchado.
-3. **Contacto con dos placas:** cuando se tocan dos placas simultáneamente, las cuatro luces correspondientes a los medios de transporte comienzan a parpadear de manera rápida y continua, mientras el sonido se desactiva. Esta respuesta comunica que el instrumento no puede reproducir dos puntos al mismo tiempo.
-
-![error](./imagenes/error.gif)
-
-4. **Interacción con la perilla:** la perilla permite regular el volumen de los caminos clasificados como tranquilos, mientras que los sonidos clasificados como ruidosos mantienen un volumen fijo. Esto genera una situación en la que le usuarie puede intentar bajar el volumen de un sonido que le resulta invasivo, pero descubrir que no siempre tiene esa posibilidad. En cambio, los sonidos más amables, como el canto de los pájaros, sí pueden modularse. Esta decisión busca trasladar a la interacción la reflexión central del proyecto: el volumen también representa una forma de control y no todas las personas tienen las mismas posibilidades de decidir qué sonidos escuchar o de cuáles alejarse.
-
+| Pista | Recorrido | Punto | Sonido | Clasificación | Volumen |
+| :---: | --- | :---: | --- | --- | --- |
+| 0001 | Micro | 1 | Pájaros cantando. | Tranquilo | Perilla |
+| 0002 | Micro | 2 | Pagar y saludar. | Tranquilo | Perilla |
+| 0003 | Micro | 3 | Persona predicando. | Ruidoso | Fijo |
+| 0004 | Micro | 4 | Ruido micro al andar. | Ruidoso | Fijo  |
+| 0005 | Micro | 5 | Bajar y dar las gracias. | Tranquilo | Perilla  |
+| 0006 | Bicicleta | 6 | Pájaros en la mañana antes de salir de casa. | Tranquilo | Perilla |
+| 0007 | Bicicleta | 7 | Canto del señor en el semáforo.| Tranquilo | Perilla |
+| 0008 | Bicicleta | 8 | El viento de la velocidad.| Ruidoso | Fijo |
+| 0009 | Bicicleta | 9 | La avenida. | Ruidoso | Fijo |
+| 0010 | Bicicleta | 10 | El taco intolerante de la alameda. | Ruidoso | Fijo  |
+| 0011 | Metro | 11 | Motor moto y perros. | Ruidoso | Fijo  |
+| 0012 | Metro | 12 | Hombre insultos. | Ruidoso | Fijo |
+| 0013 | Metro | 13 | Pelea señoras y guardias. | Ruidoso | Fijo |
+| 0014 | Metro | 14 | Audio retraso del metro. | Ruidoso | Fijo  |
+| 0015 | Metro | 15 | Poco espacio y coche de guagua. | Ruidoso | Fijo  |
+| 0016 | Colectivo | 16 | Hola se paga. | Tranquilo | Perilla |
+| 0017 | Colectivo | 17 | Personas gritando al colectivo para subirse. | Tranquilo | Perilla |
+| 0018 | Colectivo | 18 | Persona saludando y subiéndose al colectivo. | Tranquilo | Perilla |
+| 0019 | Colectivo | 19 | Motor y personas hablando. | Ruidoso | Fijo |
+| 0020 | Colectivo | 20 | Persona molesta y sirena. | Ruidoso | Fijo |
+| 0021 | General | 21 (República) | Punto general. Mix de audios: Sirena de bomberos, sonidos de torniquetes, estudiantes en República 180 riendo, vendedor ambulante. | Ruidoso | Fijo |
+---
 
 ## Simulación en Wokwi
 
@@ -254,36 +264,6 @@ Y por último, con las manos laboriosas de fran y nico, se hizo realidad nuestra
 
 ![Construcción](./imagenes/carcasa/carcasa-construccion.gif)
 
-## Clasificación de los sonidos
-
-Clasificación hecha por el grupo (ver la sección de justicia acústica en la descripción conceptual del proyecto). La pista de la tabla es el número del archivo en la microSD, los cuales van desde el 0001 hasta el 0021. Los sonidos clasificados como ruidosos tienen un volumen fijo (30 de 30). En los sonidos clasificados como tranquilos, el volumen se regula con la perilla.
-
-| Pista | Recorrido | Punto | Sonido | Clasificación | Volumen |
-| :---: | --- | :---: | --- | --- | --- |
-| 0001 | Micro | 1 | Pájaros cantando. | Tranquilo | Perilla |
-| 0002 | Micro | 2 | Pagar y saludar. | Tranquilo | Perilla |
-| 0003 | Micro | 3 | Persona predicando. | Ruidoso | Fijo |
-| 0004 | Micro | 4 | Ruido micro al andar. | Ruidoso | Fijo  |
-| 0005 | Micro | 5 | Bajar y dar las gracias. | Tranquilo | Perilla  |
-| 0006 | Bicicleta | 6 | Pájaros en la mañana antes de salir de casa. | Tranquilo | Perilla |
-| 0007 | Bicicleta | 7 | Canto del señor en el semáforo.| Tranquilo | Perilla |
-| 0008 | Bicicleta | 8 | El viento de la velocidad.| Ruidoso | Fijo |
-| 0009 | Bicicleta | 9 | La avenida. | Ruidoso | Fijo |
-| 0010 | Bicicleta | 10 | El taco intolerante de la alameda. | Ruidoso | Fijo  |
-| 0011 | Metro | 11 | Motor moto y perros. | Ruidoso | Fijo  |
-| 0012 | Metro | 12 | Hombre insultos. | Ruidoso | Fijo |
-| 0013 | Metro | 13 | Pelea señoras y guardias. | Ruidoso | Fijo |
-| 0014 | Metro | 14 | Audio retraso del metro. | Ruidoso | Fijo  |
-| 0015 | Metro | 15 | Poco espacio y coche de guagua. | Ruidoso | Fijo  |
-| 0016 | Colectivo | 16 | Hola se paga. | Tranquilo | Perilla |
-| 0017 | Colectivo | 17 | Personas gritando al colectivo para subirse. | Tranquilo | Perilla |
-| 0018 | Colectivo | 18 | Persona saludando y subiéndose al colectivo. | Tranquilo | Perilla |
-| 0019 | Colectivo | 19 | Motor y personas hablando. | Ruidoso | Fijo |
-| 0020 | Colectivo | 20 | Persona molesta y sirena. | Ruidoso | Fijo |
-| 0021 | General | 21 (República) | Punto general. Mix de audios: Sirena de bomberos, sonidos de torniquetes, estudiantes en República 180 riendo, vendedor ambulante. | Ruidoso | Fijo |
-
----
-
 ## Creación del mapa y los recorridos
 
 Comenzamos registrando con la ayuda de google maps, nuestros recorridos de casa a la Universidad Diego Portales, y de allí surgió nuestros primer boceto:
@@ -303,6 +283,27 @@ Una vez definidos los recorridos, comenzamos a vectorizados, y superponerlos en 
 
 **Mapa oficial para corte**
 ![Mapa oficial para corte ](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/imagenes/mapas/mapa-cortes.png)
+
+
+
+## Retroalimentación para le usuarie
+
+Tomando como referencia a Dan Saffer y sus planteamientos sobre el diseño de interacción, entendemos la retroalimentación como una parte fundamental de la relación entre la pieza y le usuarie. Cada acción necesita generar una respuesta que le permita reconocer lo que está sucediendo y comprender cómo sus gestos afectan la experiencia. En nuestro proyecto, esta comunicación se construye a través de luces, sonidos y cambios de volumen, que no solo indican el funcionamiento del instrumento, sino que también acompañan y dan sentido a la interacción.
+
+Para ello, definimos cuatro momentos de retroalimentación:
+
+1. **Encendido de la pieza:** cuando le usuarie cambia el switch de OFF a ON, las luces ubicadas en la parte superior izquierda se iluminan en forma de escalera, desde abajo (bicicleta) hacia arriba (metro), repitiendo el movimiento dos veces para indicar que el instrumento está encendido.
+
+![on](./imagenes/luces-caminos.gif)
+
+2. **Contacto con una placa:** cuando le usuarie toca una placa, se activa el sonido correspondiente a ese punto del mapa y, al mismo tiempo, se enciende el LED asociado al recorrido al que pertenece. De esta manera, la respuesta visual permite reconocer qué trayecto está siendo escuchado.
+3. **Contacto con dos placas:** cuando se tocan dos placas simultáneamente, las cuatro luces correspondientes a los medios de transporte comienzan a parpadear de manera rápida y continua, mientras el sonido se desactiva. Esta respuesta comunica que el instrumento no puede reproducir dos puntos al mismo tiempo.
+
+![error](./imagenes/error.gif)
+
+4. **Interacción con la perilla:** la perilla permite regular el volumen de los caminos clasificados como tranquilos, mientras que los sonidos clasificados como ruidosos mantienen un volumen fijo. Esto genera una situación en la que le usuarie puede intentar bajar el volumen de un sonido que le resulta invasivo, pero descubrir que no siempre tiene esa posibilidad. En cambio, los sonidos más amables, como el canto de los pájaros, sí pueden modularse. Esta decisión busca trasladar a la interacción la reflexión central del proyecto: el volumen también representa una forma de control y no todas las personas tienen las mismas posibilidades de decidir qué sonidos escuchar o de cuáles alejarse.
+
+
 
 ## ¿Por qué decidimos el cobre como materialidad capacitiva y transmisora? 
 
