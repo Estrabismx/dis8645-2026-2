@@ -318,5 +318,5 @@ Desglosamos nuestros referentes en distintas categorías.
 
 ## Prompts usados
 
-[Chats con Claude]()
+[Chats con Claude](https://github.com/disenoUDP/dis8645-2026-2/tree/main/examen/grupo-04/pdf/spromt-claude.pdf)
 
