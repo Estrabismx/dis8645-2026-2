@@ -76,6 +76,7 @@ En las fotos se ve parte de este proceso: el modelado 3D, las pruebas de conexio
 ## Diagramas de flujo
 
 ![diagramaexamen](imagenes/diagramaexamen.png)
+
 ## Bajada de la visualización
 
 La visualización final está compuesta por cuatro figuras, de un color representante del grupo, cada una con su propio color y forma. Ninguna es igual a otra, pero todas componen el proyecto. Esa es la lógica de todo el proyecto, así como un sonido digital y una voz humana forman algo que no podría haber creado por separado, estas cuatro figuras conviven y construyen una visualización.
@@ -171,30 +172,31 @@ se detiene el sonido
 | Material | Proveedor | Precio unitario | Enlace | Cantidad grupo-02 | Cantidad total | Precio total |  
 |---|---|---:|---|---:|---:|---:|
 | raspberry pi pico 2w | MCI Electronics | $14.990 | [Comprar](https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/) | 1 | 1 | $14.990 |
+| raspberry Pi 4 | mcielectronics | $226.980 | [Comprar](https://mcielectronics.cl/shop/product/raspberry-pi-4-modelo-b-8gb-ram-raspberry-pi-28296/?srsltid=AY6E960n0ciQ0OAyd1OSM2V35JHJIjybt6hYSquXQiJIXYmvKHrZ2Jc8) | 1 | 1 | $226.980 |
 | cable micro usb | Mechatronic Store | $2.190 | [Comprar](https://www.mechatronicstore.cl/cable-micro-usb-de-datos/) | 1 | 1 | $2.190 | 
 | protoboard | Mechatronic Store | $3.790 | [Comprar](https://www.mechatronicstore.cl/breadboard-830-puntos-mb102/) | 4 | 4 | $15.160| 
 | parlante | Afel | $3.000 | [Comprar](https://afel.cl/products/mini-parlante-altavoz-de-3w) | 1 | 1 | $3.000 | 
 | boton pulsador | Afel | $100 | [Comprar](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) | 5 | 5 | $500 |
-| Proyector | Mercado Libre | $35.450 | [Comprar](https://www.mercadolibre.cl/proyector-android-h300p-philco-usb-hdmi-smart-4k-compatible-con-audio-video-imagen-textos/p/MLC61688106?p) | 1 | 1 | $48.499 | 
 | cables dupont macho-macho (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-macho) | 1 | 1 | $1.000 | 
 | cables dupont macho-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-macho-hembra) | 1 | 1 | $1.000 |
 | cables dupont hembra-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-hembra-hembra) | 1 | 1 | $1.000 | 
 | cables caiman a dupont macho (kit 10) | Afel | $2.500 | [Comprar](https://afel.cl/products/kit-10-cables-caiman-a-dupont-macho) | 1 | 1 | $2.500| 
 | micrófono MAX4466 | Afel | $2.990 | [Comprar](https://afel.cl/products/modulo-microfono-amplificador-max4466) | 1 | 1 | $2.990 | 
-| acrílico | Sodimac | $15.000 | [Comprar](https://norglas.cl/?srsltid=AY6E962ENhAJjkmaPLsx7MtpS95zZKCVaiMqpRLO8RY6cOnRgUGE66eT) | 1 | 1 | $15.000|
+| acrílico | norglas | $15.000 | [Comprar](https://norglas.cl/?srsltid=AY6E962ENhAJjkmaPLsx7MtpS95zZKCVaiMqpRLO8RY6cOnRgUGE66eT) | 1 | 1 | $15.000|
 | Amplificador PAM8403 3w x 2 con Potenciometro | Afel | $2.500 | [Comprar](https://afel.cl/products/amplificador-pam8403-3w-x-2-con-potenciometro/) | 1 | 1 | $2.500 |
+| Módulo Decodificador Dac I2s Pcm5102 | Afel | $2.500 | [Comprar](https://www.mercadolibre.cl/modulo-dac-pcm5102-i2s-audio-hifi-raspberry-esp32-arduino/p/MLC59653273#polycard_client=search-desktop&be_origin=backend&overlay_label=not_apply&search_layout=grid&position=1&type=product&tracking_id=bd6c7672-1891-446e-8a14-362575ec2b97&overlay_label_capability=not_apply&wid=MLC2446126033&sid=search) | 1 | 1 | $5.890 |
 | Impresión 3D para soporte Láser | LID - UDP | — | — | — | — | $0 |
 
- total: $110.329 
-
+  total: $294.700
+  
  ## Origen de los materiales
 
 - **Raspberry Pi Pico 2 W:** prestada por el LID.
+-  **Raspberry Pi 4:** prestada por mateo 
 - **Cable micro USB:** comprado por el grupo.
 - **Protoboards:** aportadas por cada integrante del grupo.
 - **Parlante:** aportado por el grupo.
 - **Botones pulsadores:** comprados por el grupo.
-- **Proyector:** prestado gracias a Renata Arévalo.
 - **Cables:** comprados por el grupo.
   - Pack de 20 cables dupont macho-macho
   - Pack de 20 cables dupont macho-hembra
@@ -205,15 +207,7 @@ se detiene el sonido
 - **Amplificador PAM8403:** comprado por el grupo.
 - **Impresión 3D del soporte láser:** realizada gracias al LID.
 
-## Horas de trabajo
 
-El proyecto 3 fue nuestro gran avance de propuesta y nos dio un primer paso para el trabajo final.
-
-Después de eso, buscamos referentes y trabajamos en mejorar la idea del proyecto. Durante las clases avanzamos con lluvias de ideas sobre lo que se podría lograr y las cosas que había que descartar. También empezamos el código de a poco.
-
-En la semana de avances nos enfocamos en la compra de los materiales que necesitábamos y armamos el Excel. Luego volvimos al código y comenzamos el README.
-
-El domingo 06-12-2026 logramos que todo funcionara: las conexiones, el código y el proyecto en general, y ya teníamos los modelados de las partes de la carcasa. Los días previos al examen nos enfocamos en terminar el README con lo que nos faltaba.
 
 ## Uso de ia
 *Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
@@ -269,6 +263,25 @@ El domingo 06-12-2026 logramos que todo funcionara: las conexiones, el código y
 [Wellenwanne, Carsten Nicolai](https://vimeo.com/48454665?su_via=got&signup=true) en 2001/2003/2008, son frecuencias que generan ondas visibles proyectadas en el agua, en una instalación, con luz y agua, con una estética minimalista y milimétrica.
 
 [Patatap, Jono Brandel](https://patatap.com/) en 2012, cada tecla es un sonido y una animación, la cual tiene sonidos predeterminados que van generando una visualización web.
+
+## proyecto finalizado
+
+<div align="center">
+
+<img src="imagenes/proyectofinal3.jpeg" width="600">
+
+<br><br>
+
+<img src="imagenes/proyectofinal2.jpeg" width="600">     
+
+</div>
+
+
+## instructivo
+
+<p align="center">
+  <img src="./imagenes/instructivo.jpg" alt="instructivo" />
+</p>
 
 ## bibliografía
 
