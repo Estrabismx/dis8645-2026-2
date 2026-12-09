@@ -245,7 +245,7 @@ Para brindar una experiencia interactiva más amable, inmersiva y libre de distr
 
 Además, consideramos importante incorporar en la carcasa un texto que acompañara la pieza y contextualizara su propósito. De esta manera, toda la composición de la carcasa forma parte de una experiencia que no solo busca interactuar con el sonido, sino también generar una reflexión complementaria. 
 
-Te escucho sonar Santiago está dentro de un cuadro de 300 mm x 300 mm, sobre una base de madera autónoma en la cual se encuentran la perilla, el parlante y una pequeña reflexión que refuerza el concepto de la obra.
+Te escucho sonar Santiago está dentro de un cuadro de 500 mm x 320 mm, sobre una base de madera autónoma en la cual se encuentran la perilla, el parlante y una pequeña reflexión que refuerza el concepto de la obra.
 
 Materiales utilizados:
 - Cobre
