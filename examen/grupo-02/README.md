@@ -33,6 +33,156 @@ La idea es poner el foco en ese primer contacto humano, usando la tecnología so
 
 ## Descripción técnica del proyecto
 
+### 1. Resumen
+
+El sistema es una instalación interactiva para dos personas: una pulsa cuatro botones (cada uno dispara un audio) y la otra habla a un micrófono. Solo cuando ambas interacciones ocurren a la vez, el audio del botón y la voz se **fusionan** en un sonido nuevo que sale por el parlante. El firmware está escrito en **C con el Pico SDK 2.3.1** (toolchain 15_2_Rel1, C11) para una **Raspberry Pi Pico 2 W**. La salida de audio es digital (I2S, 16 bits) mediante el bloque **PIO**, hacia un DAC PCM5102A. Los datos de la visualización viajan por USB serial a un sketch de **p5.js**.
+
+```
+Botones (GP2–GP5) ─┐
+                   ├─► Núcleo 1: audio_muestra() ─► FIFO del PIO ─► I2S ─► PCM5102A ─► PAM8403 ─► Parlante
+MAX4466 (GP26/ADC) ┘          │
+                              └─► buffer de la figura ─► Núcleo 0 ─► USB serial ─► p5.js
+```
+
+### 2. Hardware y conexiones
+
+| Componente | Señal | Pin de la Pico |
+| :--- | :--- | :--- |
+| 4 botones (A1–A4) | Entrada con pull-up interno, activa en bajo | GPIO 2, 3, 4, 5 (el otro extremo a GND) |
+| Micrófono MAX4466 | Salida analógica → ADC0 (12 bits) | GPIO 26 |
+| DAC PCM5102A | BCK (reloj de bit) | GPIO 16 |
+| | LRCK (reloj de canal), pin siguiente a BCK | GPIO 17 |
+| | DIN (datos) | GPIO 18 |
+| | SCK, FMT, FLT, DEMP | GND (SCK a GND hace que el DAC genere su reloj interno) |
+| | XSMT | 3,3 V (si queda en bajo, el DAC permanece en silencio) |
+| Amplificador PAM8403 + parlante | Recibe la salida de línea del DAC | Según el montaje |
+
+El mismo valor de muestra se envía a los canales izquierdo y derecho (salida mono). Además, al inicio se activa el pin WL_GPIO1 del chip CYW43 (`cyw43_arch_gpio_put(1, 1)`), que fuerza el modo PWM del regulador de la placa para reducir el ruido de alimentación sobre el ADC y el amplificador. Por eso se enlaza `pico_cyw43_arch_none`.
+
+### 3. Arquitectura del firmware
+
+| Núcleo | Tarea | Detalle |
+| :--- | :--- | :--- |
+| **Núcleo 1** | Generar audio sin parar | `core1_audio()` llama a `audio_muestra()` y entrega la muestra al FIFO del PIO con `pio_sm_put_blocking()`. Esa llamada espera a que el DAC pida la siguiente muestra, así el ritmo queda fijado por el reloj I2S (exactamente 16 kHz) y no por un temporizador de software. |
+| **Núcleo 0** | Inicialización y comunicación | Configura GPIO, ADC y PIO, lanza el núcleo 1 y envía por USB serial (≈30 veces por segundo) el estado para p5.js, o el texto de diagnóstico si `MODO_DIAGNOSTICO` es 1. |
+
+Las variables compartidas (`g_boton`, `g_nivel`, `g_amp`, `g_env_out`, `g_scope`) son `volatile`. Cada una la escribe un solo núcleo y la lee el otro, sin bloqueos, lo cual es suficiente para datos de visualización. El envío por USB no interfiere con el audio porque este corre en otro núcleo y su temporización la marca el hardware.
+
+### 4. Salida de audio I2S con PIO
+
+El programa `i2s.pio` implementa I2S estándar con 2 pines de *side-set* (BCK y LRCK) y un pin de salida (DIN). Cada palabra de 32 bits del FIFO contiene `[canal 1 (16 bits) | canal 2 (16 bits)]`, con el bit más significativo primero (*autopull* de 32 bits).
+
+| Parámetro | Valor |
+| :--- | :--- |
+| Frecuencia de muestreo (LRCK) | 16 000 Hz |
+| Bits por cuadro | 32 (16 por canal) |
+| Reloj de bit (BCK) | 16 000 × 32 = 512 kHz |
+| Reloj del PIO | 16 000 × 64 = 1,024 MHz (2 ciclos de PIO por bit) |
+| Divisor de reloj | `clk_sys / (SAMPLE_RATE × 64)` = 146,484375 con `clk_sys` = 150 MHz |
+| FIFO | Unido en TX: 8 cuadros ≈ 0,5 ms de colchón |
+
+El programa se carga con `pio_claim_free_sm_and_add_program()`, que elige un PIO con espacio libre, porque el chip Wi-Fi también usa uno. El archivo `i2s.pio.h` lo genera CMake con `pico_generate_pio_header()`.
+
+### 5. Audios grabados
+
+Los cuatro audios originales son WAV estéreo de 44,1 kHz y 16 bits (36 s, 26 s, 36 s y 36 s). El script `convertir_audios.py` los prepara para la flash:
+
+1. Mezcla a **mono**.
+2. Recorta el silencio del inicio y del final (umbral de amplitud 0,001), para que suenen apenas se pulsa el botón y el bucle no tenga pausas.
+3. Quita el offset DC.
+4. Remuestrea a **8 kHz** con `resample_poly` (filtro polifásico, incluye anti-aliasing).
+5. Normaliza el pico a 0,95.
+6. Cuantiza a **8 bits sin signo** con *dither* triangular, y aplica un fade de 2 ms en los extremos (evita clicks al repetir).
+
+El resultado es `audio_data.h`: un arreglo `static const uint8_t AUDIO_DATA[]` de 1 023 937 muestras (≈1 MB) más las tablas `CLIP_OFFSET` y `CLIP_LEN`, que quedan en la flash del microcontrolador (de 4 MB).
+
+| Botón | Archivo | Muestras | Duración a 8 kHz |
+| :--- | :--- | ---: | ---: |
+| A1 | a.wav | 277 566 | 34,7 s |
+| A2 | b.wav | 187 516 | 23,4 s |
+| A3 | c.wav | 277 034 | 34,6 s |
+| A4 | d.wav | 281 821 | 35,2 s |
+
+Los audios están a 8 kHz y el motor funciona a 16 kHz. La reproducción avanza en **punto fijo Q8** a `RATE_BASE = 128` (media muestra del clip por cada muestra de salida) con **interpolación lineal**. Casi toda la energía de los audios está bajo 1,3 kHz, así que los 8 kHz no limitan el resultado.
+
+### 6. Procesamiento de cada muestra (`audio_muestra`)
+
+Se ejecuta 16 000 veces por segundo, es decir, con un presupuesto de 62,5 µs por muestra.
+
+**6.1 Botones.** Se leen todos los pines de una vez (`gpio_get_all`). Si hay varios pulsados, gana el de menor número. Una pulsación se confirma tras 53 muestras (≈3,3 ms), lo que descarta picos de ruido eléctrico en los pines (el contador `g_glitch` cuenta los rechazados). Soltar se confirma tras 160 muestras (10 ms, antirrebote). Si se cambia de botón sin soltar, el clip anterior se apaga con una rampa antes de arrancar el nuevo, para evitar clicks.
+
+**6.2 Micrófono.** Se promedian 4 lecturas del ADC por muestra (≈2 µs por conversión según la especificación del ADC, unos 8 µs en total) para bajar el ruido. El nivel DC se estima con un filtro de un polo (constante de tiempo ≈128 ms) y se resta, de modo que la voz queda con signo y conserva sus 12 bits (±2048). Además se calcula una envolvente de la voz (ataque ≈0,5 ms, liberación ≈32 ms).
+
+**6.3 Nivel de voz y anti-acople.** Cada ventana de 20 ms (320 muestras) se mide la amplitud pico a pico del ADC. Para no confundir el sonido del propio parlante con voz, se resta `out_avg × ANTI_ACOPLE_K`, donde `out_avg` es el promedio suavizado del pico de salida. Con la amplitud resultante se asigna el nivel de distorsión:
+
+| Nivel | Amplitud (cuentas del ADC) | Equivalente a 3,3 V | Tratamiento |
+| :--- | :--- | :--- | :--- |
+| 0 | ≤ 350 | ≈ 0,28 V | Sin voz (clip limpio, parlante en silencio) |
+| 1 | > 350 | ≈ 0,28 V | Saturación suave |
+| 2 | > 650 | ≈ 0,52 V | Recorte duro |
+| 3 | > 1000 | ≈ 0,81 V | Reducción de bits y de muestras |
+
+El nivel sube de inmediato, pero para bajar espera 10 ventanas (200 ms), así las pausas entre sílabas no cortan el sonido.
+
+**6.4 Regla del par y envolventes.** El parlante suena solo si hay botón **y** voz (`BOTON_SUENA_SOLO = 0`, `VOZ_SOLA_SUENA = 0`). Tres envolventes de 0 a 256 (clip, voz y salida) suavizan los cambios: suben en ≈1 ms y bajan en ≈16 ms. Por eso al soltar o callar el sonido se apaga sin clicks. Con ello se implementa la idea de que, si falta uno de los dos participantes, no hay sonido.
+
+**6.5 Fusión.** La voz (`vs = v12 × VOZ_GANANCIA × env / 4096`) se suma al clip **antes** de distorsionar, de modo que ambos pasan juntos por la misma no linealidad y se mezclan sus armónicos. Los tratamientos son:
+
+- **Nivel 1:** saturación suave cúbica, `y = x(3·128² − x²) / (2·128²)`, con la entrada amplificada 1,5 veces y limitada a ±128.
+- **Nivel 2:** recorte duro a ±80, amplificado 1,5 veces.
+- **Nivel 3:** *bitcrusher*, con 4 bits de resolución y retención de muestra cada 2 (8 kHz efectivos).
+
+Además, el tono del clip sube hasta un 37 % cuanto más fuerte y más alto es el nivel de la voz (*pitch bend*). Al resultado distorsionado se le suma un término de **modulación en anillo** entre clip y voz, `(clip × voz) / 256`, que produce un timbre que ninguna de las dos fuentes tiene por separado.
+
+**6.6 Salida.** Un filtro pasa-bajos de un polo (coeficiente 3/4, corte ≈3,5 kHz) suaviza los bordes de la distorsión. La señal, limitada a ±127, se multiplica por la envolvente de salida (máximo ±32 512, la escala completa de 16 bits) y se atenúa con `VOLUMEN_SHIFT = 2` (−12 dB) para no saturar el amplificador. Esa muestra de 16 bits se duplica en los canales L y R.
+
+### 7. Del concepto a la implementación
+
+| Concepto | Implementación |
+| :--- | :--- |
+| **Par** (dos personas) | Sonido solo con botón + voz; si falta uno, hay figura pero el parlante queda en silencio |
+| **Dualidad** (fusión) | Mezcla previa a la distorsión, *pitch bend* por voz y modulación en anillo |
+| **Tres niveles** de distorsión | Niveles 1–3 según la amplitud de la voz, con histéresis |
+| **Unión** (lo que se deja ir, se va) | Rampas de envolvente: al soltar o callar el sonido se detiene en ≈16 ms |
+| **Sin memoria** | La voz no se graba: se procesa muestra a muestra. Solo existe una ventana circular de 256 muestras (16 ms) que se sobrescribe constantemente y se usa para dibujar |
+| **Visualizar** | La mezcla se envía por USB serial a p5.js |
+
+### 8. Comunicación con p5.js
+
+El núcleo 0 envía por USB (CDC) una línea de texto unas 30 veces por segundo:
+
+```
+D,boton,nivel,amplitud,envSalida,w0,w1,...,w63
+```
+
+- `boton` (0–4), `nivel` (0–3), `amplitud` (voz efectiva en cuentas del ADC), `envSalida` (0–256, qué tanto suena el parlante).
+- `w0…w63`: 64 puntos de la mezcla (valores 0–255, centrados en 128), tomados cada 4 muestras sobre los últimos 16 ms. Se copian primero a un arreglo local para que la figura no cambie mientras se imprime.
+
+El sketch de p5.js lee el puerto con la API Web Serial (Chrome o Edge) y dibuja curvas polares con esos 64 puntos. Cuando `envSalida` es bajo (solo participa una persona), la figura se muestra tenue y sin sonido.
+
+### 9. Compilación y parámetros ajustables
+
+El `CMakeLists.txt` construye el ejecutable `examen-v02` para la placa `pico2_w`, genera `i2s.pio.h` y enlaza `pico_stdlib`, `hardware_adc`, `hardware_pio`, `pico_multicore` y `pico_cyw43_arch_none`. La salida USB está activada y la UART, desactivada.
+
+| Constante (`main.c`) | Valor | Función |
+| :--- | :--- | :--- |
+| `SAMPLE_RATE` | 16000 | Frecuencia de muestreo del motor y del DAC |
+| `UMBRAL_VOZ`, `NIVEL_DIST_2`, `NIVEL_DIST_3` | 350, 650, 1000 | Umbrales de los niveles de voz |
+| `HOLD_VENTANAS` | 10 | Sostén entre sílabas (200 ms) |
+| `ANTI_ACOPLE_K` | 3 | Cuánto se descuenta del sonido propio del parlante |
+| `VOZ_GANANCIA` | 2 | Peso de la voz en la mezcla |
+| `SUAVIZADO` | 3 | Filtro pasa-bajos final (4 = sin filtro) |
+| `PITCH_BEND_SHIFT` | 10 | Cuánto sube el tono del clip al hablar fuerte |
+| `VOLUMEN_SHIFT` | 2 | Atenuación digital hacia el DAC (−12 dB) |
+| `MODO_DIAGNOSTICO` | 0 | 1 = imprime ruido del micrófono, nivel y pulsos falsos para calibrar |
+
+### 10. Decisiones de diseño y limitaciones
+
+- **Evolución PWM → I2S.** La primera versión (respaldada en `main_pwm_original_c.bak`) generaba el audio por PWM de 8 bits en GPIO 15, con una interrupción de temporizador a 16 kHz. Pasar al DAC I2S da resolución de 16 bits, elimina la portadora de PWM que había que filtrar y fija el ritmo de muestreo por hardware.
+- **Dependencia de la ganancia del micrófono.** Los umbrales de voz dependen de cuánto se abra el trimmer del MAX4466 y de la distancia a la boca. Hay que calibrarlos con `MODO_DIAGNOSTICO`.
+- **Acople acústico.** Como la voz forma parte del sonido que sale por el parlante, existe un lazo micrófono → parlante → micrófono. El código lo mitiga (anti-acople, sostén, filtro pasa-bajos) pero no lo elimina: se necesita separar físicamente micrófono y parlante y no abusar del volumen.
+- **Ancho de banda.** Los clips se almacenan a 8 kHz (hasta 4 kHz de ancho de banda), suficiente porque su energía está bajo 1,3 kHz.
+- **Parámetros empíricos.** Los valores de la tabla de la sección 9 se ajustaron probando en el montaje real y pueden requerir cambios con otro micrófono o parlante.
 
 ## Descripción del proceso de desarrollo
 
@@ -166,8 +316,6 @@ se detiene el sonido
 ![esquematicoexamen](imagenes/esquematicoexamen.jpg)
 
 ## Lista de materiales
-(incluir lo conseguido prestado o de laboratorio de interacción digital)
-(boletas)
 | Material | Proveedor | Precio unitario | Enlace | Cantidad grupo-02 | Cantidad total | Precio total |  
 |---|---|---:|---|---:|---:|---:|
 | raspberry pi pico 2w | MCI Electronics | $14.990 | [Comprar](https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/) | 1 | 1 | $14.990 |
