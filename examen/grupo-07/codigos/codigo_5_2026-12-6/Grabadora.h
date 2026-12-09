@@ -34,9 +34,6 @@ class Grabadora {
   public:
 
   // --- configuración ---
-  // nombre del mensaje. OJO: "mensajito" tiene 9 letras; si FatFs está en modo
-  // de nombres cortos (8.3) la grabación falla con FR_INVALID_NAME.
-  // En ese caso usar "0:/mensaje.wav" (aquí y en nada más: Sonidito lo lee de aquí)
   static constexpr const char* ARCHIVO_MENSAJE   = "0:/mensajito.wav";
   static constexpr const char* ARCHIVO_TEMPORAL  = "0:/mensaje.tmp";
   static constexpr const char* ARCHIVO_RESPALDO  = "0:/mensaje.bak";
@@ -44,16 +41,8 @@ class Grabadora {
   static constexpr uint8_t  PIN_MICROFONO = 26;     // GP26 = ADC0
   static constexpr uint32_t FRECUENCIA_MUESTREO = 22050;
 
-  // ganancia digital extra (1 = ninguna). Subir solo si la grabación sale muy bajita
-  // y la ruedita del MAX4466 ya está alta
+  // ganancia digital extra (1 = ninguna)
   static constexpr int GANANCIA_DIGITAL = 1;
-
-    // cada cuántas muestras se imprime el nivel (4096 = unos 190 ms)
-  static constexpr uint32_t MUESTRAS_POR_NIVEL = 4096;
-
-  // para mostrar también dB SPL aproximados: dB SPL = dBFS + CALIBRACION_DB
-  // 0 = no se muestran (ver explicación en la respuesta)
-  static constexpr float CALIBRACION_DB = 0.0f;
 
   // --- lo que main puede leer ---
   // true mientras se está grabando
@@ -68,10 +57,6 @@ class Grabadora {
   uint32_t bytesDatos = 0;     // bytes de audio escritos en el archivo
   int32_t dcQ8 = 0;            // nivel de reposo del micrófono (para quitarlo)
   bool errorEscritura = false;
-
-  uint64_t sumaCuadrados = 0;   // para el nivel promedio (RMS)
-  uint32_t muestrasNivel = 0;
-  int32_t picoNivel = 0;
 
   // constructor: solo prepara el objeto; el hardware se inicia en iniciar()
   Grabadora();
@@ -103,13 +88,6 @@ class Grabadora {
   void escribirMuestras(uint32_t cuantas);
   void pararCaptura();
   bool reemplazarMensaje();
-  void imprimirNivel();
 };
-
-// ------------------------------------------------------------
-// DECLARADO PARA DESPUÉS (no implementado)
-// ------------------------------------------------------------
-// - filtros de ruido y control automático de volumen
-// - descartar grabaciones demasiado cortas (un toque sin querer)
 
 #endif
