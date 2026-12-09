@@ -182,11 +182,12 @@ se detiene el sonido
 | cables dupont hembra-hembra (pack 20) | Afel | $1.000 | [Comprar](https://afel.cl/products/pack-20-cables-de-conexion-hembra-hembra) | 1 | 1 | $1.000 | 
 | cables caiman a dupont macho (kit 10) | Afel | $2.500 | [Comprar](https://afel.cl/products/kit-10-cables-caiman-a-dupont-macho) | 1 | 1 | $2.500| 
 | micrófono MAX4466 | Afel | $2.990 | [Comprar](https://afel.cl/products/modulo-microfono-amplificador-max4466) | 1 | 1 | $2.990 | 
-| acrílico | Sodimac | $15.000 | [Comprar](https://norglas.cl/?srsltid=AY6E962ENhAJjkmaPLsx7MtpS95zZKCVaiMqpRLO8RY6cOnRgUGE66eT) | 1 | 1 | $15.000|
+| acrílico | norglas | $15.000 | [Comprar](https://norglas.cl/?srsltid=AY6E962ENhAJjkmaPLsx7MtpS95zZKCVaiMqpRLO8RY6cOnRgUGE66eT) | 1 | 1 | $15.000|
 | Amplificador PAM8403 3w x 2 con Potenciometro | Afel | $2.500 | [Comprar](https://afel.cl/products/amplificador-pam8403-3w-x-2-con-potenciometro/) | 1 | 1 | $2.500 |
+| Módulo Decodificador Dac I2s Pcm5102 | Afel | $2.500 | [Comprar](https://www.mercadolibre.cl/modulo-dac-pcm5102-i2s-audio-hifi-raspberry-esp32-arduino/p/MLC59653273#polycard_client=search-desktop&be_origin=backend&overlay_label=not_apply&search_layout=grid&position=1&type=product&tracking_id=bd6c7672-1891-446e-8a14-362575ec2b97&overlay_label_capability=not_apply&wid=MLC2446126033&sid=search) | 1 | 1 | $5.890 |
 | Impresión 3D para soporte Láser | LID - UDP | — | — | — | — | $0 |
 
-  total: $288.810
+  total: $294.700
   
  ## Origen de los materiales
 
@@ -206,15 +207,7 @@ se detiene el sonido
 - **Amplificador PAM8403:** comprado por el grupo.
 - **Impresión 3D del soporte láser:** realizada gracias al LID.
 
-## Horas de trabajo
 
-El proyecto 3 fue nuestro gran avance de propuesta y nos dio un primer paso para el trabajo final.
-
-Después de eso, buscamos referentes y trabajamos en mejorar la idea del proyecto. Durante las clases avanzamos con lluvias de ideas sobre lo que se podría lograr y las cosas que había que descartar. También empezamos el código de a poco.
-
-En la semana de avances nos enfocamos en la compra de los materiales que necesitábamos y armamos el Excel. Luego volvimos al código y comenzamos el README.
-
-El domingo 06-12-2026 logramos que todo funcionara: las conexiones, el código y el proyecto en general, y ya teníamos los modelados de las partes de la carcasa. Los días previos al examen nos enfocamos en terminar el README con lo que nos faltaba.
 
 ## Uso de ia
 *Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
