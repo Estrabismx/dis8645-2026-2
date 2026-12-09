@@ -44,6 +44,8 @@ Esto nos llevó a reflexionar sobre la obra de Christine Sun Kim y cómo ella vi
 
 Con respecto al audio, utilizamos paneo estéreo, que es colocar o mover un sonido a cualquier punto del campo estéreo de un sistema de reproducción.
 
+Algo importante a aclarar es que **Insano444** estaba inicialmente pensado para ser una consola inalámbrica y transportable, pero decidimos omitirlo para esta entrega para enfocarnos en una cosa a la vez y no sobrecargarnos.
+
 ---
 
 ## Clases y código del proyecto
@@ -316,5 +318,5 @@ Desglosamos nuestros referentes en distintas categorías.
 
 ## Prompts usados
 
-[Chats con Claude](falta link)
+[Chats con Claude]()
 
