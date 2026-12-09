@@ -265,17 +265,16 @@ En esta sección se registran las compras realizadas para el proyecto. Cada comp
 
 #### Compra Afel
 
+![Primera boleta de Afel](./imagenes/boleta-afel-1.jpg)
+
+![Segunda boleta de Afel](./imagenes/boleta-afel-2.jpg)
 
 #### Compra Mechatronic Store
 
+![Boleta de Mechatronics](./imagenes/boleta-afel.jpg)
 
 #### Compra de filamentos
 
-<!-- Agregar aquí la fotografía de la boleta correspondiente a la compra de filamentos. -->
-
-#### Otra compra
-
-<!-- Agregar aquí el nombre de la tienda, una breve descripción de la compra y la fotografía de la boleta. Esta sección queda disponible para que otro integrante agregue una compra pendiente. -->
 ## Resultados y futuras versiones
 
 El prototipo pasó de una interacción simulada en Wokwi a pruebas en hardware de lectura desde microSD, reproducción por I2S y grabación de voz en WAV. Comprobamos la respuesta de los pulsadores con cables caimán y preparamos el circuito principal para la carcasa.

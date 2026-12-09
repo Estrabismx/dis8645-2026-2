@@ -184,7 +184,7 @@ Este esquema, elaborado en KiCad, muestra cómo se conectan la Raspberry Pi Pico
 |-----------|------------|
 | [Esquemático v1](https://github.com/santiagocifuvelez/dis8645-2026-2/blob/main/examen/grupo-05/imagenes/prototipov1/esquematicov1.jpeg) |             |
 
-![KiCad proyecto](./imagenes/te-escucho-sonar-santiago-kicad.png)
+![KiCad proyecto](./imagenes/te_escucho_sonar_santiago_kicad.png)
 
 ## Carcasa
 

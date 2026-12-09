@@ -326,7 +326,7 @@ Por otro lado, nos interesó recuperar la apariencia de las radios tradicionales
 <https://wokwi.com/projects/480948910221458433> 
 
 **Versión-02**
-- Este wokwi lo tuvimos de mejora al anterior, en donde cada botón no cuenta con una categoría encasillada y la eliminación de la perilla de volumen.
+- Este wokwi lo tuvimos de mejora al anterior, en donde cada botón no cuenta con una categoría encasillada y la eliminación de la perilla de tono.
 
 <https://wokwi.com/projects/482233139740825601>
 
@@ -437,10 +437,6 @@ El Roland AIRA Compact P-6 es un sampler compacto diseñado para organizar muest
 ### Korg Volca Sample
 
 El Korg Volca Sample es un reproductor de muestras compacto con memoria interna de sonidos precargados, botones para activar cada pista y perillas para controlar su tono y volumen. Este referente es clave porque pudimos tocarlo e interactuar con él en clases, comprobando en la práctica la respuesta táctil de un sistema que reproduce audios ya guardados sin necesidad de grabar en el momento.
-
-### Adafruit Audio FX Sound Board
-
-Adafruit Audio FX Sound Board es un dispositivo que permite reproducir sonidos mediante botones físicos. Incluye una función para cambiar al siguiente sonido con cada pulsación y volver al primero cuando termina la secuencia.
 
 ## Bibliografía en apa
 
