@@ -250,7 +250,7 @@ El domingo 06-12-2026 logramos que todo funcionara: las conexiones, el código y
 
 - **Responsabilidad** debemos y aprendimos a hacernos cargo de nuestras decisiones y también que cada una de estas puede repercutir en el equipo
 
-***Equivocarse o fallar esta bien y este es parte del proceso***
+***Equivocarse o fallar esta bien y esto es parte del proceso***
 
 ## Dificultades 
 - Durante los primeros días del proyecto, **la Raspberry no encendía**. Nos preocupamos porque pensamos que la habíamos echado a perder, así que compramos otro cable para conectarla, pero ese no era el problema. Después de investigar, creímos que el led debía estar siempre encendido, pero no era así, y además el computador la detectaba sin problemas. Aprendimos que conviene probar primero antes de volvernos locas buscando una solución. 
