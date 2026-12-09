@@ -542,9 +542,9 @@ Luego, fue integrado el segundo circuito integrando MPR121, el DFplayer y el par
 ### V3 — Prueba de reproducción con DFPlayer Mini
 
 
-| Versiones de código | Imagenes |
+| Versiones de código | |
 |---|---|
-|[V4-ejercicio-con-MPR121-DFplayer-Parlante](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-1/v4)| |
+|[V3-ejercicio-con-DFplayer-Parlante](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-29/v3)|  |
 
 En esta etapa probamos la reproducción de audio con la Raspberry Pi Pico 2 W, el DFPlayer Mini, una tarjeta microSD y un parlante. Preparamos 21 archivos MP3 numerados del `0001.mp3` al `0021.mp3`. Todos eran copias del mismo audio, porque el objetivo era probar la selección de pistas y la comunicación entre la Pico y el reproductor.
 
@@ -615,7 +615,7 @@ Entrégame el código completo de cada archivo, incluido `CMakeLists.txt` con to
 
 | Versiones de código | Imagenes |
 |---|---|
-|[V4-ejercicio-con-MPR121-DFplayer-Parlante](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-1/v4)| |
+|[V4-ejercicio-con-MPR121-DFplayer-Parlante](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-1/v4)| ![v3-v4](./examen/grupo-05/imagenes/v3.gif) |
 
 **Clases**
 - MPR121 configura los dos módulos táctiles y lee qué electrodos están presionados.
@@ -627,22 +627,18 @@ Entrégame el código completo de cada archivo, incluido `CMakeLists.txt` con to
 - En la V4, cuando se mantenían varios puntos presionados, sonaba el último que se tocó; al soltarlo, volvía a sonar el contacto más reciente que siguiera presionado, y al soltar todos los puntos, el audio se detenía. En la versión final este comportamiento cambió: con dos o más puntos tocados, el audio se corta y los cuatro LED parpadean rápido.
 - En la V4, el potenciómetro regulaba el volumen de la mayoría de las pistas y definimos un volumen fijo de 17/30 para los puntos 4, 5, 10, 11, 14, 15, 19 y 21. En la versión final, los puntos con volumen fijo siguen la tabla de clasificación de los sonidos y suenan a 30/30. El punto 21, República, corresponde al punto común y enciende los cuatro LED de recorrido.
 
-![v3-v4](./examen/grupo-05/imagenes/v3.gif)
-
 ### V5 — Interruptor y detección de toques simultáneos
 
 Para la V5, usamos ChatGPT para incorporar un interruptor de encendido y apagado y cambiar la forma en que el sampler respondía a los toques simultáneos. En la V4 sonaba el último punto tocado. En la V5, al tocar dos o más puntos a la vez, el audio se detenía y se encendía un LED amarillo de aviso.
 
 | Versiones de código | Imagenes |
 |---|---|
-| [V5 — Interruptor y multitoque](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-4) | |
+| [V5 — Interruptor y multitoque](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-4) | ![v5](./imagenes/v5.gif) |
 
 **Observaciones de esta fase (V5)**
 
 - Agregamos un LED verde para indicar que el sampler estaba encendido y uno rojo para indicar que estaba apagado.
 - Cuando volvía a quedar un solo punto tocado, su pista se reproducía desde el inicio.
-
-![v5](./imagenes/v5.gif)
 
 ### V6 — Barrido de encendido y avisos con los LED de recorrido
 
@@ -650,22 +646,20 @@ Para la V6, usamos ChatGPT para que los cuatro LED de los recorridos indicaran t
 
 | Versiones de código | Imagenes |
 |---|---|
-| [V6 — Barrido de encendido y avisos](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-6/v6) |  |
+| [V6 — Barrido de encendido y avisos](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-6/v6) | ![v6](./imagenes/v6.jpeg) |
 
 **Observaciones de esta fase (V6)**
 
 - Al encender el sampler, los LED se iluminan en secuencia en el orden Santiago, Tomás, Nicolás y Francisca.
 - Si se tocan dos o más puntos, el audio se corta y los cuatro LED de recorrido parpadean rápido. Ese mismo parpadeo también indica fallas en los sensores táctiles o errores del reproductor de audio.
 
-![v6](./imagenes/v6.jpeg)
-
 ### V7 — Diagnóstico de audio, sensibilidad y barrido de luces
 
- Versiones de código | Imagenes |
-|---|---|
-| [V6 — Barrido de encendido y avisos](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-6/v6) |  |
-
 Para la V7, usamos GitHub Copilot para revisar por qué algunos puntos del mapa reproducían audios de otro recorrido. Agregamos un diagnóstico en el monitor serie que muestra qué índice solicita el sensor y qué índice reporta el DFPlayer Mini. También actualizamos los puntos con volumen fijo, ajustamos la sensibilidad de los sensores y duplicamos el barrido de luces al encender el sampler.
+
+| Versiones de código | Imágenes del proceso tangible |
+|---|---|
+| [V7 — Diagnóstico de audio y ajustes del sampler](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-12-8/V7) | ![v7](./imagenes/v7.jpeg) |
 
 **Resumen de la solicitud a Copilot**
 
@@ -674,9 +668,7 @@ Agrega un diagnóstico al monitor serie para comparar el índice de pista que so
 Fija el volumen en 30/30 para los puntos 3, 4, 8–15 y 19–21. Respecto de la V6, agrega los puntos 3, 8, 9, 12, 13 y 20 a la lista de volumen fijo y devuelve el control por perilla al punto 5. La perilla debe ajustar el volumen de los puntos 1, 2, 5, 6, 7, 16, 17 y 18.
 ```
 
-| Versiones de código | Imágenes del proceso tangible |
-|---|---|
-| V7 — Diagnóstico de audio y ajustes del sampler | Foto del montaje o captura del monitor serie |
+
 
 **Clases**
 
@@ -692,7 +684,7 @@ Fija el volumen en 30/30 para los puntos 3, 4, 8–15 y 19–21. Respecto de la 
 - Al encender el sampler, el barrido recorre dos veces los LED en el orden Santiago, Tomás, Nicolás y Francisca.
 
 [Video demostración](https://youtu.be/x8JhEoaPz0g)
-![v7](./imagenes/v7.jpeg)
+
 
 
 ## Pseudocódigo
