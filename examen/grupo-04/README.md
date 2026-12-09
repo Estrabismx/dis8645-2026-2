@@ -44,6 +44,8 @@ Esto nos llevó a reflexionar sobre la obra de Christine Sun Kim y cómo ella vi
 
 Con respecto al audio, utilizamos paneo estéreo, que es colocar o mover un sonido a cualquier punto del campo estéreo de un sistema de reproducción.
 
+Algo importante a aclarar es que **Insano444** estaba inicialmente pensado para ser una consola inalámbrica y transportable, pero decidimos omitirlo para esta entrega para enfocarnos en una cosa a la vez y no sobrecargarnos.
+
 ---
 
 ## Clases y código del proyecto
@@ -206,13 +208,33 @@ Perder.
 
 ## Proceso armado
 
+Prueba de sonido.
 
+![fotos prueba de sonido](./imagenes/prueba-sonido.jpg)
+
+Soldadura.
+
+![fotos soldando](./imagenes/soldado1.jpg)
+
+![fotos soldando](./imagenes/soldado2.jpg)
+
+Ensamblaje carcasa 1.
+
+![fotos ensamblaje carcasa 1](./imagenes/ensamblaje-carcasa1.jpg)
+
+Ensamblaje carcasa 2.
+
+![fotos ensamblaje carcasa 2](./imagenes/ensamblaje-carcasa2.jpg)
 
 ---
 
 ## Modelado carcasa
 
-Nos referenciamos de la consola nintendo switch ya que es es fácil de entender, cada lado cuenta con sus respectivos botones y joystick, además para el usuario le es más facil de maniobrar y usar. 
+Nos referenciamos de la consola nintendo switch ya que es es fácil de entender, cada lado cuenta con sus respectivos botones y joystick, además para el usuario le es más fácil de maniobrar y usar. 
+
+También en la funcionalidad y estructura de las consolas antiguas como la "GameBoy Advance", las cuáles poseían la cantidad justa de botones y cada uno tenía un propósito definido.
+
+El modelado fue realizado en Rhino.
 
 ![conexiones carcasa 1](./imagenes/conexiones.jpg)
 
@@ -252,15 +274,15 @@ Desglosamos nuestros referentes en distintas categorías.
 
  6. **Control de Wii:** Utiliza el mismo sensor (giroscopio) que utilizaremos; para los juegos que necesitan detectar la posición del control, como mario kart, club penguin, tenis, entre otros.
 
+ 7. **Nintendo Switch Lite:** Es un dispositivo fácil de entender, cada lado cuenta con sus respectivos botones y joystick, además para el usuario le es más fácil de maniobrar y usar. 
+
 ### Referentes de audio:
 
- 7. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. Este es el mantra/guía de nuestro juego, ya que deseamos que el usuario solo se guíe o en su mayoría se guíe por el sonido. 
+ 8. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. Este es el mantra/guía de nuestro juego, ya que deseamos que el usuario solo se guíe o en su mayoría se guíe por el sonido. 
 
- 8. **Bohemian Rhapsody de Queen y Left and Right de Charlie Puth feat. Jungkook:** Elegimos estos dos referentes por el uso del paneo en ambas melodías, esto se refiere a que parte del audio se escucha como que el audio se moviera de izquierda a derecha o viceversa, que es lo que queremos lograr con el juego.
+ 9. **Bohemian Rhapsody de Queen y Left and Right de Charlie Puth feat. Jungkook:** Elegimos estos dos referentes por el uso del paneo en ambas melodías, esto se refiere a que parte del audio se escucha como que el audio se moviera de izquierda a derecha o viceversa, que es lo que queremos lograr con el juego.
 
- 9. **Super mario bros:** Lo utilizamos de referencia para los sonidos al subir de nivel o perder, esto debido a que es bastante reconocible a día de hoy.
-
- 10. **Cover de Look What You Made Me Do de Taylor Swift como audio 3D por Officially3D:** Lo escogimos porque es una representación del audio binaural.
+ 10. **Super mario bros:** Lo utilizamos de referencia para los sonidos al subir de nivel o perder, esto debido a que es bastante reconocible a día de hoy.
 
 ---
 
@@ -288,11 +310,13 @@ Desglosamos nuestros referentes en distintas categorías.
 
 [izotope - What is Panning in Music?](https://izotope.com/community/blog/what-is-panning-in-music) 
 
-[ArtForum - El Arte de Christine Sun Kim](https://www.artforum.com/features/christine-sun-kim-mara-mills-whitney-museum-review-1234728306/) 
+[ArtForum - El Arte de Christine Sun Kim](https://www.artforum.com/features/christine-sun-kim-mara-mills-whitney-museum-review-1234728306/)
+
+[Nintendo - Nintendo Switch Lite](https://www.nintendo.com/es-cl/gaming-systems/switch/lite/)
 
 ---
 
 ## Prompts usados
 
-[Chats con Claude](falta link)
+[Chats con Claude]()
 
