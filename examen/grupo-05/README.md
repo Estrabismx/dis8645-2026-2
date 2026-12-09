@@ -225,11 +225,11 @@ Este esquema, elaborado en KiCad, muestra cómo se conectan la Raspberry Pi Pico
 
 ## Carcasa
 
-La carcasa de *Te escucho sonar Santiago* fue inspirada por el proyecto **1-Bit Symphony** de Tristan Perich, principalmente por la manera en la que fueron enmarcados los componentes de la obra, la cual está muy alineada a un principio propio como grupo: la transparencia expositiva, para que cualquier persona que tenga la oportunidad de ver este proyecto vea que detrás de lo que se da por hecho existe todo un trabajo pensado por un ser humano, y que incluso se puede dejar su huella intencional en lo que se realice.
+La carcasa de *Te escucho sonar Santiago* fue inspirada por **TOCCO**, la escultura sonora interactiva del artista Gabriele Modica. En esta obra, quien interactúa toca superficies metálicas (aluminio, latón y cobre), cierra con su cuerpo un circuito eléctrico y activa respuestas sonoras mediante sensores táctiles capacitivos. De TOCCO rescatamos que la obra no se observa, se toca: le espectadore se convierte en el instrumento y en coautore, y el contacto físico se vuelve un acto creativo que reduce la distancia entre el cuerpo y la obra. También rescatamos su manera de integrar la tecnología dentro de una pieza escultórica mínima, que invita al silencio, a la presencia y a la reflexión.
 
-![1-bit-symphony](./imagenes/1-bit-symphony.jpeg)
+![TOCCO de Gabriele Modica](./imagenes/tocco.jpeg)
 
-La transparencia además nos dio la oportunidad de reforzar nuestro concepto de "escuchar sonar Santiago", revelando en la obra el croquis de la ciudad de Santiago de Chile realizado con cobre, material que hace homenaje al territorio, y en un cuadro a manera de obra museográfica. Es aquí donde comenzamos a integrar diversos materiales, tecnologías e intenciones, para que le usuarie sienta cercana una artesanía como este proyecto y, a la vez, tenga presente que estas pueden converger para crear un mensaje que se pueda recordar y, sobre todo, que nos lleve a reflexionar, en este caso, sobre el entorno y el sonido.
+Esa manera de entender la obra dialoga con nuestro concepto de "escuchar sonar Santiago": revelamos el croquis de la ciudad de Santiago de Chile realizado con cobre, material que hace homenaje al territorio y que, como en TOCCO, funciona a la vez como superficie e interfaz sonora, y lo presentamos en un cuadro a manera de obra museográfica. A esto sumamos un principio propio como grupo: la transparencia expositiva, para que cualquier persona que tenga la oportunidad de ver este proyecto vea que detrás de lo que se da por hecho existe todo un trabajo pensado por un ser humano, y que incluso se puede dejar su huella intencional en lo que se realice. Es aquí donde comenzamos a integrar diversos materiales, , para que le usuarie sienta cercana una artesanía como este proyecto y, a la vez, tenga presente que estas pueden converger para crear un mensaje que se pueda recordar y, sobre todo, que nos lleve a reflexionar, en este caso, sobre el entorno y el sonido.
 
 También, para aterrizar esta idea a un plano material, observamos la obra llamada Tube Map Radio de Yuri Suzuki, la cual es un mapa inspirado en un diagrama satírico creado por Harry Beck, diseñador original del mapa del metro de Londres, que representa las líneas y estaciones como un circuito eléctrico. Los lugares emblemáticos de este mapa están representados mediante componentes relacionados con sus funciones, incluyendo un altavoz donde se encuentra Speaker's Corner y una batería que representa la central eléctrica de Battersea.
 
@@ -245,7 +245,7 @@ Para brindar una experiencia interactiva más amable, inmersiva y libre de distr
 
 Además, consideramos importante incorporar en la carcasa un texto que acompañara la pieza y contextualizara su propósito. De esta manera, toda la composición de la carcasa forma parte de una experiencia que no solo busca interactuar con el sonido, sino también generar una reflexión complementaria. 
 
-Te escucho sonar Santiago está dentro de un cuadro de 300 mm x 300 mm, sobre una base de madera autónoma en la cual se encuentran la perilla, el parlante y una pequeña reflexión que refuerza el concepto de la obra.
+Te escucho sonar Santiago está dentro de un cuadro de 500 mm x 320 mm, sobre una base de madera autónoma en la cual se encuentran la perilla, el parlante y una pequeña reflexión que refuerza el concepto de la obra.
 
 Materiales utilizados:
 - Cobre
@@ -832,7 +832,9 @@ Dispositivo en el cual le usuarie interactúa con el instrumento mediante una he
 
 9. **Tube Map Radio** (ver sección Carcasa).
 
-10. **The Exhibit: Paper Circuits**.
+10. **TOCCO**, de Gabriele Modica (ver sección Carcasa).
+
+11. **The Exhibit: Paper Circuits**.
 
 # Bibliografía
 
@@ -850,8 +852,9 @@ Dispositivo en el cual le usuarie interactúa con el instrumento mediante una he
 - <https://ruido.mma.gob.cl/temas/> Ruido ambiental, Ministerio del Medio Ambiente
 - <https://ruido.mma.gob.cl/wp-content/uploads/2024/04/Minuta_Mapa_de_Ruido_Gran_Santiago_DRLO_MMA_2024.pdf> Minuta del Mapa de Ruido del Gran Santiago
 - <https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio/10221/33047/1/BCN_Regulacion_ruidos_Chile_Union_Europea_Francia_2022_FINAL.pdf> Regulación de ruido ambiental, Biblioteca del Congreso Nacional
-- <https://arts.mit.edu/tristan-perichs-1-bit-symphony> 1-Bit Symphony, de Tristan Perich
 - <https://yurisuzuki.com/archive/works/tube-map-radio/> Tube Map Radio, de Yuri Suzuki
+- - <https://www.gabrielemodica.com/tocco> TOCCO, de Gabriele Modica
+
 
 ## Referencias
 
