@@ -6,182 +6,513 @@
 - [23 - Camila Ramírez](https://www.github.com/Estrabismx)
 - [29 - Bianka Vilchez](https://www.github.com/biankavilchez)
 
-## sobre el proyecto
+#### Roles de trabajo
 
-El proyecto consiste en el diseño de un dispositivo sonoro interactivo que permite capturar sonidos del entorno, buscando que la voz sea uno de sus principales registros, para transformarlos mediante distintos efectos y modulaciones. Cada grabación puede ser intervenida y almacenada de forma aleatoria, generando una superposición de capturas. De esta manera, cada nuevo registro se incorpora a los anteriores, transformando progresivamente el sonido bajo una lógica de acumulación y edición irreversible.
+| Sección | Lidera | Apoya | Qué incluye |
+|---|---|---|---|
+| Concepto e investigación | Bianka Vilchez | Camila Ramírez y Dayana Pañitrur | Marco teórico (Schafer, Miyara), pregunta del proyecto, referentes |
+| Diseño de interacción | Bianka Vilchez y Dayana Pañitrur | Camila Ramírez | Interfaz, coreografía, comportamiento de las luces |
+| Visuales de pantalla | Bianka Vilchez | Camila Ramírez | Estados de la pantalla, colores de los efectos, animaciones |
+| Carcasa | Camila Ramírez | n/a | Modelado y fabricación |
+| Hardware | Camila Ramírez | n/a | Conexiones del Daisy Pod, pantalla, SD, parlante, armado |
+| Código: grabación y mezcla | Camila Ramírez | n/a | Grabación, guardado en la mezcla, SD, reproducción |
+| Código: edición y efectos | Dayana Pañitrur | n/a | Modo editar, los 9 efectos y sus parámetros |
+| Código: pantalla y luces | Bianka Vilchez | n/a | Dibujo en la TFT, LEDs, transiciones |
+| Documentación | Dayana Pañitrur | Bianka Vilchez | README, diagramas, BOM, horas de trabajo |
 
-A través de este proceso, el dispositivo explora cómo un sonido puede transformar sus características originales hasta volverse irreconocible, dando origen a nuevas composiciones, texturas sonoras o ruidos. La experiencia depende de la participación del usuario, quien interviene en la transformación de los registros y descubre cómo estos cambios modifican su percepción e interpretación. Así, el proyecto busca indagar en cómo un sonido puede cambiar su significado y qué recuerdos o sensaciones puede evocar, incluso cuando su origen deja de ser identificable.
+## YARETA
 
-#### ¿Qué es el sonido, la música y el ruido?
+### Dispositivo de experimentación sonora
 
-Para desarrollar esta investigación, es necesario considerar qué entendemos por sonido, música y ruido, y cómo estos conceptos se relacionan entre sí. A partir de los textos Nunca vi un sonido, de R. Murray Schafer, y El sonido, la música y el ruido, de Federico Miyara, podemos abordar el sonido desde su relación con el entorno, la comunicación y la percepción.
+YARETA nace del interés por explorar cómo se puede transformar un sonido a través de la intervención humana y tecnológica. El proyecto busca entender qué características de un sonido se mantienen y cuáles cambian cuando es grabado, editado y combinado con otros registros. A partir de la acumulación y superposición de estos sonidos, el dispositivo permite crear una composición sonora formada por diferentes registros que se relacionan entre sí.
 
-##### R. Murray Schafer – Nunca vi un sonido
+Esta inquietud se relaciona con las ideas de R. Murray Schafer en ***Nunca vi un sonido***, donde plantea que ***Todo sonido es nuevo*** y que ***Ningún sonido puede ser repetido de manera exacta». También señala que «un sonido oído una vez no es lo mismo que un sonido oído dos veces, así como un sonido oído antes no es lo mismo que un sonido oído después*** Esto nos lleva a entender que cada vez que escuchamos un sonido nunca se escuchara de la misma forma debido a su origen. 
 
-Schafer plantea que el sonido forma parte de toda nuestra experiencia del mundo. Cada sonido es único, ocurre en un momento determinado y desaparece, ya que no puede repetirse de manera exactamente idéntica. También destaca que el sonido nos permite reconocer nuestro entorno, incluso aquello que permanece fuera de nuestro campo visual.
+Por otra parte, Federico Miyara explica que ***el oído puede analizar los componentes de un sonido y distinguirlos entre sí, incluso cuando ocurren al mismo tiempo***. También plantea que ****los sonidos nos entregan información sobre el entorno y que sus características influyen en la forma en que interpretamos lo que escuchamos***. Esto permite entender que reconocemos los sonidos tanto por sus características, por la información que obtenemos al escucharlos y por como lo imterpretamos.
 
-##### Federico Miyara – El sonido, la música y el ruido
+Al poner ambas perspectivas en diálogo surge una tensión: si cada experiencia sonora es diferente, pero somos capaces de reconocer ciertos rasgos de un sonido, ¿qué sucede cuando esos rasgos comienzan a transformarse? ¿Hasta qué punto podemos modificar un sonido antes de que deje de ser reconocible como aquello que le dio origen?
 
-Miyara plantea que el sonido hace posible el lenguaje formal o simbólico y, por lo tanto, la comunicación entre los seres humanos. Además, permite adquirir información contextual o ambiental sobre el medio en el que nos encontramos.
+Desde esta reflexión, **YARETA** busca explorar dos ideas:
 
-El autor también plantea que la música es una forma de hacer arte con el sonido. Para comprender esta relación, propone tres componentes generales del arte: estético, semántico y evocativo.
+Nos interesa descubrir cuánto podemos seguir reconociendo de un sonido después de modificarlo y combinarlo con otros. Es decir, qué características nos permiten identificar su origen y cuáles pueden cambiar durante el proceso de edición y superposición.
 
-Federico Miyara plantea que el ruido es un sonido no deseado o que interfiere con alguna actividad. Su percepción depende de quien lo escucha y del contexto en que se presenta. Para explicar esta idea, propone una situación en la que dos personas conversan mientras, al fondo, otras dos mantienen una conversación. Es probable que cada grupo perciba la conversación del otro como ruido, ya que interfiere con su propia comunicación. De esta manera, un mismo sonido puede ser información para quien lo produce o escucha intencionalmente, y ruido para quien lo percibe como una interferencia.
+Cada composición se forma a partir de distintos sonidos, por lo que cada resultado tiene características propias. Incluso cuando se utilizan los mismos parámetros de edición, los sonidos y las combinaciones que se generan entre ellos dan lugar a una composición diferente e irrepetible, debido a su origen.
 
-##### Componente semántico
 
-Se relaciona con el significado del sonido y su capacidad de comunicar. Una obra puede transmitir ideas o representar algo, aunque su interpretación puede ser ambigua y variar entre quienes la escuchan.
+### Investigación sobre las modificaciones sonoras
 
-Desde esta perspectiva, surge una interrogante: **¿cuándo un sonido deja de representar aquello que lo originó y comienza a significar algo diferente?**
+Para comprender cómo podemos intervenir y transformar los sonidos en YERETA, realizamos un análisis de referentes musicales y técnicas de manipulación sonora. A partir de esta investigación, identificamos distintas formas de modificar un sonido, desde su grabación hasta su edición, almacenamiento y posterior combinación con otros registros.
 
-A partir de estas ideas, comprendemos que el significado de un sonido está relacionado con su origen, pero también con la forma en que se transforma y es percibido. Una grabación puede comenzar siendo reconocible y estar asociada a una voz, un movimiento, el silencio o el ambiente; sin embargo, a medida que se modifica y se acumula con otros registros, puede perder las características que permiten identificar su procedencia y adquirir nuevos significados.
 
-Desde esta perspectiva, entendemos el dispositivo como un medio de exploración en el que cada persona construye su propia interpretación a partir de las transformaciones y el nivel de acumulación alcanzado. Así, un sonido puede dejar de representar aquello que lo originó y comenzar a percibirse como música, ruido, una textura o una nueva composición sonora.
 
-#### Terminología
+## Referentes conceptuales y análisis del sonido
 
-**Sonido:** antes de ser grabado
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>Pierre Schaeffer (1948)</h4>
+<p>Antes de las herramientas digitales, los sonidos se grababan y manipulaban mediante discos y cintas magnéticas. Con la llegada de las grabadoras de cinta, fue posible cortar fragmentos, unir distintas partes, repetir secciones mediante bucles (loops), cambiar la velocidad de reproducción e invertir el sentido de la cinta. También se podían reproducir varias grabaciones al mismo tiempo para mezclarlas y superponerlas, creando nuevas composiciones a partir de sonidos existentes.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/pierre-schaeffer.jpg" width="100%">
+</td>
+</tr>
+</table>
 
-**Audio:** cuando ya fue grabado y está en modo edición
+---
 
-**Audio guardado:** fue editado, o no, y ya está guardado en el conjunto de audios
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>Brian Eno (1973)</h4>
+<p>Los experimentos de Brian Eno con loops de cinta se remontan hasta el álbum colaborativo de 1973 (No Pussyfooting), junto a Robert Fripp, guitarrista de King Crimson. Para la grabación de este álbum, Eno empleó un experimento temprano de bucle de cinta sonido-a-sonido, en el que conectaba la guitarra de Robert Fripp a dos grabadoras que luego se reintroducían entre sí.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/brian-eno.jpg" width="100%">
+</td>
+</tr>
+</table>
 
-**Mezcla:** todo el conjunto de audios guardados sonando
+---
 
-### Interfaz [revisar]
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>Mr Tape: Modris Skaistkalns (1989–1991)</h4>
+<p>El trabajo como DJ de Modris Skaistkalns se basó en adaptar magnetófonos soviéticos de bobina abierta para mezclar, cortar y hacer scratch como si fueran tornamesas. Esto se debió a su contexto, ya que en Letonia conseguir vinilos occidentales era bastante complejo por el frío clima político de la Guerra Fría.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/mr-tape.png" width="100%">
+</td>
+</tr>
+</table>
 
-El dispositivo presenta una interfaz organizada en tres modos principales, cada uno con su propia jerarquía, que se deglosan en dos flujos de operación: 
+---
+
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>The Avalanches: Since I Left You (2000)</h4>
+<p>El grupo recopila fragmentos de distintas fuentes sonoras: discos antiguos, voces, instrumentos, sonidos de animales y grabaciones ambientales. Luego selecciona pequeños fragmentos, los recorta, modifica y combina para construir nuevas composiciones.</p>
+<p>En Since I Left You se utilizaron miles de samples, creando una especie de collage sonoro donde grabaciones de distintas épocas y procedencias se relacionan para formar una nueva pieza musical.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/the-avalanches.jpg" width="100%">
+</td>
+</tr>
+</table>
+
+---
+
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>William Basinski: The Disintegration Loops (2001–2002)</h4>
+<p>Basinski recuperó antiguas grabaciones musicales que había realizado en cintas magnéticas durante los años ochenta. Al intentar digitalizarlas en 2001, descubrió que las cintas se estaban deteriorando con cada reproducción: las partículas magnéticas se desprendían progresivamente, provocando pérdidas y alteraciones en el sonido.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/william-basinski.jpg" width="100%">
+</td>
+</tr>
+</table>
+
+---
+
+<table>
+<tr>
+<td width="55%" valign="middle">
+<h4>Salomé Voegelin: Cassette Album y Curatorial Performances (2025)</h4>
+<p>En Cassette Album, publicado por Flaming Pines, se reúne el trabajo de distintos artistas que crean composiciones a partir de instrucciones o partituras para cinta magnética (tape scores) desarrolladas por Voegelin.</p>
+<p>Cada artista interpreta estas instrucciones de manera particular, dando lugar a distintas composiciones sonoras. El proyecto explora las posibilidades de la cinta magnética como medio para grabar, almacenar, repetir y transformar sonidos.</p>
+<p>Por otra parte, en sus Curatorial Performances, Voegelin trabaja con la simultaneidad de distintos elementos, como voces, textos, composiciones y sonidos.</p>
+</td>
+<td width="45%" align="center" valign="middle" style="border-left: 1px solid #30363d; padding: 10px;">
+<img src="./imagenes/salome-voegelin.jpg" width="100%">
+</td>
+</tr>
+</table>
+
+Los seis referentes nos permitieron conocer distintas formas de trabajar con sonidos grabados, desde su manipulación mediante cintas magnéticas y loops hasta la edición, superposición y transformación de registros. Rescatamos especialmente las posibilidades de cortar, repetir, invertir, combinar y modificar sonidos, además de cómo estas técnicas permiten construir nuevas composiciones a partir de grabaciones
+
+### Referentes técnicos y análisis de dispositivos
+
+<!-- 1. KALEIDOLOOP -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>Kaleidoloop – Critter & Guitari</h3>
+      <p>El Critter & Guitari Kaleidoloop es un sampler y looper portátil diseñado para grabar sonidos, crear bucles con ellos y manipularlos en tiempo real.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>La interacción del usuario con los botones y el micrófono para grabar sonidos.</li>
+        <li>El manual explicativo como apoyo para comprender el funcionamiento de la interfaz.</li>
+        <li>La posibilidad de reproducir el sonido desde el mismo dispositivo o conectarlo a un amplificador.</li>
+        <li>La representación de la capacidad de almacenamiento mediante parpadeos de un LED, que queremos desarrollar visualmente a través de una pantalla.</li>
+      </ul>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/kaleidoloop.png" width="100%">
+    </td>
+  </tr>
+</table>
+
+<!-- 2. MOOG GRANDMOTHER -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>Moog Grandmother</h3>
+      <p>El Grandmother de Moog es un sintetizador analógico semimodular que cuenta con 41 puntos de conexión para vincular distintos módulos de sonido. También puede utilizarse individualmente, sin conectar cables.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>La generación de sonidos mediante osciladores.</li>
+        <li>La modificación del sonido en tiempo real a través de perillas y controles.</li>
+        <li>La organización visual de la interfaz y la jerarquía de los parámetros.</li>
+      </ul>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/grandmother.jpg" width="100%">
+    </td>
+  </tr>
+</table>
+
+<!-- 3. BEHRINGER MODAMP MODULE 1005 -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>Behringer MODAMP MODULE 1005</h3>
+      <p>Es un módulo Eurorack que combina un modulador en anillo (Ring Modulator) y un amplificador controlado por voltaje (VCA). Permite combinar dos señales para generar nuevos sonidos.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>La combinación de dos señales para generar una nueva sonoridad.</li>
+        <li>La transformación del sonido mediante modulación.</li>
+        <li>El uso de perillas para modificar el resultado sonoro.</li>
+        <li>Su relación directa con el efecto Ring Modulator de YERETA.</li>
+      </ul>
+      <p><a href="https://www.importwave.cl/products/behringer-modamp-1005-ring-modulator-vca-modulo-eurorack">Ver producto</a></p>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/behringer-modamp-1005.webp" width="100%">
+    </td>
+  </tr>
+</table>
+
+<!-- 4. NYQUIST BIT CRUSH -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>Nyquist – Bit Crush</h3>
+      <p>Es un pedal de efectos que utiliza componentes analógicos y produce un efecto similar a pixelar el sonido, haciendo que pierda nitidez.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>El efecto Bit Crushing como recurso para modificar la calidad del sonido.</li>
+        <li>La transformación de la textura sonora.</li>
+        <li>Su incorporación en nuestra sección de edición de audio.</li>
+      </ul>
+      <p><a href="https://notpedals.com/products/nyquist">Ver producto</a></p>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/nyquist-bit-crush.jpg" width="100%">
+    </td>
+  </tr>
+</table>
+
+<!-- 5. OP-1 FIELD -->
+<table>
+  <tr>
+    <td width="60%" valign="middle">
+      <h3>OP-1 Field – Teenage Engineering</h3>
+      <p>Es un sintetizador, sampler y caja de ritmos portátil que trabaja con la lógica de una grabadora de cinta de cuatro pistas. Incorpora micrófono y parlante para grabar, intervenir y escuchar sonidos.</p>
+      <p><strong>Qué rescatamos:</strong></p>
+      <ul>
+        <li>La grabación por capas, donde cada nueva toma se suma a las anteriores.</li>
+        <li>La visualización gráfica del sonido en pantalla.</li>
+        <li>La relación entre los colores de las perillas y los parámetros que se muestran en pantalla.</li>
+        <li>La acumulación de audios, similar a nuestro <code>conjuntoDeAudios</code>.</li>
+      </ul>
+      <p><a href="https://teenage.engineering/products/op-1">Ver producto</a></p>
+    </td>
+    <td width="1%" style="border-left: 1px solid #30363d;"></td>
+    <td width="39%" align="center" valign="middle">
+      <img src="./imagenes/op-1.jpg" width="100%">
+    </td>
+  </tr>
+</table>
+
+Los referentes técnicos nos permitieron comprender cómo se organizan las interfaces y cómo interactúa el usuario con botones, perillas y pantallas. También exploramos el funcionamiento de distintos efectos y sus posibilidades de modificación. A partir de estos referentes, seleccionamos los efectos que consideramos que nos pueden servir.
+
+### Terminología
+
+**Sonido:** Antes de ser grabado.
+
+**Audio:** Cuando ya fue grabado y está en modo edición.
+
+**Audio guardado:** Fue editado, o no, y ya está guardado en el conjunto de audios.
+
+**Mezcla:** Todo el conjunto de audios guardados sonando.
+
+
+## Microcontrolador: Daisy Seed
+
+![](./imagenes/daisy-pod.jpg)
+
+La Daisy Seed es un microcontrolador especializado en procesamiento de audio digital, diseñado para desarrollar instrumentos musicales, samplers y dispositivos de efectos sonoros. Permite programar y controlar distintas operaciones de audio mediante C++.
+
+Seleccionamos esta plataforma por su capacidad de procesamiento de audio, memoria y posibilidades de programación, que nos permiten trabajar con la grabación, edición, aplicación de efectos y reproducción de sonidos. La utilizamos junto a la Daisy Pod Rev5, que facilita la conexión de controles físicos y componentes necesarios para el funcionamiento del dispositivo.
+
+##  Interfaz 
+
+Para el desarrollo de la interfaz, tomamos como punto de partida el funcionamiento de la Daisy Pod Rev5, considerando sus capacidades, beneficios y limitaciones. 
+
+El dispositivo presenta una interfaz organizada en tres modos principales, cada uno con su propia jerarquía, que se desglosan en dos flujos de operación: 
 
 1. reproducción
-2. secuencia de grabación, edición y guardado.
+2. secuencia de grabación, edición y guardado
 
-![](./imagenes/interfaz-coreografia.png)
+### Flujo 1. Reproducción
 
-| Zona | Elemento | Función |
+| Elemento | Función |
+|---|---|
+| **Parlante** | Canal de salida por donde se reproduce el audio. |
+| **Pantalla** | Visualiza la información de los audios almacenados. |
+| **Botón REPRODUCCIÓN / DETENER** | Permite iniciar o detener la reproducción de los audios registrados. |
+| **Perilla de volumen** | Regula el volumen general de reproducción. |
+
+### Flujo 2. Grabación, edición y guardado
+
+| Etapa | Elemento | Función |
 |---|---|---|
-| **Reproducción** | Parlante | Canal de salida por donde se reproduce el audio. |
-| | Pantalla | Visualiza la información de los audios almacenados. |
-| | Botón reproducción / Detener | Permite iniciar o detener la reproducción de los audios registrados. |
-| | Perilla de volumen | Regula el volumen general de reproducción. |
 | **Grabación** | Micrófono | Medio de entrada por donde se captura el sonido. |
 | | Botón GRABAR | Activa la captura de sonido durante 10 segundos. |
 | | Pantalla | Muestra la cuenta regresiva de grabación. |
 | **Edición** | Perilla Encoder | Permite seleccionar los 8 efectos disponibles. |
-| | 2 perillas  | Permiten modificar los parámetros de los efectos seleccionados. |
-| | Botón Encoder | Guarda las modificaciones que realiza cada efecto. |
+| | 2 perillas | Permiten modificar los parámetros de los efectos seleccionados. |
+| | Botón Encoder | Confirma y guarda las modificaciones realizadas en cada efecto. |
+| **Guardado** | Botón GUARDAR | Almacena el audio editado en el conjunto de audios. |
 
-#### Carcasa
+<br>
 
-![](./imagenes/carcasa-bocetos1.png)
+### Coreografía
 
-![](./imagenes/carcasa-bocetos2.png)
+#### 01. Encendido del dispositivo
 
+- Se enciende el dispositivo al conectarlo a 5V. La pantalla muestra el nombre del proyecto como presentación inicial.
 
-#### Coreografía [revisar]
-
-##### 01. Encendido del dispositivo
-
-- Activar el interruptor tipo *switch* para iniciar el sistema. La pantalla muestra el nombre del proyecto como presentación inicial.
-
-##### 02. Zona de reproducción
-
-- Al encender el dispositivo, la pantalla muestra la información de los registros sonoros almacenados, incluyendo la cantidad de audios y sus representaciones gráficas.
-- Presionar el botón de reproducción para escuchar los audios acumulados.
-- Presionar nuevamente el botón de reproducción para detener
-- Girar la perilla de volumen para ajustar la intensidad sonora de la reproducción.
-
-##### 03. Zona de grabación
+#### 02. Zona de grabación
 
 - Presionar una vez el botón grabar para activar el micrófono e iniciar la captura de un nuevo sonido.
-- La pantalla muestra una cuenta regresiva de 10 segundos, durante los cuales el micrófono captura el sonido del entorno.
-- Al finalizar la cuenta regresiva, el registro queda almacenado temporalmente y disponible para su posterior edición.
+- La pantalla muestra una cuenta regresiva de 6 segundos, durante los cuales el micrófono captura el sonido del entorno.
+- Al finalizar la cuenta regresiva **o** presionar el botón para terminar de grabar, el registro queda almacenado temporalmente y disponible para su posterior edición.
 
-##### 04. zona de edición
+#### 03. zona de edición
 
-- Una vez finalizada la grabación, se habilitan los controles de edición para intervenir el nuevo audio.
-- Seleccionar uno de los nueve efectos disponibles, distribuidos en tres secciones.
-- Girar la perilla asociada a la sección correspondiente para modificar el parámetro del efecto y escuchar la transformación del sonido.
+- Una vez finalizada la grabación, se habilitan los controles de edición para intervenir el nuevo audio, con este último sonando en bucle.
+- Girar la perilla asociada a los efectos para seleccionar una de las nueve posiciones disponibles, siendo la primera el estado neutro, es decir, sin efecto.
+- Girar el par de perillas para modificar los parámetros del efecto seleccionado y escuchar la transformación del sonido.
+- Presionar el botón de la perilla selectora para guardar las modificaciones realizadas.
 - Repetir el procedimiento con otros efectos para acumular progresivamente modificaciones sobre el audio.
 - Ajustar el volumen específico del audio grabado mediante el control correspondiente.
 - Una vez finalizada la edición, presionar el botón GUARDAR para almacenar el audio intervenido.
 - El dispositivo incorpora el audio modificado junto con los audios anteriores, dejándolo disponible para su reproducción.
 
-#### Pantalla 
+#### 04. Zona de reproducción
 
-##### **1. zona de reproducción**
+- Al pasar a la fase de reproducción la pantalla muestra la información de los registros sonoros almacenados, incluyendo la cantidad de audios y sus representaciones gráficas.
+- Presionar el botón de reproducción para escuchar los audios acumulados.
+- Presionar nuevamente el botón para detener.
+- Girar la perilla contigua al parlante para ajustar el volumen general.
 
-La pantalla presenta una visualización de píxeles luminosos que se van iluminando progresivamente a medida que se guardan nuevos audios, representando visualmente la acumulación de registros.
+### Pantalla 
 
-En la parte superior se visualiza un contador numérico con la cantidad de audios guardados y la memoria disponible del dispositivo.
+##### Encendido del dispositivo 
 
-##### **2. zona de grabación**
+1. El dispositivo se enciende al conectarlo a una fuente de alimentación.
+2. La pantalla muestra el nombre del proyecto.
+3. Se reproduce una breve animación gráfica de presentación.
+4. Al finalizar la animación, la pantalla pasa al estado inicial: **Neutro**
 
-Al iniciar la grabación, la pantalla muestra una cuenta regresiva de 10 a 0 segundos. En la parte superior, una barra de progreso disminuye progresivamente para indicar el tiempo restante de captura.
+##### Neutro: resentar visualmente los audios acumulados.
 
-Al finalizar la grabación, la pantalla vuelve a mostrar la visualización general de los audios acumulados.
+1. Aparecen tres líneas horizontales de círculos en la zona central de la pantalla.
+2. Cada línea representa un canal de reproducción.
+3. Cada círculo representa un audio almacenado.
+4. El tamaño de los círculos depende de la duración del audio:
 
-##### **3. zona de edición**
+   | Duración | Tamaño del círculo |
+   |---|---|
+   | 1 segundo | Pequeño |
+   | 2 segundos | Un poco más grande |
+   | 3 segundos | Mediano |
+   | 4 segundos | Mediano-grande |
+   | 5 segundos | Grande |
+   | 6 segundos | Máximo |
 
-Durante la edición, la pantalla mantiene visible la visualización de los píxeles correspondientes a los audios almacenados.
+5. Los círculos se desplazan constantemente de derecha a izquierda.
+6. Cuando salen por el extremo izquierdo, reaparecen por el extremo derecho, generando un movimiento continuo en bucle.
+7. Los audios se distribuyen entre las tres líneas siguiendo la logica de como se almacenan los audios. 
+8. En la parte superior derecha aparece el contador de audios acumulados: `X/60`.
+9. En la parte inferior derecha aparece el texto **NEUTRO**.
 
-Una vez finalizada la intervención y presionado el botón *guardar*, se incorpora una nueva agrupación de píxeles a la visualización general, actualizando el contador de audios acumulados.
+##### Grabación: representar visualmente la captura de un nuevo sonido.
 
-![](./imagenes/pantalla.png)
+1. La pantalla cambia al estado de grabación.
+2. En el centro aparece una esfera formada por un máximo de 60 círculos.
+3. En la parte superior derecha aparece una cuenta regresiva:
+   `00:06 → 00:00`.
+4. Durante la grabación, la esfera aumenta y disminuye su tamaño mediante movimientos de expansión y contracción.
+5. En la parte inferior derecha aparece el texto **GRABANDO**.
+6. Al finalizar la cuenta regresiva, la pantalla pasa al estado de edición.
+
+##### Edición: representar visualmente la intervención del audio mediante efectos.
+
+1. La pantalla cambia a un fondo negro.
+2. En la parte inferior derecha aparece el texto **EDITAR...**.
+3. En la zona central aparece una representación gráfica de los circulos en las tres lineas.
+4. Todos los círculos adoptan un mismo color, dependiendo del efecto seleccionado.
+5. Los círculos se desplazan continuamente de izquierda a derecha.
+6. En la parte superior derecha aparece el nombre del efecto seleccionado.
+
+###### Identificación de efectos
+
+| Color | Nombre en pantalla |
+|---|---|
+| Rojo | Neutro |
+| Verde | Ascenso y Caída |
+| Morado | Rebote |
+| Azul | Tono |
+| Amarillo | Pulsación |
+| Celeste | Triturador |
+| Naranjo | Roboto |
+| Blanco | Velocidad |
+
+7. Al confirmar una modificación, el texto inferior derecho aparece **GUARDADO**
+8. El procedimiento puede repetirse con otros efectos.
+9. Cada nuevo efecto actualiza el color de los círculos y el nombre mostrado en pantalla.
+
+##### Guardado del audio: representar visualmente el almacenamiento del nuevo audio.
+
+1. Al finalizar la edición, comienza el proceso de guardado.
+2. La pantalla recupera la composición inicial de tres líneas horizontales.
+3. Durante este proceso, la gráfica permanece congelada.
+4. Los círculos alternan entre los colores de los efectos utilizados durante la edición.
+5. Al finalizar el guardado, la pantalla vuelve al estado **NEUTRO**.
+6. Se incorpora un nuevo círculo a la representación de los audios acumulados.
+7. El contador aumenta en una unidad.
+
+   Ejemplo: `10/60 → 11/60`.
+
+8. Las tres líneas retoman su desplazamiento continuo de derecha a izquierda.
+
+##### Secuencia general de funcionamiento
+
+La secuencia se repite cada vez que se graba y guarda un nuevo audio.
+Se genera una transición de desvanecer entre cada uno de los momentos.
+
+##### Elementos visuales de la interfaz
+
+| Elemento | Función |
+|---|---|
+| Fondo negro | Fondo general de la interfaz |
+| Círculos | Representación visual de los audios |
+| Tamaño de círculos | Representación de la duración |
+| Color de círculos | Identificación de los efectos |
+| Tres líneas | Representación de los canales |
+| Movimiento horizontal | Animación continua de reproducción |
+| Esfera de puntos | Representación de la grabación |
+| Contador X/60 | Cantidad de audios acumulados |
+| Texto superior derecho | Tiempo o nombre del efecto |
+| Texto inferior derecho | Estado actual del instrumento |
+
+
+
 
 #### Audio 
 
-1. **Duración total**: el dispositivo cuenta con un ciclo de reproducción de 10 minutos, dividido en 60 segmentos de 10 segundos cada uno.
+![](./imagenes/logica-audios.png)
 
-2. **Ingreso del audio**: cada nuevo audio grabado tiene una duración de 10 segundos.
+1. **Duración total**: el dispositivo cuenta con un ciclo de reproducción de 60 segundos.
 
-3. **Distribución aleatoria**: al guardar un audio, el sistema le asigna aleatoriamente uno de los 60 segmentos disponibles. Esta distribución permite generar espacios vacíos entre los registros.
+2. **Ingreso del audio**: cada nuevo audio grabado tiene una duración de 6 segundos.
 
-4. **Superposición**: si un segmento ya contiene uno o más audios, el nuevo registro puede incorporarse al mismo espacio, reproduciéndose simultáneamente con los anteriores.
+3. **Distribución aleatoria**: al guardar un audio, el sistema le asigna aleatoriamente uno de los 60 segmentos disponibles, los cuáles inician cada 1 segundo. Esta distribución permite generar espacios vacíos entre los registros, hasta que sean llenados completamente.
+
+4. **Superposición**: al entrar los audios cada 1 segundo, muchos de estos audios van a generar una superposición entre sí.
 
 5. **Espacios vacíos**: los segmentos que no contienen audios permanecen en silencio, generando pausas dentro de la composición sonora.
 
-6. **Reproducción**: el dispositivo recorre los 60 segmentos durante los 10 minutos, reproduciendo los audios según su distribución y respetando los espacios de silencio.
+6. **Reproducción**: el dispositivo recorre los 60 segmentos durante el minuto completo, reproduciendo los audios según su distribución y respetando los espacios que se vayan encontrando en silencio.
 
-7. **Loop**: al finalizar los 10 minutos, el ciclo vuelve a comenzar, conservando la distribución aleatoria de los audios almacenados.
+7. **Loop**: al finalizar el minuto de reproducción, el ciclo vuelve a comenzar, conservando la distribución aleatoria de los audios almacenados.
 
-![](./imagenes/audio.png)
+
    
 #### Luces 
 
-1. **Distribución:** el dispositivo cuenta con nueve luces LED, distribuidas en tres secciones de tres luces cada una. Cada luz corresponde a uno de los nueve efectos disponibles y está asociada a un botón.
+1. **Distribución:** el dispositivo cuenta con 2 LEDS dispuestos sobre los dos botones principales. Uno de estos indica el estado de reproducción y el otro indica primero la fase de grabación y luego la representación en color de los efectos.
 
-2. **Estado inicial:** al encender el dispositivo, las nueve luces permanecen apagadas.
+2. **Estado inicial:** al encender el dispositivo ambos leds se encenderán en verde y parpadean lentamente una sola vez, mientras la pantalla va iniciando y mostrando el nombre del proyecto.
 
-3. **Activación de la zona:** al finalizar la grabación, las nueve luces se encienden progresivamente, aumentan su brillo y luego se apagan, indicando que la zona de edición está disponible.
+3. **Estado de espera:** una vez finalizado el estado de inicio, el dispositivo queda en modo de espera, quedando disponible ambos botones asociados a la reproducción o a la grabación con sus luces parpadeando de manera intermitente.
 
-4. **Selección del efecto:** al presionar uno de los nueve botones, se activa la luz correspondiente y comienza a parpadear.
+4. **Activación del modo grabación:** al presionar el botón de grabación, la luz asociada se mantiene encendida hasta que se termina la grabación.
 
-5. **Modificación del efecto:** mientras la luz parpadea, se modifica el sonido mediante la perilla asociada a la sección.
+5. **Selección del efecto:** finalizado el modo de grabación, se entra automáticamente al modo de edición y el led toma el color del efecto que se seleccione con la perilla.
 
-6. **Confirmación:** al presionar nuevamente el botón del efecto, la luz deja de parpadear y permanece encendida, indicando que la modificación fue aplicada.
+6. **Confirmación:** una vez hechas las modificaciones deseadas con un efecto, se presiona el botón de la perilla para guardar los cambios y la luz parpadea una vez indicando que estos fueron aplicados.
 
-7. **Selección de otro efecto:** al seleccionar otro botón, su luz comienza a parpadear, mientras las luces de los efectos anteriores permanecen encendidas de forma fija.
+7. **Selección de otro efecto:** ya guardada una modificación, el led vuelve a quedar estático en el color del efecto en el que se esté posicionado.
 
-8. **Finalización:** al terminar la edición, las luces encendidas permiten identificar los efectos que fueron aplicados al audio.
+8. **Finalización:** al terminar de editar el audio y este se haya guardado a la mezcla, el led volverá al **estado inicial** que muestra la disponibilidad de grabar nuevamente o reproducir la mezcla.
 
-![](./imagenes/luces.png)
-   
+9. **Modo reproducción:** presionado el botón para reproducir la mezcla de audios, el led asociado se mantendrá prendido y estático en azul mientras que el otro led se queda apagado, hasta que la reproducción sea detenida.
+
 <br>
 
-#### Modificadores de sonido
+#### Efectos del modo Editar
 
-| Categoría | Efecto | Descripción original | Descripción simplificada | Descripción coloquial |
-| :--- | :--- | :--- | :--- | :--- |
-| Envolventes | Attack | regula en cuánto tiempo tarda el sonido en llegar a su volumen máximo desde que empieza, le importa cuándo y cómo inicia, no importa cómo termina. | tiempo que demora el sonido en aparecer desde el silencio hasta su punto máximo. | si el sonido entra de golpe o despacio. |
-| Envolventes | Release | regula en cuánto tiempo tarda el sonido en apagarse por completo desde que dejas de tocarlo, le importa cuándo y cómo termina, no cómo empezó. | tiempo que demora el sonido en desaparecer al soltarlo. | si el sonido se corta en seco o se va apagando de a poco. |
-| FX / Modulación | Pitching | modifica la altura tonal del sonido para hacerlo más agudo o más grave sin cambiar necesariamente su duración, alterando directamente la afinación de la señal. | sube o baja qué tan agudo o grave suena el audio. | dejar el sonido más finito o más grueso. |
-| FX / Modulación | Reverb | agrega rebotes y cola al sonido simulando las dimensiones de un espacio físico, cambiando la sensación de amplitud y distancia alrededor del audio. | simula el tamaño y el rebote del lugar donde suena el audio. | hacer que suene seco o con eco de un lugar grande. |
-| FX / Modulación | Trémolo | hace que el volumen suba y baje de manera repetitiva siguiendo un ritmo constante, manteniendo el tono intacto mientras oscila solo su intensidad. | oscilación rápida y repetitiva del volumen. | hacer que el volumen suba y baje rápido todo el rato. |
-| FX / Modulación | Bit crushing | reduce la resolución y la calidad digital del sonido, perdiendo detalles limpios para generar una textura áspera, granulada y sucia. | baja la calidad del audio hasta volverlo áspero y pixelado. | queda el sonido roto, sucio y con poca calidad. |
-| FX / Modulación | Ring modulator | multiplica el sonido original por otra onda interna creando frecuencias nuevas y disonantes, haciendo que pierda su forma natural y tome un carácter metálico. | cruza el audio con otra señal para volverlo metálico y disonante. | vuelve el sonido metálico, robótico o raro. |
-| FX / Modulación | Velocidad | controla qué tan rápido o lento se reproduce el audio en el tiempo, lo que al cambiar el ritmo también suele alterar qué tan agudo o grave se escucha. Al medio se puede escuchar a velocidad normal, luego dependiendo si el valor es mayor irá más rápido y si es menor irá más lento | acelera o frena el tiempo de reproducción del audio. | poner el audio más rápido o más lento. |
-| Niveles / Ganancia | Volumen de audio | regula la intensidad de un sonido o pista individual antes de juntarse con el resto, y luego se integrará con ese nivel de volumen a la mezcla de sonidos | controla qué tan fuerte suena una sola pista. | subirle o bajarle el volumen a un solo sonido sin tocar el resto. |
-| Niveles / Ganancia | Volumen general | regula la intensidad de salida de toda la mezcla, controlando el nivel final que escuchas al sumar todos los sonidos y efectos. | controla la fuerza final de todo el conjunto a la vez. | sube o baja el volumen general |
+| Color | Nombre en pantalla | Nombre técnico | Descripción original | Descripción simplificada | Descripción coloquial |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Rojo | Neutro | Bypass (sin efecto) | deja pasar el audio grabado tal como es, sin ningún procesamiento, sirviendo como punto de referencia para comparar cómo actúan los efectos. | el audio suena limpio, sin cambios. | el sonido tal cual se grabó. |
+| Verde | Ascenso | Envolvente AD cíclica (`AdEnv`) | modula el volumen del audio con una curva que sube (attack) y baja (release) de forma repetida mientras el audio suena en bucle, sin llegar nunca al silencio total (mínimo 15 %). | el volumen sube y baja en ciclos según los tiempos elegidos. | el sonido aparece y se desvanece una y otra vez. |
+| Morado | Rebote | Reverb (`ReverbSc`) | agrega rebotes y cola al sonido simulando las dimensiones de un espacio físico, cambiando la sensación de amplitud y distancia alrededor del audio. | simula el tamaño y el rebote del lugar donde suena el audio. | hacer que suene seco o con eco de un lugar grande. |
+| Azul | Tono | Pitch shifter (`PitchShifter`) | modifica la altura tonal del sonido para hacerlo más agudo o más grave sin cambiar su duración, alterando directamente la afinación de la señal. | sube o baja qué tan agudo o grave suena el audio. | dejar el sonido más finito o más grueso. |
+| Amarillo | Pulsación | Trémolo (`Tremolo`) | hace que el volumen suba y baje de manera repetitiva siguiendo un ritmo constante, manteniendo el tono intacto mientras oscila solo su intensidad. | oscilación rápida y repetitiva del volumen. | hacer que el volumen suba y baje rápido todo el rato. |
+| Celeste | Triturador | Bit crusher / decimador (`Decimator`) | reduce la resolución y la calidad digital del sonido, perdiendo detalles limpios para generar una textura áspera, granulada y sucia. | baja la calidad del audio hasta volverlo áspero y pixelado. | queda el sonido roto, sucio y con poca calidad. |
+| Naranjo | Roboto | Ring modulator (`Oscillator` seno) | multiplica el sonido original por otra onda interna creando frecuencias nuevas y disonantes, haciendo que pierda su forma natural y tome un carácter metálico. | cruza el audio con otra señal para volverlo metálico y disonante. | vuelve el sonido metálico, robótico o raro. |
+| Blanco | Velocidad | Cambio de velocidad con tono fijo (lectura variable + `PitchShifter` de compensación) | controla qué tan rápido o lento se reproduce el audio en el tiempo, compensando la afinación para que el tono se mantenga igual al original. Al medio se escucha a velocidad normal; hacia la derecha va más rápido y hacia la izquierda más lento. | acelera o frena el audio sin cambiar su tono. | poner el audio más rápido o más lento. |
+| *(pendiente)* | *Corta freq* | Filtros pasa altos + pasa bajos (`Svf`) | elimina las frecuencias bajas y altas del audio mediante dos filtros en serie, dejando pasar solo la franja de frecuencias que queda entre ambos cortes. | quita graves y agudos para dejar solo una parte del sonido. | dejar el sonido sin bajos, sin brillo o como de radio vieja. |
+
+#### Parámetros controlables de cada efecto
+
+| Nombre en pantalla | Perilla | Parámetro | Rango | Descripción original | Descripción simplificada | Descripción coloquial |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Neutro | 1 y 2 | sin función | — | — | — | — |
+| Ascenso | 1 | Attack | 0,005 s a 1,5 s | regula cuánto tiempo tarda el volumen en subir desde su punto más bajo hasta su máximo en cada ciclo; le importa cómo inicia, no cómo termina. | tiempo que demora el sonido en llegar a su punto máximo. | si el sonido entra de golpe o despacio. |
+| Caída | 2 | Release | 0,02 s a 2 s | regula cuánto tiempo tarda el volumen en bajar desde su máximo hasta su punto más bajo en cada ciclo; le importa cómo termina, no cómo empezó. | tiempo que demora el sonido en desaparecer. | si el sonido se corta en seco o se va apagando de a poco. |
+| Rebote | 1 | Feedback / tamaño | 0,30 a 0,97 | define cuánto de la señal reflejada vuelve a entrar al espacio simulado, alargando la cola y aumentando la sensación de tamaño del lugar. | qué tan grande es el espacio y cuánto dura el eco. | pieza chica o catedral. |
+| Rebote | 2 | Mezcla (dry/wet) | 0 a 1 | equilibra la proporción entre el sonido original (seco) y el sonido con reverb (mojado) que se escucha a la salida. | cuánto se oye el efecto frente al sonido original. | poquito eco o puro eco. |
+| Tono | 1 | Semitonos | −12 a +12 (centro = sin cambio) | desplaza la afinación del audio en semitonos, hasta una octava hacia abajo o hacia arriba; en la posición central la altura queda igual a la original. | sube o baja el tono hasta una octava. | más grave o más agudo. |
+| Tono | 2 | Mezcla (dry/wet) | 0 a 1 | equilibra la proporción entre el sonido original y el sonido con la altura modificada que se escucha a la salida. | cuánto se oye el tono nuevo frente al original. | solo el original, los dos juntos o solo el cambiado. |
+| Pulsación | 1 | Velocidad (rate) | 0,5 Hz a 15 Hz | define cuántas veces por segundo sube y baja el volumen. | qué tan rápido late el volumen. | late lento o tiembla rápido. |
+| Pulsación | 2 | Profundidad (depth) | 0 a 1 | define cuánto baja el volumen en cada oscilación, desde un cambio casi imperceptible hasta cortes completos. | qué tan fuerte es la oscilación. | apenas se nota o se corta entero. |
+| Triturador | 1 | Bitcrush (resolución) | 0 (limpio) a 1 (máx) | reduce la cantidad de niveles con que se describe cada muestra de audio, generando un sonido escalonado y ruidoso. | baja la definición del sonido. | sonido de videojuego antiguo. |
+| Triturador | 2 | Downsample (submuestreo) | 0 (limpio) a 0,95 (máx) | reduce la cantidad de muestras por segundo, perdiendo agudos y generando frecuencias falsas y metálicas. | baja la frecuencia de muestreo del sonido. | sonido como de radio mal sintonizada. |
+| Roboto | 1 | Frecuencia portadora | 20 Hz a 2000 Hz | define la frecuencia de la onda interna que se multiplica con el audio; valores bajos producen un temblor y valores altos un timbre metálico. | qué tan grave o agudo es el "robot". | de vibrar a sonar como campana o metal. |
+| Roboto | 2 | Mezcla (dry/wet) | 0 a 1 | equilibra la proporción entre el sonido original y el sonido modulado que se escucha a la salida. | cuánto se oye el efecto frente al sonido original. | poco robot o puro robot. |
+| Velocidad | 1 | Speed | 0,25x a 2x (centro = 1x) | define la velocidad de reproducción del audio: al centro es la normal, hacia la izquierda más lenta (hasta un cuarto) y hacia la derecha más rápida (hasta el doble). | qué tan rápido o lento suena el audio. | cámara lenta o adelantado. |
+| Velocidad | 2 | Inercia (suavizado) | 0,0005 (lento) a 0,1 (inmediato) | define qué tan rápido alcanza el audio la nueva velocidad al mover la perilla 1; con inercia alta el cambio es gradual, como un disco que frena o acelera. | qué tan suave es el cambio de velocidad. | cambio de golpe o como tocadiscos que frena. |
+| *Corta freq* (pendiente) | 1 | Corte pasa altos | 20 Hz a 5000 Hz | define la frecuencia bajo la cual se eliminan los sonidos graves. | cuántos graves se quitan. | sacarle los bajos. |
+| *Corta freq* (pendiente) | 2 | Corte pasa bajos | 200 Hz a 16000 Hz | define la frecuencia sobre la cual se eliminan los sonidos agudos. | cuántos agudos se quitan. | sacarle el brillo. |
+
+## Niveles / ganancia 
+
+| Parámetro | Descripción original | Descripción simplificada | Descripción coloquial |
+| :--- | :--- | :--- | :--- |
+| Volumen de audio | regula la intensidad de un sonido o pista individual antes de juntarse con el resto, y luego se integrará con ese nivel de volumen a la mezcla de sonidos. | controla qué tan fuerte suena una sola pista. | subirle o bajarle el volumen a un solo sonido sin tocar el resto. |
+| Volumen general | regula la intensidad de salida de toda la mezcla, controlando el nivel final que escuchas al sumar todos los sonidos y efectos. | controla la fuerza final de todo el conjunto a la vez. | sube o baja el volumen general. |
 
 ### Diagramas
 
@@ -191,40 +522,14 @@ Una vez finalizada la intervención y presionado el botón *guardar*, se incorpo
 
 ### Proceso
 
-|   |   |   |   |
-| --- | --- | --- | --- |
-| <img src="./imagenes/drive/00.jpg" alt="00" width="100%"> | <img src="./imagenes/drive/01.jpg" alt="01" width="100%"> | <img src="./imagenes/drive/02.jpg" alt="02" width="100%"> | <img src="./imagenes/drive/03.jpg" alt="03" width="100%"> |
-| <img src="./imagenes/drive/04.jpg" alt="04" width="100%"> | <img src="./imagenes/drive/05.jpg" alt="05" width="100%"> | <img src="./imagenes/drive/06.jpg" alt="06" width="100%"> | <img src="./imagenes/drive/07.jpg" alt="07" width="100%"> |
-| <img src="./imagenes/drive/08.jpg" alt="08" width="100%"> | <img src="./imagenes/drive/09.jpg" alt="09" width="100%"> | <img src="./imagenes/drive/10.jpg" alt="10" width="100%"> | <img src="./imagenes/drive/11.jpg" alt="11" width="100%"> |
-| <img src="./imagenes/drive/12.jpg" alt="12" width="100%"> | <img src="./imagenes/drive/13.jpg" alt="13" width="100%"> | <img src="./imagenes/drive/14.jpg" alt="14" width="100%"> | <img src="./imagenes/drive/15.jpg" alt="15" width="100%"> |
-| <img src="./imagenes/drive/16.jpg" alt="16" width="100%"> | <img src="./imagenes/drive/17.jpg" alt="17" width="100%"> | <img src="./imagenes/drive/18.jpg" alt="18" width="100%"> | <img src="./imagenes/drive/19.jpg" alt="19" width="100%"> |
-| <img src="./imagenes/drive/20.jpg" alt="20" width="100%"> | <img src="./imagenes/drive/21.jpg" alt="21" width="100%"> | <img src="./imagenes/drive/22.jpg" alt="22" width="100%"> | <img src="./imagenes/drive/23.jpg" alt="23" width="100%"> |
-| <img src="./imagenes/drive/24.jpg" alt="24" width="100%"> | <img src="./imagenes/drive/25.jpg" alt="25" width="100%"> | <img src="./imagenes/drive/26.jpg" alt="26" width="100%"> | <img src="./imagenes/drive/27.jpg" alt="27" width="100%"> |
-| <img src="./imagenes/drive/28.jpg" alt="28" width="100%"> | <img src="./imagenes/drive/29.jpg" alt="29" width="100%"> | <img src="./imagenes/drive/30.jpg" alt="30" width="100%"> | <img src="./imagenes/drive/31.jpg" alt="31" width="100%"> |
-| <img src="./imagenes/drive/32.jpg" alt="32" width="100%"> | <img src="./imagenes/drive/33.jpg" alt="33" width="100%"> | <img src="./imagenes/drive/34.jpg" alt="34" width="100%"> | <img src="./imagenes/drive/35.jpg" alt="35" width="100%"> |
-| <img src="./imagenes/drive/36.jpg" alt="36" width="100%"> | <img src="./imagenes/drive/37.jpg" alt="37" width="100%"> |   |   |
 
 
-### BOM
+#### Carcasa
 
-| # | Item | Cant. | Valor | Link | Imagen |
-| - | -------------------- | ----- | ------- | ---- | ------ |
-| 1 | Raspberry Pi Pico 2W | 01 | $14.990 | <https://mcielectronics.cl/shop/product/raspberry-pi-pico-2-w-con-headers/> | <img src="./imagenes/pi-pico-2w.png" alt="" width="100%"> |
-| 2 | Micrófono I2S INMP441 | 01 | $5.890<sup><b>1</b> | <https://www.mechatronicstore.cl/modulo-microfono-i2s-inmp441/> | <img src="./imagenes/microfono.jpg" alt="" width="100%"> |
-| 3 | PCM5102A decodificador DAC | 01 | $1.122<sup><b>2</b> | <https://es.aliexpress.com/item/1005006104038963.html> | ![](./imagenes/pcm.avif) |
-| 4 | Módulo PAM8302 | 01 | $720<sup><b>2</b> | https://es.aliexpress.com/item/1005007274382818.html | ![](./imagenes/amp.avif) |
-| 5 | Pantalla LCD Oled Azul y Amarillo 0,96 | 01 | $4.500 | https://afel.cl/products/pantalla-lcd-oled-azul-y-amarillo-0-96 | ![](./imagenes/pantalla.jpg)
-| 6 | Módulo Multiplexor CD74HC4067 | 02 | $2.000 | https://afel.cl/products/modulo-multiplexor-cd74hc4067 | ![](./imagenes/multi.webp) |
-| 7 | Botones | 12 | $1.500 | https://afel.cl/products/kit-boton-tactil-6x6x5-interruptor-5-unidades | ![](./imagenes/botones.png) |
-| 8 | Potenciometros | 2 | $2.330 | https://es.aliexpress.com/item/1005009244496972.html | ![](./imagenes/potenciometro.png) |
-| 9 | Luces led | 9 | $1.138 |https://es.aliexpress.com/item/1005003144912658.html | ![](./imagenes/led.png) |
-| 10 | Slider | 3 | $1.973 | https://es.aliexpress.com/item/1005010380785910.html | ![](./imagenes/slider.png) |
-| 11 | 74HC595 | 2 | $4.000 | https://afel.cl/products/pack-5-chips-74hc595-shift-registers | ![](./imagenes/registro.png) |
-| 12 | 74HC4051 | 1 | $2.300 | https://www.mechatronicstore.cl/multiplexor-analogico-cjmcu-4051-8-canales/ | ![](./imagenes/multiplexor2.png) |
-| 13 | Lector SD Card | 1 | $1.000 | https://afel.cl/products/modulo-lector-tarjetas-sd | ![](./imagenes/lector.png) |
-| 14 | Parlante | 1 | $3.000 | https://afel.cl/products/mini-parlante-altavoz-de-3w | ![](./imagenes/parlante.png) |
-| 15 | PCB perforada | 4 | $3.153 | https://es.aliexpress.com/item/1005012773468288.html| ![](./imagenes/pcb.png) |
-| 16 | Pin Header 1 x20 | 2 | $500 | https://afel.cl/products/regleta-macho-hembra-pin-header | ![](./imagenes/header.png) |
+![](./imagenes/carcasa-bocetos1.png)
+
+![](./imagenes/carcasa-bocetos2.png)
+
 
 ### pseudo - código
 
@@ -458,111 +763,21 @@ Finalmente tenemos una versión donde vemos conexiones y funcionamientos, por la
 
 <br>
 
-## Referentes
 
-### Brian Eno
-
-Brian Eno y Música Ambiental
-Los experimentos de Brian Eno con loops de cinta se remontan hasta el álbum colaborativo de 1973 (No Pussyfooting), con Robert Fripp, guitarrista de King Crimson. Para la grabación de (No Pussyfooting), Eno empleó un experimento temprano de bucle de cinta sonido-a-sonido, en el que conectaba la guitarra de Robert Fripp a dos gravadoras que luego se reintroducían entre sí.
-
-Las melodías de guitarra de Fripp se grababan y luego rebotaban entre las dos máquinas de cinta, creando largos y desvanecidos retardos que se acumulaban hasta crear un paisaje sonoro denso. La duración del retardo se controlaba por la distancia física entre las dos máquinas.
-
-https://www.youtube.com/watch?v=BLISCdzW4y8
-
-### The Disintegration Loops  William Basinski
-
-The Disintegration Loops es una obra del compositor estadounidense William Basinski publicada a partir de 2002.
-
-Basinski recuperó antiguas grabaciones musicales que había realizado en cintas magnéticas durante los años ochenta. Al intentar digitalizarlas en 2001, descubrió que las cintas se estaban deteriorando con cada reproducción: las partículas magnéticas se desprendían progresivamente, provocando pérdidas y alteraciones en el sonido.
-
-### The Avalanches
-
-El grupo recopila fragmentos de distintas fuentes sonoras: discos antiguos, voces, instrumentos, sonidos de animales y grabaciones ambientales. Luego selecciona pequeños fragmentos, los recorta, modifica y combina para construir nuevas composiciones.
-
-En Since I Left You se utilizaron miles de samples, creando una especie de collage sonoro donde grabaciones de distintas épocas y procedencias se relacionan para formar una nueva pieza musical.
-
-### [Kaleidoloop](https://forum.critterandguitari.com/t/kaleidoloop-returns/10321)
-
-El Critter & Guitari Kaleidoloop es un sampler y looper portátil diseñado para grabar sonidos, crear bucles con estos y manipularlos en tiempo real. 
-
-Esta fue otra de las máquinas que apenas la vimos nos abrió muchas respuestas como también muchas preguntas. Partiendo desde cómo podría interactuar el usuario con la interfaz, ya sea en el gesto de acercarse a grabar su voz, o incluso abriendo la discusión sobre si el usuario tiende a grabar solo presionando una vez el botón o manteniéndolo presionado.
-
-La disposición de los componentes también nos dio a comprender ciertas importancias, por ejemplo que el micrófono esté extendido físicamente da a entender muy de inmediato que su función principal es grabar. Sin embargo, los botones al ser todos iguales y no tener ningún símbolo que los diferencie uno de otro (viéndolo desde frente) dejan una confusión al usuario al no comprender como se utilizan y tiende a buscar la respuesta en cómo se está reproduciendo el sonido, antes de ver el manual que contiene detrás por ejemplo. 
-
-Otra cosa que rescatamos al estar utilizando este aparato, fue que nos importa mucho que el usuario tenga ambas opciones de reproducir lo que está escuchando desde el mismo objeto o conectarlo a otro dispositivo amplificador.
-
-Además nosotras queremos representar visualmente cómo el sonido se va sumando hasta que ya no quede espacio para más audio. El Kaleidoloop muestra qué tan llena está la memoria a través de una lógica de un rango de 1 a 4 parpadeos de un led. Nosotras seguiremos este premisa de representar la capacidad de audios que se van almacenando, pero a través de una pantalla.
-
-<br>
-
-<img src="./imagenes/kaleidoloop.png" alt="" width="50%">
-
-<br>
-
-También desarmamos este aparato para ver el funcionamiento interno y nos dimos cuenta de que utiliza este chip. Algo que nos demuestra que existen otros tipos de controladores que son capaces de realizar cosas similares a las que estamos haciendo con la Raspi.
-
-#### [Circuito Integrado LPC2138FBD64](https://www.y-ic.com/pdf/Freescale-NXP-Semiconductors/LPC2138FBD64.html)
-
-<img src="./imagenes/lpc2138fbd64.jpg" alt="" width="20%">
-
-### [MOOG GRANDMOTHER](https://www.moogmusic.com/synthesizers/grandmother/)
-
-<br>
-
-El Grandmother de Moog, pertenece a una familia de sintetizadores analógicos semimodulares, que quiere decir que tiene 41 puntos de conexión para conectar con otros módulos de sonido, pero que también se puede usar individualmente sin conectar cables.
-Este es uno de nuestros principales referentes porque desde aquí pudimos interactuar de manera tangible para comprender como se modula el sonido a través de los efectos que se aplican a las ondas propias de los osciladores del sintetizador.
-
-Por otra parte, hay varias cosas que al momento de estar utilizando este dispositivo nos hicieron ruido respecto a la accesibilidad y organización de la interfaz, por ejemplo, el hecho de que nos costó demasiado encontrar el volumen general, el cuál estaba en un lugar con poca jerarquía visual y pasaba muy desapercibido al estar contiguo al efecto de reverb y, si bien estaba en la sección de output, habían perillas que parecían ser más importantes que esta.
-
-<img src="./imagenes/grandmother.jpg" alt="" width="50%">
-
-### [Mini Glitch](https://electricmojoguitars.com/products/tkog-mini-glitch)
-
-<br>
-
-Es un pedal que crea un glitch aleatorio en el sonido y sirve también para hacer looping experimental. Funciona capturando una muestra corta de señal y luego la repite, en otras palabras graba por sobre sí mismo y se realiza un feedback. Lo que rescatamos de este pedal es el funcionamiento que tiene: el bucle, el efecto de glitch y por sobre todo que use su propia señal para repetir es una lógica que nuestro proyecto busca al introducir audios sobre otros.
-
-<img src="./imagenes/mini-glitch.png" alt="" width="50%">
-
-<br>
-
-### [NYQUIST - Bit Crush](https://notpedals.com/products/nyquist)
-
-<br>
-
-Este es un pedal de efectos hechos con componentes analógicos. El efecto que produce es como el de pixelar el sonido, haciendo que este pierda nitidez. Nosotras rescatamos el efecto como tal y lo integramos a nuestra sección de edición de audio.
-
-### [OP-1 field](https://teenage.engineering/products/op-1)
-
-<br>
-
-El OP-1 field de Teenage Engineering es un sintetizador, sampler y caja de ritmos portátil que trabaja con la lógica de una grabadora de cinta de 4 pistas. Además, trae micrófono y parlante integrados, por lo que se puede grabar, intervenir y escuchar sin conectar nada más.
-
-Lo que rescatamos de este dispositivo es la grabación por capas, en la que cada nueva toma se suma a las anteriores en la cinta. Es muy parecido a como queremos que los audios se acumulen en nuestro `conjuntoDeAudios`. También nos interesó cómo su pantalla muestra de forma gráfica lo que está pasando con el sonido. A eso se suma que cada perilla tiene un color que se repite en la pantalla, lo que hace evidente qué parámetro se está modificando. Esto nos sirvió para pensar la relación entre nuestros sliders, los LEDs de cada efecto y la visualización de los audios acumulados.
-
-<img src="./imagenes/op-1.png" alt="" width="50%">
-
-<br>
-
-<img src="./imagenes/bit-crusher.webp" alt="" width="50%">
-
-<br>
-
-### [Iam Noise](https://www.instagram.com/i.am_noise/)
-
-Cuenta de instagram dedicada a realizar disitintas intervenciones a cassette, mediante las cuales explora el concepto de ruido, algo fundamental para nuestro trabajo, sumado a la experimentación de distintos formatos
-
-[![](./imagenes/sc26.png)](https://www.instagram.com/p/DfIXCBJxZp6/)
-
-Video que recomendamos
-
-### Mr tape (Modris Skaistkalns)
-
-El trabajo como dj de Modris Skaistkalns se basó en adaptar magnetófonos soviéticos de bobina abierta para mezclar, cortar y hacer scratch como si fueran tornamesas. Esto fue debiddo a su contexto, ya que en Letonia conseeguir vinilos occidentales era bastante complejo por el frío clima político (guerra fría). Esto nos habla de como con menos se puede hacer más y que la innovación viene acompañada de limitaciones
-
-https://www.youtube.com/watch?v=7Xuy0GAsnNQ
 
 ## Comentarios Claude
+
+Acontinuación se presentan un listado de instrucciones a la hora de generar código:
+
+No asumir nada, siempre realizar las preguntas necesarias hasta que exista claridad en la información
+Considera cada explicación, pregunta o respuesta a un contexto de personas que están conociendo y aprendiendo de programación y microcontroladores
+El código debe considerar variables / atributos y funciones / métodos con términos entregados o relacionados, en caso de no entender recurrír al punto 1
+Se está trabajando en C++ con un Daisy Pot Rev 5, por ende el código debe respetar esto
+En el caso de estar generando una clase, esta debe realizar 2 tipos de archivo, un .h y un .cpp
+
+Solo se utilizan atributos públicos por el nivel de conocimiento actual
+El código debe poseer comentarios que expliquen el porque de cada cosa, sumado a que este no puede utilizar tildes ni mayúsculas
+Cualquier archivo que se crea debe ser en minúsculas, sin espacios y con alfabeto inglés y números arabicos. Solo en caso de corresponder a un archivo de una clase este debe iniciar con mayúscula y continuar con notación camello
 
 ### v01
 
@@ -807,6 +1022,181 @@ La Pico 2 W tiene generador de números aleatorios por hardware. `get_rand_32()`
 7. Reverb y Pitching al final.
 
 Si los pasos 1 a 3 funcionan, el proyecto es viable. Lo demás es interfaz y efectos, donde el grupo ya demostró avance.
+
+### v04 — revisión de `codigos/test-05`
+
+Revisión del Modo Editar de `codigos/test-05`, comparado con las iteraciones anteriores (`test-01` a `test-04`) y con las instrucciones para generar código de esta sección.
+
+#### Lo que mejoró
+
+Hasta `test-04` todo estaba en un solo `MiAudio.cpp` de 1.394 líneas. En `test-05` cada efecto es una clase aparte que hereda de `Efecto`, y `ModoEditar` junta el modo completo. Agregar o cambiar un efecto ya no exige tocar todo el programa. También se mantuvo una buena idea de `test-04`: aplicar el efecto a todo el audio de una vez al guardar (`Renderizar`, que viene de `AplicarEfectos`).
+
+#### Errores (corregir primero)
+
+**a) No compila tal como está subido.** [`ModoEditar.cpp`](./codigos/test-05/ModoEditar.cpp) busca `#include "efectos/Filtros.h"` y cada efecto busca `#include "../Efecto.h"`, pero todos los archivos están en la misma carpeta. Además `test-05` no tiene `Makefile` ni `main`, y no hay carpeta `build/`. Todo indica que nunca se compiló ni se probó en el Daisy Pod.
+
+**b) El cambio de tono de DaisySP funciona mal hacia abajo.** En `DaisySP/Source/Effects/pitchshifter.h`, dentro de `SetTransposition`:
+
+- **Solo acepta semitonos enteros.** Si se le piden 3,7 semitonos, aplica 3.
+- **Al bajar el tono se equivoca.** Si se le piden −7 semitonos, baja casi una octava. Si se le piden −12, el audio queda prácticamente congelado.
+
+Esto afecta a dos efectos:
+
+- **Pitch** ([`Pitch.h`](./codigos/test-05/Pitch.h)): la mitad izquierda de la perilla suena mal.
+- **Velocidad** ([`Velocidad.h`](./codigos/test-05/Velocidad.h)): la corrección de tono falla. A 2x queda congelado, a 1,5x el tono baja en vez de mantenerse y a 0,25x la corrección se queda corta. Además el tono avanza a saltos mientras la inercia cambia la velocidad.
+
+Cómo arreglarlo:
+
+- **Velocidad:** la tabla de *Modificadores de sonido* ya dice que *"al cambiar el ritmo también suele alterar qué tan agudo o grave se escucha"*. Basta con quitar la corrección de tono. Se arregla el error, se ahorra memoria y se ahorra procesamiento.
+- **Pitch:** volver al cambio de tono propio de `test-04` (`ProcesarPitch`, en [`test-04/MiAudio.cpp`](./codigos/test-04/MiAudio.cpp)). Ese funciona bien en ambas direcciones, acepta cualquier valor y usa menos memoria (4.096 muestras en vez de 16.384). Se puede convertir en la clase `EfectoPitch`.
+
+**c) Velocidad lenta corta el audio sin avisar.** Con `SEGUNDOS_MAX = 6` ([`ModoEditar.h`](./codigos/test-05/ModoEditar.h)), un audio de 6 s a 0,25x se guarda solo hasta el segundo 1,5 y el resto se pierde. `test-04` resolvía esto con un tope de 60 s y un aviso.
+
+**d) La reverb arrastra sonido viejo.** Al girar el encoder, `Seleccionar()` no reinicia el efecto nuevo. Al volver a Reverb suena un resto de la última vez que estuvo activa.
+
+#### Diferencias con el README
+
+| README | `test-05` |
+|---|---|
+| La grabación dura 10 s (Modo Grabar) o 30 s (pseudocódigo) | `SEGUNDOS_MAX = 6` |
+| Attack y Release: cómo **empieza** y cómo **termina** el sonido | `Envolvente` hace que el volumen suba y baje en bucle, que en la práctica es otro trémolo |
+| Volumen de audio y volumen general | El Pod tiene solo 2 perillas y las dos van al efecto: no queda control de volumen (`test-04` lo tenía en la perilla 2) |
+| El LED del modo debe oscilar | No hay LEDs |
+| Efecto `fxHighPassF` (tabla de *Conexiones*) | `Filtros` hace pasa altos y pasa bajos, así que no coincide del todo |
+| *"los cambios se perderán"* y *"siempre que se cambie de efecto se deberá guardar el valor"* | El código sigue la primera frase. **El README se contradice en este punto** |
+| — | Después de guardar vuelve a la posición "Limpio". Es una decisión que no está en el README |
+
+#### Instrucciones para generar código
+
+| Instrucción | Estado en `test-05` |
+|---|---|
+| Solo atributos públicos | ❌ `ModoEditar` usa `private`, `Efecto` usa `protected` y cada efecto tiene `private` |
+| Cada clase con `.h` y `.cpp` | ❌ Solo `ModoEditar` tiene `.cpp`. `Efecto` y los 8 efectos son solo `.h` |
+| Comentarios sin tildes ni mayúsculas | ❌ Tienen tildes en todos los archivos y títulos como `AL ENCENDER` o `CALLBACK` |
+| Comentarios que expliquen el *porqué* | ⚠️ Muchos explican *qué* hace el código y no por qué |
+| Usar los términos del README | ⚠️ Hay nombres que no salen del README: `Renderizar`, `Procesar`, `MezclaDryWet`, `TieneCola`. `guardarEdicion` aparece solo en un comentario |
+| Archivos de clase con nombre en notación camello | ⚠️ El archivo `BitCrush.h` contiene la clase `EfectoBitCrush`. Conviene que el nombre del archivo y el de la clase coincidan |
+| Daisy Pod Rev 5 | ⚠️ El módulo no usa nada del Pod, así que no se puede probar sin un `main` |
+| No asumir | ⚠️ Hay valores supuestos sin confirmar: 6 s, la envolvente en bucle, los rangos de cada perilla, la "inercia" y volver a Limpio después de guardar |
+
+#### Optimizaciones (menor prioridad)
+
+- **Recalcular solo cuando cambia la perilla.** Hoy `CambiarParametros` se ejecuta en cada bloque de audio y hace cálculos pesados (`powf`) aunque la perilla no se haya movido.
+- **Una sola memoria de cambio de tono.** Si se quita la corrección de Velocidad, sobra `memoriaPitchVelocidad`.
+- **Zona muerta al centro de la perilla.** En Velocidad y Pitch es casi imposible dejar la perilla justo en 0,5, que es "sin cambio".
+- **Pitch en semitonos exactos.** Redondear la perilla a semitonos enteros hace que el control sea predecible.
+- **Memoria al juntar con la mezcla.** Los audios se guardan como `float` mono. En `test-04` se guardaban como `int16_t`, que ocupa la mitad. Hay que decidirlo antes de integrar la mezcla.
+- **Copiar el audio antes de grabar otro.** `Audio()` apunta a un espacio de memoria que se reutiliza en el próximo `Entrar()`. El programa principal tiene que copiarlo primero.
+
+#### Preguntas pendientes (antes de corregir)
+
+1. **Attack y Release:** ¿deben ser una entrada y una salida del audio (al inicio y al final de cada vuelta del bucle) o una oscilación continua?
+2. **Duración máxima de la grabación:** ¿10 s o 30 s?
+3. **Velocidad:** ¿se acepta que al cambiar la velocidad también cambie el tono, como en una cinta?
+4. **Volumen con solo 2 perillas:** ¿dónde va el volumen en el Pod?
+5. **La contradicción del README:** al cambiar de efecto sin presionar el botón del encoder, ¿se pierde el cambio o se guarda?
+
+### v06 — `codigos/test-06`
+
+Primera versión completa para el Daisy Pod Rev 5: grabar, editar, guardar en la mezcla, reproducir, pantalla, luces y tarjeta SD. Parte de `test-05` y corrige los errores de la revisión v04. Compila sin errores ni advertencias, pero **no se ha probado en el Pod**. Detalle de controles y conexiones en [`codigos/test-06/readme.md`](./codigos/test-06/readme.md).
+
+#### Decisiones del grupo
+
+| # | Tema | Decisión |
+|---|---|---|
+| 1 | Efectos | 9 posiciones: Neutro + los 7 de la tabla de colores + **Filtro** (rosado), que es el pasa altos y pasa bajos de `test-05`. |
+| 2 | Ascenso | Attack y release reales: el audio aparece al inicio de cada vuelta y se apaga al final (responde la pregunta 1 de v04). |
+| 3 | Volumen | Un potenciómetro extra en D22 (ADC7) para el volumen general. No hay volumen específico (pregunta 4 de v04). |
+| 4 | Pantalla | TFT 2,4" de afel, controlador ILI9341, sin táctil, con los mismos pines de `test-04`. |
+| 5 | Mezcla | Un solo buffer de 60 s donde se suma cada audio (irreversible), guardado en la SD. Al sumar se satura y la distorsión queda para siempre. |
+| 6 | Cambiar de efecto sin `guardarEdicion` | Los cambios se pierden (pregunta 5 de v04). |
+| 7 | Velocidad | Como una cinta: también cambia el tono (pregunta 3 de v04). |
+| 8 | Tres líneas | Cada audio va en la primera línea donde no se superpone con otro. Si choca en las tres, va en la tercera. |
+| 9 | Grabación | Por el jack de entrada del Pod, 6 s máximo (pregunta 2 de v04). |
+
+#### Errores de v04 corregidos
+
+- **a)** Ahora tiene `makefile` y `main.cpp`, y las rutas de los `#include` calzan con las carpetas.
+- **b)** Tono usa el cambio de tono de `test-04`. Velocidad ya no corrige el tono.
+- **c)** Un audio en edición puede crecer hasta 24 s (6 s a 0,25x). Si se corta, la pantalla muestra **guardado 24s**.
+- **d)** Al girar el encoder se reinicia el efecto nuevo: no suena la cola vieja del rebote.
+
+También se siguen las instrucciones de esta sección: solo atributos públicos, cada clase con `.h` y `.cpp`, comentarios sin tildes ni mayúsculas, nombres de archivo en minúsculas salvo las clases y términos del README (`botonGrabar`, `guardarEdicion`, `volumenGeneral`, `conjuntoDeAudios`, `Lucecitas`, `SDCard`).
+
+#### Valores elegidos sin especificación (revisar)
+
+Ninguno de estos está definido en el README:
+
+- **Nombre en la presentación:** `GRUPO-01` (decisión 5 de v02). Se cambia en `NOMBRE_PROYECTO`, en `Pantalla.h`.
+- **Un audio por segmento:** como el contador es `X/60`, cada audio empieza en un segundo distinto, elegido al azar entre los libres. Los audios se siguen superponiendo porque duran más de 1 s.
+- **Saturación al sumar:** bajo 0,8 el sonido pasa igual; sobre 0,8 se comprime suave hacia 1.
+- **Después de `guardarEdicion` se sigue en el mismo efecto** (Luces, punto 7). Por eso el efecto se sigue escuchando encima del audio ya modificado, y presionar de nuevo lo aplica otra vez.
+- **Rangos de cada perilla:** ver la tabla de efectos en `test-06/readme.md`.
+- **Color de cada círculo en Neutro:** el del último efecto aplicado a ese audio. Rojo si no tiene efectos.
+- **Esfera de grabación:** 9 anillos de puntos con los colores del PDF; solo se ve la mitad de adelante. El tamaño en cada segundo está medido en `pdfs/visuales.pdf`.
+- **Círculos en las líneas:** radio de 2 a 7 píxeles (1 a 6 s), dibujados al centro del tiempo que dura cada audio. Cada segundo libre se marca con un punto pequeño.
+- **Guardado:** dura al menos 1,5 s y los colores cambian cada 300 ms.
+- **Luces:** led 1 sobre SW1 y led 2 sobre SW2. Led 1 se apaga con la mezcla llena y led 2 si no hay audios. Mientras suena la mezcla, led 2 queda fijo. La confirmación de `guardarEdicion` apaga led 1 durante 200 ms.
+- **Desvanecer entre vistas:** 0,25 s para apagar y 0,25 s para encender.
+
+#### Para probar en el Pod
+
+1. La pantalla: orientación y colores (`PANTALLA_ORIENTACION`) y velocidad del SPI (`PS_4`, o `PS_8` si sale con errores).
+2. Que D22 esté libre en el Pod y que el potenciómetro responda.
+3. La tarjeta SD: la primera vez crea `mezcla.wav` (3,8 MB); conviene medir cuánto demora.
+4. La pantalla se actualiza unas 8 a 10 veces por segundo. Si se ve lenta, se puede enviar solo la zona central.
+
+#### Inconsistencias que siguen en el README
+
+1. *Interfaz* dice que el botón GRABAR graba 10 s; *Coreografía* y *Audio* dicen 6 s.
+2. *Interfaz* dice "Perilla Encoder: selecciona los 8 efectos" y la tabla de colores tiene 7 efectos más Neutro. Falta agregar **Filtro (rosado)**.
+3. *Interfaz* pone un botón de reproducción/detener y un volumen en la zona de reproducción, y un "Botón GUARDAR" en la coreografía. En el Pod, guardar es el mismo botón de grabar.
+4. *Luces*, punto 1: "cada luz corresponde a uno de los nueve efectos", pero ahora son 2 luces.
+5. *Pseudocódigo*, *Modo Grabar* y *Conexiones* siguen describiendo la Raspberry Pi Pico, 9 botones, sliders, 30 s y 200 audios.
+6. La *Coreografía*, punto 03, todavía nombra el "volumen específico", que se quitó.
+7. El BOM todavía lista la pantalla OLED de 0,96" en vez de la TFT de 2,4".
+
+#### Memoria y visuales (segunda parte de v06)
+
+Cambios pedidos después de la primera entrega de `test-06`. Las visuales siguen `codigos/test-06/funcionamiento_pantalla_sampler.json` y, para medidas y colores, `pdfs/visuales.pdf`.
+
+**Memoria**
+
+| # | Cambio | Ahorro |
+|---|---|---|
+| 1 | Un audio en edición dura como máximo 24 s. El bucle general sigue durando 60 s. | Buffers de edición: de 60 s a 24 s |
+| 2 | Audios, edición y mezcla en `int16_t` (16 bits) en vez de `float`. La mezcla se satura al sumar. | La mitad de cada buffer |
+| 3 | Frecuencia de muestreo de 48 kHz a 32 kHz. | Un tercio de cada buffer |
+| 4 | Se graba directo en la memoria del modo editar, sin copiar. | 1,15 MB y la copia al pasar a editar |
+| 5 | Pantalla con paleta de 256 colores (1 byte por píxel). | 75 KB |
+
+La SDRAM pasa de **36,3 MB a 7,3 MB** (de 54 % a 11 %). La imagen de la pantalla ahora cabe en la memoria interna, que es más rápida, por eso la SRAM sube de 91 KB a 169 KB (33 %).
+
+Consecuencias:
+
+- A 32 kHz el sonido llega hasta 16 kHz. El pasa bajos de Filtro ahora llega hasta 14 kHz.
+- `mezcla.wav` ahora es de 16 bits a 32 kHz (3,8 MB). Una mezcla grabada con la versión anterior se reemplaza por una vacía.
+- La flash quedó al 99,97 % con `-O2`. Se compila con `-Os` (optimizar tamaño) y queda en 97,2 %.
+
+**Visuales**
+
+| Elemento | Antes | Ahora |
+|---|---|---|
+| Colores de los efectos | Aproximados | Los del JSON (`#F04455`, `#83D64A`, …). Filtro no está en el JSON y queda rosado. |
+| Nombres de los efectos | `ASCENSO`, `PULSACION`… | `Ascenso`, `Pulsacion`… en el color del efecto |
+| Textos de estado | `NEUTRO`, `GRABANDO`, `EDITAR...` | `neutro`, `Grabando`, `editar...`, `guardado` |
+| Durante la reproducción | `REPRODUCIENDO` | `neutro` (el JSON lo llama "Neutro / reproducción") |
+| Líneas | Separadas 40 px, al centro | Juntas (19 px), como en el PDF |
+| Esfera de grabación | 60 puntos blancos que giran | Anillos de colores; crece hasta el segundo 2 y se achica hasta 00:00 |
+| Edición | Con un círculo extra para el audio nuevo | Solo la composición de las 3 líneas, del color del efecto |
+| Guardando | Texto `GUARDANDO` | Sin texto, solo el contador |
+
+**Diferencias que quedan entre el JSON, el PDF y el README**
+
+1. El JSON tiene 8 efectos; el dispositivo tiene 9 porque se agregó Filtro.
+2. El JSON escribe `neutro`, `editar...` y `guardado` en minúscula, pero `Grabando` con mayúscula. El PDF usa `Editar...` y `Guardado`. Se siguió el JSON.
+3. El JSON deja para después la velocidad de desplazamiento, los diámetros, la separación, la animación de inicio, la esfera, el reparto entre líneas y qué mostrar con 60/60. Se usaron los valores de arriba y los de "Valores elegidos sin especificación".
+4. La tabla de colores del README (*Identificación de efectos*) dice "Naranjo", "Celeste"… pero no tiene los códigos del JSON.
 
 ## Bibliografía
 
