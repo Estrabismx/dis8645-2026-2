@@ -56,12 +56,12 @@ El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar
 
 ### Interfaz y contenidos
 
-| Control | Respuesta | Decisión |
-| --- | --- | --- |
-| **Cuentos · Leo** | Muestra a Leo y reproduce uno de tres cuentos. | La categoría tiene una posición propia y recuerda el último índice. |
-| **Música · Pío** | Muestra a Pío y reproduce una de cuatro pistas. | Las pistas forman una secuencia circular que se recorre con nuevas pulsaciones válidas. |
-| **Mensaje** | Muestra el personaje asociado y reproduce el mensaje. Si falta la grabación, muestra una ilustración específica. | Una pulsación repetida durante el mensaje lo deja continuar. Elegir cuentos o música permite cambiar de categoría. |
-| **Grabar · módulo de la persona cuidadora** | Mantener presionado inicia la captura si la SD está disponible. El LED indica que está grabando. Soltar o llegar a 60 segundos finaliza la captura. | El control de grabación queda en un módulo dedicado. La grabación anterior se conserva si falla la nueva. |
+| Control | Personaje | Respuesta | Decisión |
+| :---: | :---: | :---: | --- |
+| **Cuentos · Leo** | ![Leo, personaje de cuentos](imagenes/personajes_leo_v2.png) | Muestra a Leo y reproduce uno de tres cuentos. | La categoría tiene una posición propia y recuerda el último índice. |
+| **Música · Pío** | ![Pío, personaje de música](imagenes/personajes_pio_v2.png) | Muestra a Pío y reproduce una de cuatro pistas. | Las pistas forman una secuencia circular que se recorre con nuevas pulsaciones válidas. |
+| **Mensaje** | ![Mensaje, personaje de la voz familiar](imagenes/personajes_mensaje_v2.png) | Muestra el personaje asociado y reproduce el mensaje. Si falta la grabación, muestra una ilustración específica. | Una pulsación repetida durante el mensaje lo deja continuar. Elegir cuentos o música permite cambiar de categoría. |
+| **Grabar · módulo de la persona cuidadora** | Sin personaje | Mantener presionado inicia la captura si la SD está disponible. El LED indica que está grabando. Soltar o llegar a 60 segundos finaliza la captura. | El control de grabación queda en un módulo dedicado. La grabación anterior se conserva si falla la nueva. |
 
 La pantalla de inicio reúne a Leo, Pío y Mensaje. La selección se hace con los pulsadores y la pantalla confirma cada acción. Cada botón de escucha aplica un filtro de rebote y espera tres segundos entre pulsaciones aceptadas. Si coinciden varios botones de escucha, el programa ignora esa combinación. Tras tres minutos de inactividad, el programa apaga la pantalla. La primera pulsación la despierta y la siguiente selecciona una acción.
 
@@ -78,12 +78,6 @@ La pantalla de inicio reúne a Leo, Pío y Mensaje. La selección se hace con lo
 | **La casa del sol y la luna · 3:43** | Aporta una leyenda breve con figuras reconocibles desde el título, el Sol y la Luna, que sirven como punto de partida para imaginar el relato. | Universidad Católica Santo Toribio de Mogrovejo (2017). Producción realizada por estudiantes de la USAT, Chiclayo. |
 
 Las tres fichas de Radioteca publican sus grabaciones bajo la licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Las duraciones corresponden a la selección documentada por el grupo.
-
-### Música y voz familiar
-
-| Leo · Cuentos | Pío · Música | Mensaje · Voz familiar |
-| :---: | :---: | :---: |
-| ![Leo, personaje de cuentos](imagenes/personajes_leo_v2.png) | ![Pío, personaje de música](imagenes/personajes_pio_v2.png) | ![Mensaje, personaje de la voz familiar](imagenes/personajes_mensaje_v2.png) |
 
 Seleccionamos cuatro piezas instrumentales breves para que Pío acompañe el descanso de infancias de 3 a 4 años. La tabla identifica la versión sonora y la condición de uso publicada para cada pieza.
 
