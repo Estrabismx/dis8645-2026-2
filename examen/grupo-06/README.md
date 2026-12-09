@@ -15,11 +15,11 @@ Como grupo todos aportamos en los distintos procesos de diseño del proyecto, pe
 
 ## Descripción del proyecto
 
-**"Una vida en sonidos"** es un proyecto de máquina interactiva que recorre, a través del sonido, la vida de cuatro personas chilenas de generaciones y vidas distintas (**Giliano, Anita, Sofía y Nicolás**). Explorando diferentes etapas, desde el llanto de una guagua hasta la vejez, se plantea así por qué los sonidos cotidianos despiertan recuerdos y nostalgia, y cómo cada generación recuerda el país de una manera distinta.
+**"Una vida en sonidos"** es un proyecto de máquina interactiva que recorre, a través del sonido, la vida de cuatro personas chilenas de generaciones y vidas distintas (**Giliano, Anita, Sofía y Nicolás**). Explorando diferentes etapas, desde el llanto de una guagua hasta la vejez, se plantea así porque los sonidos cotidianos despiertan recuerdos y nostalgia, y cómo cada generación recuerda el país de una manera distinta.
 
 Para lograrlo, un microcontrolador **Raspberry Pi Pico** controla un reproductor de audio con los sonidos de cada etapa de vida, y sobre ellos se suman tres capas que construyen el paisaje sonoro de cada personaje: **la casa**, **la escuela o el trabajo** y **el país**. El usuario se mueve por la vida de cada personaje con perillas y botones, y una pantalla le muestra en qué etapa se encuentra. Además, en la vejez de uno de los personajes el audio se corrompe para imitar el proceso natural de ir perdiendo la noción del tiempo y olvidar ciertos aspectos de su vida, y un botón permite "recordar" y recuperar la nitidez.
 
-La máquina se ubica sobre una mesa en diseño abierto e imita una **radio antigua**. El usuario la enciende con un botón y, con una de las perillas, elige a uno de los cuatro personajes, cuyo nombre aparece en la pantalla. Luego gira la otra perilla, que funciona como una **línea de tiempo**, para avanzar o retroceder por las etapas de su vida, desde la primera infancia hasta la vejez, y la pantalla muestra la edad y el nombre de la etapa.
+La máquina se ubica sobre una mesa en diseño abierto e imita una **radio antigua**. El usuario la enciende con un botón y, con una de las perillas, elige a uno de los cuatro personajes, cuyo nombre aparece en la pantalla.gira la otra perilla, que funciona como una **línea de tiempo**, para avanzar o retroceder por las etapas de su vida, desde la primera infancia hasta la vejez, y la pantalla muestra la edad y el nombre de la etapa.
 
 En cada etapa suena un audio de unos 20 segundos, y el usuario puede activar o apagar con tres botones las capas de sonido para armar su propia mezcla de recuerdos:
 
@@ -27,7 +27,7 @@ En cada etapa suena un audio de unos 20 segundos, y el usuario puede activar o a
 - **La escuela o el trabajo:** los sonidos del patio, la oficina o la caleta.
 - **El país:** los hitos que vivió toda una generación.
 
-Una tercera perilla sube y baja el volumen. En la vejez de Giliano el sonido se corrompe y, al presionar el botón "recordar", recupera su nitidez.
+En la vejez de Giliano el sonido se corrompe y, al presionar el botón "Selección/recordar", recupera su nitidez.
 
 ---
 
