@@ -257,8 +257,6 @@ En el ensayo de montaje, la pantalla quedaba levantada y algunas tuercas se desp
 
 ![Carcasa de PETG y módulo de grabación](./imagenes/carcasa-y-modulo.jpeg)
 
-
-
 ### Boletas
 
 En esta sección se registran las compras realizadas para el proyecto. Cada compra debe incluir una fotografía legible de su boleta.
