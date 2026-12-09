@@ -855,8 +855,6 @@ fin
 
 ---
 
-## Pseudocódigo
-
 ### Definiciones
 
 - `sonido`: es todo lo que capta el micrófono antes de grabarse. Es nuestro pez: está vivo, se mueve y nunca va a ser exactamente igual dos veces.
