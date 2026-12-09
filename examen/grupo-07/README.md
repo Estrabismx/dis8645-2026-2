@@ -112,7 +112,7 @@ Mensaje da acceso a una grabación propia de hasta 60 segundos. Las pruebas inic
 | **Código 4** | 19 nov. | Integramos la pantalla en Wokwi. Agregamos símbolos provisorios, contador de grabación, bloqueo de pulsaciones simultáneas y reposo por software. |
 | **Código 5** | 2 dic. | Pasamos de la simulación al trabajo con la Pico 2 W. En esta etapa probamos la pantalla ILI9488 física y comenzamos a probar la salida de audio por I²S. |
 | **Código 6** | 3 dic. | Cambiamos los símbolos provisorios por ilustraciones. En paralelo, probamos la lectura de audios desde la microSD y usamos tonos de prueba cuando faltaban archivos WAV. |
-| **Códigos 7 y 7.5** | 4 dic. | Trabajamos la captura de voz y el guardado en WAV. Revisamos cómo se detecta que el botón sigue presionado, porque el contador se detenía al primer segundo en una de las pruebas. |
+| **Código 7** | 4 dic. | Trabajamos la captura de voz y el guardado en WAV. Revisamos cómo se detecta que el botón sigue presionado, porque el contador se detenía al primer segundo en una de las pruebas. |
 | **Código 8** | 4 dic. | Incorporamos la vista de inicio con Leo, Pío y Mensaje juntos, flechas para orientar la selección y cambios en la pantalla de grabación. |
 | **Código 9** | 5 dic. | Ajustamos los búferes, el volumen y el límite de las muestras de salida por I²S después de detectar ruido en el parlante durante las pruebas. |
 | **Código 10** | 7 dic. | Actualizamos cinco ilustraciones rasterizadas para el inicio y los estados de escucha. La lógica de grabación y reproducción se mantuvo a partir del código 9. |
