@@ -17,8 +17,6 @@ Dispositivo sonoro para acompañar a infancias de 3 a 4 años · Grupo 07 · Pro
 
 ### Propuesta
 
-### Narración
-
 Diseñamos **En un ratito** para acompañar a infancias de 3 a 4 años durante la espera entre una despedida cotidiana y el reencuentro con una persona cuidadora. El nombre nace de una frase que puede escucharse justo antes de separarse, y la bajada habla desde la voz familiar que queda disponible durante ese rato. Queremos que las infancias puedan elegir escuchar un cuento breve, una melodía o un mensaje personal cuando extrañen a alguien que participa en su cuidado. Para hacerlo construimos un objeto de velador con tres botones físicos, personajes que confirman cada elección en pantalla y un sistema local de reproducción y grabación.
 
 ### Qué hace la máquina
