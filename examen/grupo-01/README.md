@@ -996,66 +996,6 @@ Las definiciones quedaron como lista y no como código, porque son explicaciones
 <details>
 <summary>Leer descripción completa</summary>
   
-### pseudo - código
-
-- Se establece que:
-  - `sonido` es una grabación sin ninguna modificación. Es nuestro pez
-  -  Al editar sus parámetros la entendemos como `audio`. Ahora nuestro pez es un pescado
-  - Una vez que se guarda, se añade a los demás `audios` y forma un `conjuntoDeAudios`. Este es nuetro pescado cocinado, no se puede "_**des**cocinar_"
-  -Todos los `audios` guardados se reproducen en nuestro `canvas`, es decir, nuestro lienzo que podemos reproducir en cualquier momento pero no editar. El equivalente a decir el tamño del plato
-
-- Ahora se inicia la máquina con el `interruptorGeneral`, cuando esta apagada queda en estado suspensión y se bloquean todas las funciones
-
-```cpp
-
-bool interruptorGeneral; // valor asociado a la lectura del switch o botón 
-bool funcionamientoMaquina; // depende del interruptorGeneral
-// si es true la maquina realiza sus funciones con normalidad
-// si es false, la maquina debe tener un led encendido que indica que recibe corriente
-
-if (interruptorGeneral){
-funcionamientoMaquina = 1;}
-
-```
-
-- Se consulta si hay `conjuntoDeAudios`
-
-- En caso de haber se habilitan 2 modos y estos corresponden a `reproduccion` y `grabacion`
-
-    - `reproduccion` permite escuchar el `conjuntoDeAudios`
-
-        - Al activar esta opción, se inhabilta el modo grabar mientras dure la reproducción (los bótones dejar de ser leidos)
-
-        - Posee 1 boton de `reproducción`, que si se presiona una vez inicia el proceso y para cancelarlo se presiona nuevamente para `detener`
-
-        - La reproducción de `audios` es siempre en bucle
-        
-    - `grabacion` permite guardar sonidos de hasta un máximo de 30 segundos
-
-        - Para grabar se presiona el boton asociado
-
-        - para detener la grabacion antes de los 30s se vuelve a presionar el botón. Esto inicia automáticamente el modo de `edición`
-
-        - Mientras esto ocurre se bloquea cualquier otro modo e inica la reproducción en bucle del sonido hasta que se guarde
-
-        - Además los leds asociados a los efectos prenden por un corto periodo de tiempo, de manera que indican que esta sección se habilitó
-
-        - Estos efectos de sonido se dividen en 3 secciones con 3 modificadores cada una
-
-        - Cada sección posee su potenciómetro deslizable que modifica los valores asociados
-
-        - Al seleccionar un efecto se mantiene oscilando el led
-
-        - Para terminar con el efecto y guardar sus cambios se presiona el botón asociado o se selecciona otro efecto
-
-        - Al terminar de editar se guarda el `audio` con su botón asignado y se deja de reproducir en bucle
-
-        - Una vez guardado el `audio` se le asigna una posición "aleatoria" en la que va a sonar en el `conjuntoDeAudios`
-
-- En caso de no haber `conjuntoDeAudios` se bloquean todas las funciones a exepción de `grabar`, la cual al iniciarse ocurre con normalidad tal como se describio anteriormente
-
-- Si la máquina es apagada desde el `interruptorGeneral`, el `conjuntoDeAudios` debe quedar almancenado
-
 #### Conexiones
 
 [Esquematico alpha](./esquematicos/v01/sin-nombre/sin-nombre.pdf)
