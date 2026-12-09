@@ -828,216 +828,122 @@ fin
 
 ### Esquemático 
 
+![](./imagenes/esquematico.jpg)
+
 ### Bill of materials
 
 ## Pseudocódigo
 
 ### Estructura
 
-### Comentarios claude 
+| Archivo | Función |
+|---|---|
+| `main.cpp` | Coordina el funcionamiento general del dispositivo. Lee los botones, las perillas y el switch, controla las etapas de funcionamiento (espera, grabación, edición, guardado y borrado) y comunica a cada clase cuándo debe actuar. |
+| `Grabar.h / .cpp` | Captura el sonido de entrada durante un máximo de seis segundos. Entrega directamente el registro al espacio de trabajo de `ModoEditar` para su posterior modificación. |
+| `ModoEditar.h / .cpp` | Recibe el sonido grabado y lo reproduce en bucle para permitir su edición. Administra la selección de efectos mediante el encoder y el ajuste de sus parámetros mediante las perillas. Se comunica con `Efecto` para transformar el sonido. |
+| `Efecto.h / .cpp` | Define el modelo de funcionamiento de los ocho efectos: Ascenso-caída, Rebote, Tono, Pulsación, Triturador, Roboto, Velocidad y Filtro. Cada efecto tiene un nombre, dos parámetros de ajuste y un procesamiento de audio propio. |
+| `Mezcla.h / .cpp` | Administra el conjunto de audios almacenados en un ciclo de reproducción de sesenta segundos. Incorpora cada audio editado en una posición aleatoria y permite reiniciar la mezcla mediante la función de borrado. |
+| `SDCard.h / .cpp` | Administra el almacenamiento permanente de la mezcla en la tarjeta SD. Guarda los datos para conservarlos al apagar el dispositivo y los recupera al encenderlo. También elimina los archivos cuando se activa la función de borrado. |
+| `Pantalla.h / .cpp` | Administra la información visual del dispositivo según cada etapa de funcionamiento. Muestra el nombre del proyecto, los audios acumulados, la representación gráfica durante la grabación y edición, y los avisos de guardado y borrado. Consulta información de `Mezcla` y `ModoEditar` para actualizar los elementos visuales. |
+| `PantallaILI9341.h / .cpp` | Actúa como intermediaria entre la clase `Pantalla` y el módulo físico TFT ILI9341. Recibe las instrucciones gráficas y las envía a la pantalla para representar la interfaz. |
+| `Lucecitas.h / .cpp` | Controla los dos LED del dispositivo, ubicados sobre los botones principales. Indica las etapas de funcionamiento mediante colores y patrones de iluminación: verde en espera, rojo durante la grabación, color del efecto durante la edición y rojo intermitente durante el borrado. |
 
 ### efectos 
 
-## aprendizajes y dificultades 
+Efecto.cpp
+Efecto.h
 
-### aprendizajes 
+EfectoAscenso.cpp
+EfectoAscenso.h
 
-### dificultades 
+EfectoFiltro.cpp
+EfectoFiltro.h
 
+EfectoPulsacion.cpp
+EfectoPulsacion.h
 
-<details>
-<summary>Leer descripción completa</summary>
-  
-### pseudo - código
+EfectoRebote.cpp
+EfectoRebote.h
 
-- Se establece que:
-  - `sonido` es una grabación sin ninguna modificación. Es nuestro pez
-  -  Al editar sus parámetros la entendemos como `audio`. Ahora nuestro pez es un pescado
-  - Una vez que se guarda, se añade a los demás `audios` y forma un `conjuntoDeAudios`. Este es nuetro pescado cocinado, no se puede "_**des**cocinar_"
-  -Todos los `audios` guardados se reproducen en nuestro `canvas`, es decir, nuestro lienzo que podemos reproducir en cualquier momento pero no editar. El equivalente a decir el tamño del plato
+EfectoRoboto.cpp
+EfectoRoboto.h
 
-- Ahora se inicia la máquina con el `interruptorGeneral`, cuando esta apagada queda en estado suspensión y se bloquean todas las funciones
+EfectoTono.cpp
+EfectoTono.h
 
-```cpp
+EfectoTriturador.cpp
+EfectoTriturador.h
 
-bool interruptorGeneral; // valor asociado a la lectura del switch o botón 
-bool funcionamientoMaquina; // depende del interruptorGeneral
-// si es true la maquina realiza sus funciones con normalidad
-// si es false, la maquina debe tener un led encendido que indica que recibe corriente
-
-if (interruptorGeneral){
-funcionamientoMaquina = 1;}
-
-```
-
-- Se consulta si hay `conjuntoDeAudios`
-
-- En caso de haber se habilitan 2 modos y estos corresponden a `reproduccion` y `grabacion`
+EfectoVelocidad.cpp
+EfectoVelocidad.h
 
-    - `reproduccion` permite escuchar el `conjuntoDeAudios`
+### Rol de la IA
 
-        - Al activar esta opción, se inhabilta el modo grabar mientras dure la reproducción (los bótones dejar de ser leidos)
+Durante el desarrollo del proyecto trabajamos con el apoyo de (Claude). Le entregábamos instrucciones mediante seudocódigos, donde explicábamos cómo queríamos que funcionara el dispositivo, qué acciones debía realizar y cómo debían interactuar sus componentes.
 
-        - Posee 1 boton de `reproducción`, que si se presiona una vez inicia el proceso y para cancelarlo se presiona nuevamente para `detener`
+El código se fue desarrollando por partes, siguiendo la estructura descrita anteriormente. Primero creamos y trabajamos cada una de las clases por separado para luego integrarlas en un único código final, reuniendo todas sus funciones y estableciendo la comunicación entre ellas.
 
-        - La reproducción de `audios` es siempre en bucle
-        
-    - `grabacion` permite guardar sonidos de hasta un máximo de 30 segundos
+| Versión | Descripción |
+|---|---|
+| **v01** | Prueba inicial de la Daisy Pod: incorpora un oscilador con cuatro formas de onda, que se cambian mediante un botón. |
+| **v02** | Desarrollo de un sampler básico: permite grabar hasta 30 segundos, reproducir en bucle y aplicar cinco efectos. |
+| **v03** | Incorporación de una pantalla ST7789 con visualizaciones de la grabación y los efectos. |
+| **v04** | Implementación del almacenamiento de sonidos en la tarjeta SD y reproducción de audios superpuestos. |
+| **v05** | Reorganización del modo Editar: cada efecto pasa a funcionar como una clase independiente. |
+| **v06** | Primera versión completa: integra grabación, edición con ocho efectos, mezcla de 60 segundos, tarjeta SD, pantalla ILI9341 y LEDs. |
+| **v07** | Ajustes visuales de la pantalla: incorpora colores más intensos y nuevas animaciones para los modos de reproducción, grabación y edición. |
+| **v08** | Optimización de la velocidad de actualización de la pantalla, mejora del dibujo gráfico y centralización de los pines en un solo archivo. |
+| **v09** | Actualización de la interfaz: muestra «YARETA» junto a una barra de carga al iniciar y elimina la palabra «Neutro» del estado de espera. Además, intercambia las funciones de los botones de grabación y reproducción, incorpora un botón de borrado en D9 y un switch SPDT en A1 para apagar el parlante. |
 
-        - Para grabar se presiona el boton asociado
 
-        - para detener la grabacion antes de los 30s se vuelve a presionar el botón. Esto inicia automáticamente el modo de `edición`
+## Horas de trabajo 
 
-        - Mientras esto ocurre se bloquea cualquier otro modo e inica la reproducción en bucle del sonido hasta que se guarde
+## Horas trabajadas
 
-        - Además los leds asociados a los efectos prenden por un corto periodo de tiempo, de manera que indican que esta sección se habilitó
+| Dedicación | Tiempo |
+|---|---:|
+| Días de trabajo por semana | 4 días |
+| Horas de trabajo por jornada | 7 horas |
+| Duración del proyecto | 4 semanas |
+| **Total de horas trabajadas** | **112 horas** |
 
-        - Estos efectos de sonido se dividen en 3 secciones con 3 modificadores cada una
+## Aprendizajes y dificultades 
 
-        - Cada sección posee su potenciómetro deslizable que modifica los valores asociados
+### Dificultades 
 
-        - Al seleccionar un efecto se mantiene oscilando el led
+#### 1. Conexión de la pantalla TFT con Daisy Pod Rev5
 
-        - Para terminar con el efecto y guardar sus cambios se presiona el botón asociado o se selecciona otro efecto
+La principal dificultad que encontramos fue el uso de la pantalla en conjunto del modulo Daisy Pod, ya que de manera constante esta se desconectaba, no recibía información y no daba imagen. Gran parte de estos problemas lo atribuimos al tipo de conexión se realizaba, ya que era necesario soldar un pin header, el que si queda mal conectado con el mínimo movimiento se pierde conexión.
 
-        - Al terminar de editar se guarda el `audio` con su botón asignado y se deja de reproducir en bucle
+Esto se solucionó estableciendo un soldadura más adecuada, además del uso de fijaciones temporales que permitan mantener los cables dupont unidos a los sectores necesarios.
 
-        - Una vez guardado el `audio` se le asigna una posición "aleatoria" en la que va a sonar en el `conjuntoDeAudios`
+#### 2. Configuración de Daisy Seed para cargar código
 
-- En caso de no haber `conjuntoDeAudios` se bloquean todas las funciones a exepción de `grabar`, la cual al iniciarse ocurre con normalidad tal como se describio anteriormente
+Para este caso fue igual o más complejo que el anterior, porque para lograr conectar al Daisy con el computador se debían realizar demasiados pasos y algunos bastantes diferentes de los que estamos acostumbrados ya sea con microcontroladores como Arduino o Raspberry Pi Pico.  Dentro de estos, se pueden destacar acciones como:
 
-- Si la máquina es apagada desde el `interruptorGeneral`, el `conjuntoDeAudios` debe quedar almancenado
+Trabajar desde la terminal git
+Instalar extensiones en Visual Studio Code
+Clonar un repositorio de GitHub
+Realizar la instalación de drivers
 
-#### Conexiones
+Lo positivo es que corresponde a un proceso que se realiza una sola vez al iniciar, por lo que una vez listo se puede obviar.
 
-[Esquematico alpha](./esquematicos/v01/sin-nombre/sin-nombre.pdf)
+#### 3. Desarrollo de la lógica de los efectos de audio
 
-| class | Lugar      | Nombre |   |
-| ----- | ---------- | ------ | - |
-| Boton | CD74HP4067 C0  | `fxAttack` | - |
-| Boton | CD74HP4067 C1  | `fxRelease` | - |
-| Boton | CD74HP4067 C2  | `fxHighPassF` | - |
-| Boton | CD74HP4067 C3  | `fxPitching` | - |
-| Boton | CD74HP4067 C4  | `fxReverb` | - |
-| Boton | CD74HP4067 C5  | `fxTremolo` | - |
-| Boton | CD74HP4067 C6  | `fxBitCrushing` | - |
-| Boton | CD74HP4067 C7  | `fxRingModulator` | - |
-| Boton | CD74HP4067 C8  | `fxVelocidad` | - |
-| Boton | CD74HP4067 C9  | `guardarEdicion` | - |
-| Boton | CD74HP4067 C10 | `botonGrabar` | - |
-| Boton | CD74HP4067 C11 | `botonReproducir` | - |
-| Boton | CD74HP4067 C12 | `SwitchEncendido` | - |
-| MultiplexorCD74HP4067 | GPIO 14 | `botonesS0` | - |
-| MultiplexorCD74HP4067 | GPIO 15 | `botonesS1` | - |
-| MultiplexorCD74HP4067 | GPIO 10 | `botonesS2` | - |
-| MultiplexorCD74HP4067 | GPIO 17 | `botonesS3` | - |
-| MultiplexorCD74HP4067 | GPIO 18 | `botonesSignal` | - |
-| MultiplexorCD74HP4067 | GND | `botonesEnable` | - |
-| Lucecita | 74HC595 Q0  | `fxAttack` | - |
-| Lucecita | 74HC595 Q1  | `fxRelease` | - |
-| Lucecita | 74HC595 Q2  | `fxHighPassF` | - |
-| Lucecita | 74HC595 Q3  | `fxPitching` | - |
-| Lucecita | 74HC595 Q4  | `fxReverb` | - |
-| Lucecita | 74HC595 Q5  | `fxTremolo` | - |
-| Lucecita | 74HC595 Q6  | `fxBitCrushing` | - |
-| Lucecita | 74HC595 Q7  | `fxRingModulator` | - |
-| Lucecita | 74HC595 2do Q0  | `fxVelocidad` | - |
-| Multiplexor74HC595 | GPIO 8 | `lucecitasSCHP` | - |
-| Multiplexor74HC595 | GPIO 7 | `lucecitasSTCP` | - |
-| Multiplexor74HC595 | GPIO 6 | `lucecitasDS` | - |
-| Perilla | 74HC4051 Q0 | `volumenGeneral` | - |
-| Perilla | 74HC4051 Q1 | `volumenEspecifico` | - |
-| Perilla | 74HC4051 Q2  | `fx6al8` | - |
-| Perilla | 74HC4051 Q3 | `fx3al5` | - |
-| Perilla | 74HC4051 Q4 | `fx0al2` | - |
-| Multiplexor74HC4051 | GPIO 26 | `perillaSignal` | - |
-| Multiplexor74HC4051 | GPIO 13 | `perillaS0` | - |
-| Multiplexor74HC4051 | GPIO 12 | `perillaS1` | - |
-| Multiplexor74HC4051 | GPIO 11 | `perillaS2` | - |
-| Pantalla | GPIO 4 | `pantallaSDA` | - |
-| Pantalla | GPIO 5 | `pantallaSCL` | - |
-| SDModulo | GPIO 9 | `sdCS` | - |
-| SDModulo | GPIO 3 | `sdDI` | - |
-| SDModulo | GPIO 2 | `sdCLK` | - |
-| SDModulo | GPIO 16 | `sdDO` | - |
-| INMP441 |  GPIO 19 | `micSD` | - |
-| INMP441 | GPIO 28 | `micWS` | - |
-| INMP441 | GPIO 27 | `micCLK` | - |
-| INMP441 | GND | `micLR` | - |
-| PCM5102A | GPIO20 | `ampliDIN` | - | 
-| PCM5102A |GPIO 21 | `ampliBCK` | - |
-| PCM5102A | GND | `ampliSCK` | - |
+En este caso ocurrió algo llamativo, ya que lo complejo no fue lograr aplicar los efectos en sonidos mediante un microcontrolador. La dificultad radica en como expresamos la manipulación del sonido, como describimos efectos como pueden ser el bit crushing, es para ello que establecimos 3 tipos de abstracción para comprender nosotras, explicar a terceros y poder dialogar con una inteligencia artificial
 
-#### Modo Reproducir
+Además otra piedra en el camino respecto a este punto tiene que ver con como utilizar los recursos computaciones, ya que es fácil pedir a la ia que realice ciertos efectos, el problema radica en cuanta memoria utiliza dichos cambios, si se van a guardar, donde lo harán y demás.
+### Aprendizajes 
 
-Encargado de la reproducción del `conjuntoDeAudios`, utiliza 2 botones y posee una pantalla para visualizar desde la cantidad de audios que existen dentro del conjunto hasta la frecuencia con la que pueden ingresar cada audio. Los 2 botones son para la reproducción del conjunto y para detener la reproducción.
+#### 1. Planificación y organización de la lógica de funcionamiento
 
-El elemento de la pantalla muestra [...]
+Aprendimos que antes de programar es importante comprender cómo se relacionan los componentes, las funciones y las acciones del usuario. Organizar el funcionamiento mediante pasos, variables y condiciones nos permitió estructurar mejor el código. Esta forma de trabajo puede aplicarse a futuros proyectos de diseño al identificar posibles flujos de trabajo o áreas que requieran más atención.
 
-`botonReproducir` es la instancia de la clase BotonGrupo1 y consiste de un push button, este lee y detecta cuando es presionado el botón, ignora doble click, cuanto tiempo se presiona (sin contar el _debounce_), una vez que inicia se debe utilizar `botonDetener`para detener el bucle
+#### 2. Trabajo asíncrono
 
-`botonDetener` es la instancia que detiene y cancela la reproducción
+Un elemento bastante importante y ligado al anterior es cómo se organiza el flujo de trabajo para poder trabajar y buscar avances sin necesidad de reuniones presenciales. Para lograr aquello, se requería de una notable comunicación y tener claridad sobre el proyecto. Es por ello que consideramos importante que, de ahora en adelante, en las primeras instancias solo se debata la idea central, para que luego se pueda realizar una partición de tareas con claridad sobre qué elemento desarrolla cada quien.
 
-> revisar que tan necesario son 2 botones que hagan esto, ver que sea solo uno o un switch
+#### 3. Comprobaciones
 
-#### Modo Grabar
+Una tarea que intentamos realizar de manera frecuente fue la cooperación de personas externas al proyecto para identificar los aspectos más débiles o confusos. Realizar esta labor es importante para determinar qué tan claro está el flujo o recorrido de un usuario o demás.
 
-Inicia presionando `botonGrabar`, el que solo detecta presionados y cambio de estados, es decir que se presiona una vez para iniciar y una segunda vez para cortar la grabación antes de 10 segundos (este corresponde al límite de duración que posee la grabación), posee un pequeño tiempo para que no se presione 2 veces y queden grabados de menos de 0.5s.
-
-Una vez que se detiene la grabación con el segundo _click_ automáticamente se inicia la edición del sonido grabado
-
-Se establece que el limite de audios guardados es 200
-
-En este modo quedan bloqueados cualquier otra interacción que no sea grabar, además que si se presiona grabar durante la reproducción, se detiene está y se inicia el modo grabar. 
-
-##### Modo Editar
-
-###### pseudocódigo efectos
-
-**Estado inicial**
-
-* El audio grabado está sonando en bucle, esperando para ser editado.
-* El audio se escucha a velocidad normal y sin ninguna alteración.
-* El encoder parte en la primera posición y ningún efecto está guardado todavía.
-
-**Modificar efectos**
-
-* Para elegir un efecto se puede recorrer 9 posiciones girando el encoder, siendo la primera el estado neutro del audio sin efectos y las siguientes 8 corresponden a cada uno de los efectos.
-* Cuando se entra a la posición de un efecto, este se activa y transforma el sonido que está en bucle.
-* Mientras se está posicionado en ese efecto, las **dos perillas** modifican dos parámetros correspondientes a cada efecto.
-* Para guardar el efecto se presiona el botón del encoder.
-
-**Guardar en la mezcla**
-
-* Para guardar dicho audio en la mezcla se debe presionar el mismo botón que sirve para grabar y para terminar la grabación, generando así una secuencia bloqueante con la acción de grabar un sonido.
-* Una vez guardado en la mezcla ya no se puede revertir la acción.
-
-Al entrar a esta sección el audio grabado se reproduce en bucle para notar como los efectos interfieren en tiempo real, además el brillo del led asociado al botón de este modo oscilará continuamente para indicar que es esta la sección en la que se debe trabajar. Para recorrer por los efectos se gira la perilla asociada (encoder).
-
-Al posicionarse en un efecto se podrán modificar 2 parámetros de cada efecto mediante potenciómetros y se oirá su intervención en el sonido de manera inmediata.
-
-Una vez se hayan cambiado los parámetros del efecto se podrá presionar el botón del encoder: `guardarEdicion`, guardando las modificaciones que se hayan hecho, si el usuario giró la perilla pero no presionó antes el botón respectivo, los cambios se perderán y el audio entrará limpio a otro efecto. Y así consecutivamente.
-
-lo que hace que el audio editado ingrese a uno de los puntos posibles en los que inicia a sonar con la mezcla
-
-Siempre que se cambie de efecto o se salga con el botón guardar efectos se deberá guardar el valor asociado al efecto que se estaba editando
-
-Al reeditar un efecto, este ocurre con el valor actual de la slider
-
-<br>
-
-#### Estructura
-
-Se considera ordenar el código en distintas clases, a continuación se listan algunas a considerar
-
-- Boton (lectura de botones)
-
-- Perilla (lectura de perillas)
-
-- Multiplexor (pensado en un multiplexor para optimizar la lecutra de perillas)
-
-- lucecita (describen el funcionamiento de los distintos estados)
-
-- [NombreEfecto] (se encarga de la complejidad de como debe modificar el `audio`)
-
-- Aleatoriedad (es una estructura que simula aleatoriadad necesaria para el fun... (Tiempo restante: 46 KB)
