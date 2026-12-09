@@ -246,10 +246,9 @@ La Daisy Seed es un microcontrolador especializado en procesamiento de audio dig
 
 Seleccionamos esta plataforma por su capacidad de procesamiento de audio, memoria y posibilidades de programación, que nos permiten trabajar con la grabación, edición, aplicación de efectos y reproducción de sonidos. La utilizamos junto a la Daisy Pod Rev5, que facilita la conexión de controles físicos y componentes necesarios para el funcionamiento del dispositivo.
 
-
-
 ##  Interfaz 
 
+![](./imagenes/proceso.gif)
 
 Para el desarrollo de la interfaz, tomamos como punto de partida el funcionamiento de la Daisy Pod Rev5, considerando sus capacidades, beneficios y limitaciones. 
 
@@ -316,6 +315,8 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 ![](./imagenes/diagrama-de-flujo-yareta.png)
 
 ### Pantalla 
+
+![](./imagenes/pantalla-interfaz.png)
 
 <details>
 <summary>Leer descripción completa</summary>
@@ -898,7 +899,6 @@ El código se fue desarrollando por partes, siguiendo la estructura descrita ant
 
 ## Horas de trabajo 
 
-## Horas trabajadas
 
 | Dedicación | Tiempo |
 |---|---:|
