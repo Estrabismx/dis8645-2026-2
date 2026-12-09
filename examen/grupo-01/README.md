@@ -38,12 +38,9 @@ Nos interesa descubrir cuánto podemos seguir reconociendo de un sonido después
 
 Cada composición se forma a partir de distintos sonidos, por lo que cada resultado tiene características propias. Incluso cuando se utilizan los mismos parámetros de edición, los sonidos y las combinaciones que se generan entre ellos dan lugar a una composición diferente e irrepetible, debido a su origen.
 
-
-### Investigación sobre las modificaciones sonoras
+### Investigación sobre las modificaciones de sonido 
 
 Para comprender cómo podemos intervenir y transformar los sonidos en YERETA, realizamos un análisis de referentes musicales y técnicas de manipulación sonora. A partir de esta investigación, identificamos distintas formas de modificar un sonido, desde su grabación hasta su edición, almacenamiento y posterior combinación con otros registros.
-
-
 
 ## Referentes conceptuales y análisis del sonido
 
@@ -263,7 +260,10 @@ La Daisy Seed es un microcontrolador especializado en procesamiento de audio dig
 
 Seleccionamos esta plataforma por su capacidad de procesamiento de audio, memoria y posibilidades de programación, que nos permiten trabajar con la grabación, edición, aplicación de efectos y reproducción de sonidos. La utilizamos junto a la Daisy Pod Rev5, que facilita la conexión de controles físicos y componentes necesarios para el funcionamiento del dispositivo.
 
+
+
 ##  Interfaz 
+
 
 Para el desarrollo de la interfaz, tomamos como punto de partida el funcionamiento de la Daisy Pod Rev5, considerando sus capacidades, beneficios y limitaciones. 
 
