@@ -855,38 +855,44 @@ fin
 
 ---
 
-**Definiciones**
+## Pseudocódigo
 
-- `sonido`: lo que capta el micrófono, antes de grabarse.
-- `audio`: sonido ya grabado que está en edición y todavía se puede modificar.
-- `audio guardado`: audio que ya entró a la mezcla y no se puede volver a editar.
-- `conjuntoDeAudios`: todos los audios guardados.
-- `mezcla`: el `conjuntoDeAudios` sonando.
+### Definiciones
 
-**Valores generales**
+- `sonido`: es todo lo que capta el micrófono antes de grabarse. Es nuestro pez: está vivo, se mueve y nunca va a ser exactamente igual dos veces.
 
-````text
+- `audio`: es el sonido una vez que lo grabamos y entra a edición. Ahora nuestro pez es un pescado: ya lo sacamos del agua y lo podemos limpiar, cortar y condimentar con los efectos todas las veces que queramos antes de cocinarlo.
+
+- `audio guardado`: es el audio que ya pasó por edición y se guardó en la mezcla. Este es nuestro pescado cocinado, y lo que se cocina no se puede "descocinar". Una vez guardado ya no se puede volver a editar.
+
+- `conjuntoDeAudios`: son todos los audios guardados juntos. Es nuestro plato, que tiene un tamaño fijo de 60 lugares, uno por cada segundo del ciclo, y cada pescado cocinado queda en un lugar elegido al azar.
+
+- `mezcla`: es el `conjuntoDeAudios` sonando. Es el plato servido: se puede disfrutar todas las veces que queramos, pero ya no se le pueden cambiar los ingredientes.
+
+### Valores generales
+
+```text
 DURACION_CICLO  = 60 segundos
 TOTAL_SEGMENTOS = 60, uno cada 1 segundo
 DURACION_MAX    = 6 segundos
 DURACION_MIN    = 0,5 segundos
 MAX_AUDIOS      = 60   // por definir: qué pasa cuando se llena
-````
+```
 
-**Encendido**
+### Encendido
 
-````text
+```text
 AL CONECTAR a 5V:
     estado = PRESENTACION
     MOSTRAR "YARETA" y la animación de presentación
     ENCENDER ambos LEDs en verde y PARPADEAR lentamente una vez
     CARGAR conjuntoDeAudios y sus segmentos desde la tarjeta SD
     estado = NEUTRO
-````
+```
 
-**Ciclo principal**
+### Ciclo principal
 
-````text
+```text
 MIENTRAS el dispositivo esté encendido:
 
     SEGÚN estado:
@@ -896,7 +902,8 @@ MIENTRAS el dispositivo esté encendido:
                   tamaño según la duración del audio (0,5 a 6 s)
                   línea de cada círculo por definir (ej: segmento mod 3)
                   los círculos se desplazan de derecha a izquierda en bucle
-                  contador X/60 arriba a la derecha.
+                  contador X/60 arriba a la derecha y "NEUTRO" abajo
+        LEDS:     ambos parpadean en espera
 
         SI se presiona GRABAR Y hay menos de MAX_AUDIOS:
             estado = GRABANDO
@@ -916,7 +923,7 @@ MIENTRAS el dispositivo esté encendido:
             estado = EDITANDO
 
     EDITANDO:
-        REPRODUCIR el audio en bucle con el efecto actual en tiempo real
+        REPRODUCIR el audio en bucle con los efectos en tiempo real (ver Efectos)
         efecto: posición del encoder (0 es Neutro, de 1 a 8 son los efectos)
         perilla 1 y perilla 2: parámetros del efecto seleccionado
         perilla de volumen específico: volumen del audio
@@ -926,7 +933,7 @@ MIENTRAS el dispositivo esté encendido:
         LEDS:     LED de grabación fijo en el color del efecto
 
         SI se presiona el botón del encoder:
-            FIJAR el efecto con sus parámetros actuales sobre el audio
+            FIJAR el efecto con sus parámetros actuales (ver Efectos)
             AGREGAR el color del efecto a efectosUsados
             MOSTRAR "GUARDADO" y PARPADEAR el LED una vez
 
@@ -946,7 +953,8 @@ MIENTRAS el dispositivo esté encendido:
         estado = NEUTRO
 
     REPRODUCIENDO:
-        REPRODUCIR la mezcla
+        REPRODUCIR la mezcla (ver Reproducción de la mezcla)
+        perilla de volumen general: volumen de toda la mezcla
         PANTALLA: igual que en NEUTRO   // por definir: texto inferior
         LEDS:     LED de reproducción azul fijo y LED de grabación apagado
 
@@ -958,11 +966,33 @@ MIENTRAS el dispositivo esté encendido:
             estado = GRABANDO
 
     // cada cambio de estado usa una transición de desvanecer
-````
+```
 
-**Reproducción de la mezcla**
+### Efectos
 
-````text
+```text
+AL ENTRAR a EDITANDO:
+    el encoder parte en la posición 0 (Neutro)
+    efectosFijados parte vacío
+
+MIENTRAS el audio suena en bucle:
+    PASAR el audio por cada efecto de efectosFijados, en el orden en que se fijaron
+        y con los parámetros que tenían al momento de fijarlos
+    PASAR el resultado por el efecto seleccionado ahora,
+        con los valores actuales de las perillas
+    AJUSTAR con el volumen específico
+
+AL PRESIONAR el botón del encoder:
+    AGREGAR el efecto seleccionado y sus parámetros a efectosFijados
+    // por definir: si ese efecto ya estaba fijado, se reemplaza o se suma otra vez
+
+AL GUARDAR:
+    el audio entra a la mezcla con todos sus efectosFijados ya aplicados
+```
+
+### Reproducción de la mezcla
+
+```text
 segundo = 0
 
 MIENTRAS estado sea REPRODUCIENDO:
@@ -977,7 +1007,7 @@ MIENTRAS estado sea REPRODUCIENDO:
     ESPERAR 1 segundo
     AVANZAR al siguiente segmento
     // después del segmento 59 se vuelve al 0 con la misma distribución
-````
+```
 
 ### Estructura
 
