@@ -136,21 +136,45 @@ Con respecto al audio, utilizamos paneo estéreo, que es colocar o mover un soni
 | `0021` | **Enciendes el juego.** Suena la bienvenida al aparecer «NAVE DE SONIDO», antes de pulsar **Inicio**. | Ambos oídos |
 ---
 
+## Registro Wokwi
+
+Pantalla de inicio.
+
+![gif pantalla de inicio](./imagenes/pantalla-inicio.gif)
+
+Comenzar a jugar.
+
+![gif pantalla de comienzo del juego](./imagenes/pantalla-start.gif)
+
+Disparar suma puntos.
+
+![gif disparar suma puntos](./imagenes/pantalla-disparo.gif)
+
+Subir de nivel.
+
+![gif pantalla level-up](./imagenes/pantalla-levelup.gif)
+
+Perder una vida.
+
+![gif perder una vida](./imagenes/pantalla-perder.gif)
+
+Perder.
+
+![gif pantalla game over](./imagenes/pantalla-gameover.gif)
+
 ## Diagramas de flujo
 
 ![diagrama de flujo](./imagenes/diagramaDeFlujo-examen-grupo04.jpg)
 
 ---
 
-## Esquemáticos
+## Esquemático
 
+![esquemático examen grupo 04](./imagenes/esquematico-examen.jpg)
 
 ---
 
 ## Bill of Materials (BOM)
-
-
-## Materiales – Grupo 04
 
 | Material | Cantidad | Precio unitario | Proveedor | Enlace |
 |---|---:|---:|---|---|
@@ -177,6 +201,11 @@ Con respecto al audio, utilizamos paneo estéreo, que es colocar o mover un soni
 ### Total
 
 **$53.780**
+
+---
+
+## Proceso armado
+
 
 
 ---
@@ -207,7 +236,7 @@ Nos referenciamos de la consola nintendo switch ya que es es fácil de entender,
 
 Desglosamos nuestros referentes en distintas categorías.
 
- - **Referentes de juego:**
+### Referentes de juego:
 
  1. **Scanner Sombre:** En él exploras una cueva en completa oscuridad usando un escáner LIDAR portátil y un visor de realidad aumentada que iluminan el entorno con nubes de puntos de colores. Este cuenta con un escáner LIDAR, que dispara puntos que revelan la forma y distancia de los túneles y obstáculos en la oscuridad. En este trabajo nos referenciamos a este juego por el hecho de que físicamente te involucras en el juego, si tu no te mueves o exploras, no sucederá nada o simplemente serás eliminado.
 
@@ -217,13 +246,13 @@ Desglosamos nuestros referentes en distintas categorías.
 
  4. **Bop It:** Por el uso de sólo audio para realizar una acción; su formato pequeño y transportable.
 
- - **Referentes de carcasa:**
+### Referentes de carcasa:
 
  5. **Game Boy Advance:** Simplicidad de estructura mecánica del aparato. Tener los botones justos y necesarios para lograr un objetivo sin demasiada dificultad para comprenderlos.
 
  6. **Control de Wii:** Utiliza el mismo sensor (giroscopio) que utilizaremos; para los juegos que necesitan detectar la posición del control, como mario kart, club penguin, tenis, entre otros.
 
- - **Referentes de audio:**
+### Referentes de audio:
 
  7. **Echoes of Bats and Men:** Por el término La ecolocalización que en el libro se define como un sistema de orientación y detección por sonido que consiste en emitir ondas sonoras, escuchar su rebote en los objetos y analizar el eco para calcular distancia, tamaño, forma y posición. Este es el mantra/guía de nuestro juego, ya que deseamos que el usuario solo se guíe o en su mayoría se guíe por el sonido. 
 
