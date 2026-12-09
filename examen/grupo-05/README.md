@@ -27,7 +27,7 @@
 |-|-|
 |Francisca Jesús Palma Cuevas| Armado físico de carcasa <br> Montaje detallado en carcasa  |
 |Nicolás Elías Valdés Greve| Armado físico de carcasa<br> Edición de audio<br> Modelo 3d  |
-|Santiago Cifuentes Vélez|Código<br> Documentación |
+|Santiago Cifuentes Vélez|Código<br> Realización del mapa   <br> Documentación |
 |Tomás Antonio Catrileo Curihual|Código|
 
 <br>
