@@ -110,11 +110,11 @@ Mensaje da acceso a una grabación propia de hasta 60 segundos. Las pruebas inic
 | **Código 2** | 19 nov. | Definimos tres cuentos, cuatro piezas musicales y un mensaje de hasta un minuto. Establecimos que una nueva grabación sustituye a la anterior cuando se guarda correctamente. |
 | **Código 3** | 19 nov. | Hicimos la primera prueba ejecutable en Wokwi. Probamos los pulsadores, el LED y la grabación simulada con mensajes en el monitor serial. |
 | **Código 4** | 19 nov. | Integramos la pantalla en Wokwi. Agregamos símbolos provisorios, contador de grabación, bloqueo de pulsaciones simultáneas y reposo por software. |
-| **Código 5** | 2 dic. | Pasamos de la simulación al trabajo con la Pico 2 W. En esta etapa probamos la pantalla ILI9488 física y comenzamos a probar la salida de audio por I²S. |
+| **Código 5** | 2 dic. | Pasamos de la simulación al trabajo con la Pico 2 W. En esta etapa probamos la pantalla ILI9488 física y comenzamos a probar la salida de audio por I2S. |
 | **Código 6** | 3 dic. | Cambiamos los símbolos provisorios por ilustraciones. En paralelo, probamos la lectura de audios desde la microSD y usamos tonos de prueba cuando faltaban archivos WAV. |
 | **Código 7** | 4 dic. | Trabajamos la captura de voz y el guardado en WAV. Revisamos cómo se detecta que el botón sigue presionado, porque el contador se detenía al primer segundo en una de las pruebas. |
 | **Código 8** | 4 dic. | Incorporamos la vista de inicio con Leo, Pío y Mensaje juntos, flechas para orientar la selección y cambios en la pantalla de grabación. |
-| **Código 9** | 5 dic. | Ajustamos los búferes, el volumen y el límite de las muestras de salida por I²S después de detectar ruido en el parlante durante las pruebas. |
+| **Código 9** | 5 dic. | Ajustamos los búferes, el volumen y el límite de las muestras de salida por I2S después de detectar ruido en el parlante durante las pruebas. |
 | **Código 10** | 7 dic. | Actualizamos cinco ilustraciones rasterizadas para el inicio y los estados de escucha. La lógica de grabación y reproducción se mantuvo a partir del código 9. |
 
 ### De las primeras declaraciones a Wokwi
@@ -137,7 +137,7 @@ En otro ensayo, el WAV sonó bien en el computador y presentó ruido al pasar po
 
 ### Documentación técnica
 
-La **Raspberry Pi Pico 2 W** coordina los botones, la pantalla, el LED y los estados del programa. La voz entra por el **MAX4466** y el **ADC** convierte la señal analógica en muestras. La **FIFO** encola las muestras y **DMA** las transfiere a un búfer en memoria mientras el programa atiende la interfaz y escribe bloques en la microSD. El formato compartido es **WAV PCM mono de 16 bits a 22 050 Hz**. **SPI** comunica la Pico con la pantalla y el lector en buses separados. Para escuchar, la Pico lee el WAV y envía audio digital por **I²S** al MAX98357A, que mueve el parlante. Cuando falta un WAV de cuentos o música, el firmware contempla un tono de prueba.
+La **Raspberry Pi Pico 2 W** coordina los botones, la pantalla, el LED y los estados del programa. La voz entra por el **MAX4466** y el **ADC** convierte la señal analógica en muestras. La **FIFO** encola las muestras y **DMA** las transfiere a un búfer en memoria mientras el programa atiende la interfaz y escribe bloques en la microSD. El formato compartido es **WAV PCM mono de 16 bits a 22 050 Hz**. **SPI** comunica la Pico con la pantalla y el lector en buses separados. Para escuchar, la Pico lee el WAV y envía audio digital por **I2S** al MAX98357A, que mueve el parlante. Cuando falta un WAV de cuentos o música, el firmware contempla un tono de prueba.
 
 | Archivo o biblioteca | Función y créditos |
 | --- | --- |
@@ -145,7 +145,7 @@ La **Raspberry Pi Pico 2 W** coordina los botones, la pantalla, el LED y los est
 | `BotonGrupo1` | Filtrado de rebote y espera entre pulsaciones. Camila Ramírez, Bianka Vilchez y Dayana Pañitrur, Grupo 1 del Proyecto 2. |
 | `Lucecita` | Control del LED. Material docente de la sesión 08a. |
 | `Pantallita` e `Ilustraciones.h` | Vistas y personajes rasterizados desde SVG. Biblioteca ILI934X de Darren Horrocks (BSD de tres cláusulas), con fuentes FreeMono. |
-| `Sonidito` y `pico_audio_i2s` | Reproducción WAV, tonos de prueba y salida I²S. Biblioteca de Raspberry Pi incluida en pico-extras. |
+| `Sonidito` y `pico_audio_i2s` | Reproducción WAV, tonos de prueba y salida I2S. Biblioteca de Raspberry Pi incluida en pico-extras. |
 | `Grabadora`, `hw_config.c` y FatFs | Captura WAV y lectura/escritura en microSD por SPI. no-OS-FatFS-SD-SPI-RPi-Pico de Carl John Kugler III sobre FatFs de ChaN. |
 
 Para compilar se requiere Pico SDK, pico-extras y FatFs SPI. Usar el conjunto de archivos del código 9 con los cambios del código 10 y ajustar en `CMakeLists.txt` las rutas locales de pico-extras y FatFs. Seleccionar la placa `pico2_w` y cargar el UF2 resultante por BOOTSEL. Gracias a Camila del Grupo 1 por el tutorial de carga y al Grupo 1 por facilitar el amplificador.
@@ -221,7 +221,7 @@ El plano muestra la Pico 2 W, los cuatro pulsadores, el LED con resistencia de 2
 | LED de grabación | GP6 |
 | Pantalla SPI0 | GP17 CS, GP18 SCK, GP19 MOSI, GP20 DC y GP21 RESET. GP16 corresponde a SDO/MISO en el plano. |
 | MicroSD SPI1 | GP10 SCK, GP11 MOSI, GP12 MISO y GP13 CS |
-| Audio I²S | GP14 BCLK, GP15 LRC y GP22 DATA hacia el MAX98357A. El parlante se conecta a la salida del amplificador. |
+| Audio I2S | GP14 BCLK, GP15 LRC y GP22 DATA hacia el MAX98357A. El parlante se conecta a la salida del amplificador. |
 | Micrófono MAX4466 | Salida analógica a GP26 / ADC0 |
 
 ## Lista de materiales
