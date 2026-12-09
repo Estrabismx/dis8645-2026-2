@@ -264,6 +264,18 @@ se detiene el sonido
 
 [Patatap, Jono Brandel](https://patatap.com/) en 2012, cada tecla es un sonido y una animación, la cual tiene sonidos predeterminados que van generando una visualización web.
 
+## proyecto finalizado
+
+<div align="center">
+
+<img src="imagenes/proyectofinal3.jpeg" width="600">
+
+<br><br>
+
+<img src="imagenes/proyectofinal2.jpeg" width="600">     
+
+</div>
+
 ## bibliografía
 
 - Computer Arts Society. (2009). *Ben Laposky’s Oscillons* (obra original de 1950). https://computer-arts-society.com/casarchive/computerartsthesis/index115.html
