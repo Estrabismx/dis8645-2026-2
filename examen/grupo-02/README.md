@@ -215,8 +215,33 @@ En la semana de avances nos enfocamos en la compra de los materiales que necesit
 
 El domingo 06-12-2026 logramos que todo funcionara: las conexiones, el código y el proyecto en general, y ya teníamos los modelados de las partes de la carcasa. Los días previos al examen nos enfocamos en terminar el README con lo que nos faltaba.
 
-## Uso de ia
-*Declaración de uso de ia: dónde y cómo la usaron, incluir conversaciones, mostrar prompts, resultados
+## Uso de IA
+
+**claude**
+
+| Etapa | Prompt Utilizado | Avance / Resultado en el Proyecto |
+| :--- | :--- | :--- |
+| **1. Revisión del código base** | *"Me podrías ayudar a revisar este código"* (sintetizador con 4 botones, micrófono MAX4466 y salida PWM a un PAM8403). | Detección de un desbordamiento en el cálculo de `freq_fusionada` (suma de `uint32_t` con un `int` negativo), de un `printf` que cortaba el audio dentro del lazo de muestreo y del centro fijo del ADC en 2048. |
+| **2. Audios y hardware real** | *"Tenemos Raspberry Pi Pico 2 W, micrófono MAX4466 y amplificador PAM8403. Quiero que cada uno de mis cuatro botones tenga un audio que hicimos."* | Diseño para guardar los audios en la flash y reproducirlos por PWM con una interrupción de temporizador. Corrección de dos errores previos: el GPIO23 no sirve en la Pico 2 W y el regulador se controla desde el chip CYW43. |
+| **3. Del pseudocódigo a las reglas** | *"Tengo un pseudocódigo, ¿quieres verlo?"* (Intervenir, Par, Dualidad, Visualizar, Unión). | Traducción del concepto a lógica de programa: dos personas (botones y micrófono), sonido solo con el par, sin memoria, tres niveles de distorsión según el volumen de la voz y visualización enviada por USB serial. |
+| **4. Conversión de audios y visualización** | *"En p5 queremos hacer la visualización, te doy los audios, explícame paso a paso cómo cargar el script."* | Script en Python que convierte los 4 WAV (estéreo, 44,1 kHz) a mono, 8 kHz y 8 bits en `audio_data.h` (~1 MB de flash), firmware completo en C (Pico SDK) y sketch de p5.js que lee el puerto con Web Serial. |
+| **5. Errores de VS Code y CMake** | *"No se encuentra main.c en compile_commands.json"*, *"ninja: error: loading build.ninja"* y *"CMake Error: Parse error"*. | Diferenciar avisos del editor de errores reales y corregir el `CMakeLists.txt`: nombres de proyecto que no coincidían (`examen-v01` / `examen-v02`), una palabra suelta del bloque de código y comentarios sin `#`. |
+| **6. Fusión voz y sonido** | *"Me gustaría que la voz y el sonido se fusionaran mejor, se escuchan muchos pitidos y acople."* | Mezcla de voz y clip antes de distorsionar, tono del clip modulado por el volumen de la voz, modulación en anillo y un anti-acople que descuenta lo que el micrófono recoge del propio parlante. |
+| **7. Retraso al pulsar y voz robótica** | *"Los botones tienen un delay, queremos que suenen apenas se presionan. El micrófono suena demasiado robótico, ¿hay algún filtro o ajuste?"* | Hallazgo de que los audios empezaban con 0,8 a 1,7 s de silencio (recortado en el conversor). Lectura de botones dentro de la interrupción, motor a 16 kHz con interpolación lineal, voz con resolución de 12 bits y filtro pasa-bajos. |
+| **8. Regla del par y ruido eléctrico** | *"Los botones suenan sin el micrófono y eso no debe pasar. El parlante suena sin apretar nada, mi teoría es que recibe ruido eléctrico de la misma Raspberry."* | Sonido solo con botón y voz a la vez, confirmación de 3 ms al pulsar para rechazar picos de ruido en los pines y modo de diagnóstico por serial (`ruido_micro`, `pulsos_falsos`). |
+| **9. Cableado y seguridad** | *"Hice conexiones y se calentó el micrófono y la Raspberry, ¿podrías ayudarme con las conexiones de todo?"* | Tabla de conexiones por número de pin (micrófono, 4 botones, PAM8403 y parlante) y protocolo de prueba por pasos, con revisión de cortocircuito y polaridad antes de encender. |
+| **10. Salida mono y filtro de entrada** | *"Lo usaremos mono y este tiene LOUT y ROUT"*, *"Lo desconecté, dejó de sonar, lo conecto y suena muy feo, tengo un 104 y una resistencia de 470"*. | Parlante solo en LOUT, `INPUT R` a GND y filtro RC (470 Ω + condensador 104) entre GP15 y la entrada del PAM8403 para quitar la portadora PWM. |
+| **11. Pitidos y acople** | *"Suena robótico, se acopla y nada que ver con lo que queremos. Debe sonar solo cuando se habla y se aprietan los botones, y sonar limpio."* | Análisis de los videos de prueba: aparecen tonos puros y fijos (3,3 a 3,5 kHz) que no existen en los audios originales, típicos de un pitido de acople. Propuesta de un modo donde la voz controla el audio del botón sin salir por el parlante *(en pruebas)*. |
+
+**gemini**
+
+## Uso de IA
+| Etapa | Prompt Utilizado | Avance / Resultado en el Proyecto |
+| :--- | :--- | :--- |
+| **1. Flasheo y prueba de estados en placa** | *"No accessible RP-series devices in BOOTSEL mode were found... mira como funciona"* | Resolución de la carga mediante `picotool` en modo `BOOTSEL` (`RP2350`) y validación en tiempo real por monitor serie (`screen`) de los estados de reposo, participación individual (`1 PERSONA`) y encuentro simultáneo (`PAR ACTIVO`). |
+| **2. Síntesis de timbres y distorsión vocal** | *"Queremos evaluar el sonido, cada botón debería tener un sonido"* | Implementación de síntesis de audio por PWM a $20\text{ kHz}$ en `GP15` con 4 formas de onda distintas (`A1`: senoidal $220\text{ Hz}$, `A2`: triangular $294\text{ Hz}$, `A3`: sierra $330\text{ Hz}$, `A4`: cuadrada $440\text{ Hz}$) fusionadas con 3 niveles de distorsión modulados por la amplitud del micrófono `MAX4466`. |
+| **3. Conexión segura del amplificador y parlante** | *"Quiero reproducir sonido en un parlante pasivo y tengo un Amplificador PAM8403 3W x 2 con potenciómetro... mira tengo este me puedes ayudar a conectarlo y que no haga cortocircuito y tengo este parlante / ¿cuál es este solo me sale 3.3?"* | Mapeo columna por columna en la protoboard para evitar cortocircuitos: identificación del pin `VBUS` ($5\text{ V}$) en la esquina superior derecha de la Pico 2 W, entrada de señal en `GP15` (`L`) y conexión en puente `lout +/-` hacia el parlante pasivo de $8\,\Omega / 1\text{ W}$. |
+
 
 ## Aprendizajes 
 - **Tolerancia a la frustración** aprendimos que no todo salió o saldrá como lo planeamos, y que en el avance, debemos ir resolviendo sobre la marcha, si nos dejábamos llevar por la frustración no hubiéramos podido sacar el proyecto adelante, tanto para este o para la vida
