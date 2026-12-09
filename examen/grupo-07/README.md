@@ -8,10 +8,10 @@ Dispositivo sonoro para acompañar a infancias de 3 a 4 años · Grupo 07 · Pro
 
 ### Integrantes
 
-- Isidora Díaz [@isiidoraadiiaz](https://github.com/isiidoraadiiaz)
-- Natalia Gutiérrez [@blosssom-n](https://github.com/blosssom-n)
-- Carlo Martínez [@zaaaiko](https://github.com/zaaaiko) 
-- Natalia Pilar [@sz-mada](https://github.com/sz-mada) 
+- Isidora Díaz [@isiidoraadiiaz](https://github.com/isiidoraadiiaz) (investigación, selección de audios y licencias, diseño gráfico)
+- Natalia Gutiérrez [@blosssom-n](https://github.com/blosssom-n) (codificación, pruebas, diseño gráfico, apoyo en diseño de carcasa y circuito)
+- Carlo Martínez [@zaaaiko](https://github.com/zaaaiko) (carcasa, armado físico, circuito, Wokwi)
+- Natalia Pilar [@sz-mada](https://github.com/sz-mada) (diagramas de flujo, codificación, armado físico, circuito, apoyo en documentación)
 
 [Propuesta](#propuesta) · [Fundamentos](#antecedentes-y-fundamentos) · [Cuentos](#selección-de-cuentos) · [Interfaz](#interfaz-y-contenidos) · [Proceso](#proceso-de-desarrollo-y-armado) · [Documentación técnica](#documentación-técnica) · [Materiales y acabado](#materiales-y-acabado) · [Resultados](#resultados-y-futuras-versiones) · [Referencias](#referencias)
 
@@ -34,14 +34,13 @@ El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar
 | **Yoto Player**, reproductor infantil actual | Las tarjetas y sus controles físicos permiten iniciar la escucha. Su pantalla usa imágenes para identificar contenidos. Las tarjetas personalizables permiten escuchar grabaciones familiares (Yoto, s. f.-a, s. f.-b). | Dedicamos un botón a cada categoría y usamos un personaje en pantalla para confirmar la selección. La voz familiar queda accesible desde su propio botón. |
 | **Reproductor mural de CD de Naoto Fukasawa para MUJI**, diseño de 1999 | Las esquinas redondeadas, la cara perforada y el cordón visible integran el reproductor a un espacio doméstico. Tirar del cordón enciende la máquina e inicia la escucha (Cooper Hewitt, Smithsonian Design Museum, s. f.). | Trasladamos esa relación directa entre gesto y sonido a pulsadores visibles sobre un objeto que permanece en un lugar reconocible de la habitación. |
 
-![Yoto Player de cuarta generación con una tarjeta insertada](https://www.datocms-assets.com/48136/1788969788-gallery-player-1-welcome-card-eu-fr-2.png?w=850)
+![Yoto Player de cuarta generación con una tarjeta insertada](./imagenes/yotoplayer-4thgen.png)
 
 *Figura 1. Yoto Player de cuarta generación. Fotografía de producto de Yoto (s. f.-b).*
 
-![Reproductor mural de CD para MUJI diseñado por Naoto Fukasawa](https://ids.si.edu/ids/deliveryService?id=CHSDM-7611.1.2013v2EllenMcDermott&max=900)
+![Reproductor mural de CD para MUJI diseñado por Naoto Fukasawa](./imagenes/wall-mounted-cd-player.jpg)
 
 *Figura 2. Reproductor mural de CD diseñado por Naoto Fukasawa para MUJI en 1999. Fotografía de Ellen McDermott, colección de Cooper Hewitt, Smithsonian Design Museum (Cooper Hewitt, Smithsonian Design Museum, s. f.).*
-
 
 ### Investigación y preguntas que guiaron el diseño
 
@@ -66,10 +65,7 @@ El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar
 
 La pantalla de inicio reúne a Leo, Pío y Mensaje. La selección se hace con los pulsadores y la pantalla confirma cada acción. Cada botón de escucha aplica un filtro de rebote y espera tres segundos entre pulsaciones aceptadas. Si coinciden varios botones de escucha, el programa ignora esa combinación. Tras tres minutos de inactividad, el programa apaga la pantalla. La primera pulsación la despierta y la siguiente selecciona una acción.
 
-<!-- Para publicar esta imagen, copiar el archivo a recursos/ y quitar los delimitadores de este comentario.
-![Pulsadores y vistas de Leo, Pío y Mensaje](recursos/interfaz.jpg)
-*Controles e ilustraciones del código 10. Imágenes del Grupo 07.*
--->
+![Interfaz de los personajes](./imagenes/amiguitos-en-pantalla.jpg)
 
 ### Selección de cuentos
 
