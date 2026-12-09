@@ -830,6 +830,21 @@ fin
 
 ### Bill of materials
 
+| # | Item | Cant. | Valor | Link | Imagen |
+| - | -------------------- | ----- | ------- | ---- | ------ |
+| 1 | Electrosmith Daisy Seed | 01 | $0 | <https://...> | ![](./imagenes/daisy-seed.png) |
+| 2 | Electrosmith Daisy Pod | 01 | $0 | <https://...> | ![](./imagenes/daisy-pod.png) |
+| 3 | Módulo PAM8302A (Amplificador) | 01 | $720<sup><b>2</b></sup> | <https://es.aliexpress.com/item/1005007274382818.html> | ![](./imagenes/amp.avif) |
+| 4 | Pantalla SPI TFT 2.4" | 01 | $0 | <https://...> | ![](./imagenes/pantalla.png) |
+| 5 | Parlante 40mm 3W 8Ω | 01 | $0 | <https://...> | ![](./imagenes/parlante.png) |
+| 6 | Potenciómetro Alpha B100K | 01 | $0 | <https://...> | ![](./imagenes/potenciometro.png) |
+| 7 | Cables Dupont | 01 | $0 | <https://...> | ![](./imagenes/dupont.png) |
+| 8 | Protoboard Mini | 01 | $0 | <https://...> | ![](./imagenes/protoboard.png) |
+| 9 | Botón 12mm | 01 | $0 | <https://...> | ![](./imagenes/boton.png) |
+| 10 | Switch SPDT PCB | 01 | $0 | <https://...> | ![](./imagenes/switch.png) |
+| 11 | Micrófono MAX4466 | 01 | $0 | <https://...> | ![](./imagenes/max4466.png) |
+| 12 | PCM5102A decodificador DAC | 01 | $1.122<sup><b>2</b></sup> | <https://es.aliexpress.com/item/1005006104038963.html> | ![](./imagenes/pcm.avif) |
+
 ## Pseudocódigo
 
 ### Estructura
