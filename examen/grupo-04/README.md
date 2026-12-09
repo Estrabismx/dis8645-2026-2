@@ -20,7 +20,7 @@ Todos los gifs e imágenes se encuentran subidos en la carpeta de "imagenes".
 
 Códigos subidos por fecha en la carpeta "codigos".
 
-Conversaciones con Claude y chat gpt al final del ReadMe y en carpeta "codigos".
+Conversaciones con Claude y chat gpt al final del ReadMe, en carpeta "codigos" y carpeta pdfs.
 
 Visualizar proyecto: https://wokwi.com/projects/481081755198213121
 
