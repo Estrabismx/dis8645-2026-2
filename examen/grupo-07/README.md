@@ -11,7 +11,7 @@ Dispositivo sonoro para acompañar a infancias de 3 a 4 años · Grupo 07 · Pro
 - **Isidora Díaz** [@isiidoraadiiaz](https://github.com/isiidoraadiiaz) (documentación, investigación, planteamiento de la idea del dispositivo, selección de audios y licencias, y diseño gráfico)
 - **Natalia Gutiérrez** [@blosssom-n](https://github.com/blosssom-n) (documentación, planteamiento de la idea y del funcionamiento del dispositivo, codificación, pruebas y diseño gráfico)
 - **Carlo Martínez** [@zaaaiko](https://github.com/zaaaiko) (carcasa, armado físico, circuito, Wokwi)
-- **Natalia Pilar** [@sz-mada](https://github.com/sz-mada) (planteamiento de la idea del dispositivo, diagramas de flujo, codificación, KiCad, armado físico, circuito y apoyo en documentación)
+- **Natalia Pilar** [@sz-mada](https://github.com/sz-mada) (documentación, planteamiento de la idea del dispositivo, diagramas de flujo, codificación, KiCad, armado físico, circuito)
 
 [Propuesta](#propuesta) · [Fundamentos](#antecedentes-y-fundamentos) · [Cuentos](#selección-de-cuentos) · [Interfaz](#interfaz-y-contenidos) · [Proceso](#proceso-de-desarrollo-y-armado) · [Documentación técnica](#documentación-técnica) · [Materiales y acabado](#materiales-y-acabado) · [Resultados](#resultados-y-futuras-versiones) · [Referencias](#referencias)
 
@@ -28,8 +28,6 @@ Diseñamos **En un ratito** para acompañar a infancias de 3 a 4 años durante l
 El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar un botón aparece el personaje de la categoría elegida y comienza a sonar el cuento, la música o el mensaje disponible. Una nueva pulsación válida durante un cuento o una pista musical permite pasar a la siguiente. Para dejar un mensaje, la persona cuidadora mantiene presionado el botón del módulo de grabación, observa el LED y el contador, y suelta para terminar. La máquina guarda un mensaje de hasta un minuto y lo deja disponible en el botón Mensaje.
 
 ## Referentes con análisis
-
-### Antecedentes y fundamentos
 
 ### Estado del arte y referentes de diseño
 
@@ -213,13 +211,9 @@ flowchart TD
 
 ### Esquemático
 
-**Esquemático de la entrega · revisión 4 · 7 de diciembre de 2026.** El plano muestra la Pico 2 W, los cuatro pulsadores, el LED con resistencia de 220 Ω, el lector microSD, la ILI9488, el amplificador MAX98357A y el micrófono MAX4466. Incluye un condensador de 100 µF junto al lector y otro de 100 µF junto al micrófono.
+![Esquemático](./imagenes/esquematico.png)
 
-![Esquemático de En un ratito, revisión 4](pdfs/esquematico.pdf)
-
-*Figura 5. Esquemático elaborado por el Grupo 07 en KiCad para el Proyecto 03.*
-
-El mapa siguiente resume las señales del plano y del firmware.
+El plano muestra la Pico 2 W, los cuatro pulsadores, el LED con resistencia de 220 Ω, el lector microSD, la ILI9488, el amplificador MAX98357A y el micrófono MAX4466. Incluye un condensador de 100 µF junto al lector y otro de 100 µF junto al micrófono.
 
 | Bloque | Señales en la Pico 2 W |
 | --- | --- |
@@ -229,17 +223,6 @@ El mapa siguiente resume las señales del plano y del firmware.
 | MicroSD SPI1 | GP10 SCK, GP11 MOSI, GP12 MISO y GP13 CS |
 | Audio I²S | GP14 BCLK, GP15 LRC y GP22 DATA hacia el MAX98357A. El parlante se conecta a la salida del amplificador. |
 | Micrófono MAX4466 | Salida analógica a GP26 / ADC0 |
-
-```mermaid
-flowchart LR
-    B["Botones · GP2–GP5"] --> P["Raspberry Pi Pico 2 W"]
-    M["MAX4466"] -->|GP26 / ADC0| P
-    P -->|GP6| L["LED"]
-    P -->|SPI0| T["TFT ILI9488"]
-    P <-->|SPI1| S["microSD"]
-    P -->|I²S| A["MAX98357A"]
-    A --> S1["Parlante"]
-```
 
 ## Lista de materiales
 
@@ -252,18 +235,18 @@ flowchart LR
 | Raspberry Pi Pico 2 W | 1 | $14.990 | Facilitada por la universidad |
 | Pantalla TFT ILI9488 SPI de 3,5″, 480 × 320 | 1 | $14.000 | Afel, uso como pantalla |
 | Parlante 3 W / 4 Ω | 1 | $3.000 | Afel |
-| Amplificador I²S MAX98357A | 1 | Por confirmar | Facilitado por el Grupo 1 |
-| Pulsador 12 × 12 × 7,3 mm | 5 | $100 | Afel, cuatro de uso y uno de repuesto |
+| Amplificador I2S MAX98357A | 1 | Por confirmar | Facilitado por el Grupo 1 |
+| Pulsador 12 × 12 × 7,3 mm | 5 | $500 | Afel, cuatro de uso y uno de repuesto |
 | Módulo de micrófono MAX4466 | 1 | $2.990 | Afel |
 | Lector microSD SPI | 1 | $2.900 | Mechatronic Store |
 | Tarjeta microSD | 1 | $10.990 | Precio de referencia, varía según capacidad |
 | Kit JST XH 2,54 mm | 1 | $3.190 | Mechatronic Store |
-| Resistencias | 5 de 10 kΩ, 3 de 220 Ω y 2 de 100 kΩ | $100 | Cantidades registradas en la planilla |
+| Resistencias | 5 de 10 kΩ, 3 de 220 Ω y 2 de 100 kΩ | $1.000 | Cantidades registradas en la planilla |
 | PCB perforada 5 × 7 cm | 1 | $990 | Mechatronic Store |
 | LED | 2 | $0 | Propios, uno de uso y uno de repuesto |
-| Cable micro USB | 1 | $0 | Propio |
-| Filamento PETG café té y PETG mate lila | 2 colores | $13.990 | Todo Toner, cotización de referencia |
-| Pernos y tuercas | Según montaje | Por confirmar | Fijación de pantalla |
+| Cable micro USB | 1 | $2.190 | Mechatronic Store |
+| Filamento PETG café té y PETG mate lila | 2 colores | $27.980 | Todo Toner, cotización de referencia |
+| Pernos y tuercas | 30 | $3.000 | Fijación de pantalla |
 | Condensador de 100 µF | 2 | — | Uno en el lector microSD y uno en el módulo del micrófono, según el esquemático |
 
 ### Carcasa y acabado
@@ -272,10 +255,7 @@ La carcasa está pensada para permanecer estable en un velador y permitir que un
 
 En el ensayo de montaje, la pantalla quedaba levantada y algunas tuercas se despegaban. Esa prueba mostró el efecto del asiento de la pantalla y de las fijaciones sobre la alineación del frente y la firmeza al pulsar.
 
-<!-- Para publicar esta imagen, copiar el archivo a recursos/ y quitar los delimitadores de este comentario.
-![Carcasa de PETG y módulo de grabación](recursos/carcasa-y-modulo.jpg)
-*Ensayo de montaje de la carcasa y el módulo. Fotografía del Grupo 07.*
--->
+![Carcasa de PETG y módulo de grabación](./imagenes/carcasa-y-modulo.jpeg)
 
 
 
@@ -285,11 +265,9 @@ En esta sección se registran las compras realizadas para el proyecto. Cada comp
 
 #### Compra Afel
 
-<!-- Agregar aquí la fotografía de la boleta de Afel. -->
 
 #### Compra Mechatronic Store
 
-<!-- Agregar aquí la fotografía de la boleta de Mechatronic Store. -->
 
 #### Compra de filamentos
 
@@ -300,21 +278,11 @@ En esta sección se registran las compras realizadas para el proyecto. Cada comp
 <!-- Agregar aquí el nombre de la tienda, una breve descripción de la compra y la fotografía de la boleta. Esta sección queda disponible para que otro integrante agregue una compra pendiente. -->
 ## Resultados y futuras versiones
 
-El prototipo pasó de una interacción simulada en Wokwi a pruebas en hardware de lectura desde microSD, reproducción por I²S y grabación de voz en WAV. El 7 de diciembre comprobamos la respuesta de los pulsadores con cables caimán y preparamos el circuito principal para la carcasa. Las pruebas de micrófono y grabación se hicieron en banco.
-
-La experiencia de montaje y las pruebas de banco orientan cuatro mejoras para futuras iteraciones:
-
-1. **Cerrar el montaje:** fijar pantalla, botones y parlante, comprobar la alimentación USB y probar el módulo de grabación con JST.
-2. **Validar el sonido:** montar con el MAX98357A, comparar el WAV leído en computador con lo que sale por el parlante y ajustar ruido y nivel de reproducción.
-3. **Completar las pruebas de grabación:** verificar el minuto completo, la conservación del mensaje anterior ante fallos y el comportamiento si el módulo se desconecta durante la captura.
-4. **Refinar la interacción:** comprobar el fin de reproducción y el regreso al reposo en la Pico, y observar si las infancias identifican las categorías por los personajes y la posición de los botones. Probar con personas cuidadoras la facilidad para grabar y volver a encontrar el mensaje.
-
-
+El prototipo pasó de una interacción simulada en Wokwi a pruebas en hardware de lectura desde microSD, reproducción por I2S y grabación de voz en WAV. Comprobamos la respuesta de los pulsadores con cables caimán y preparamos el circuito principal para la carcasa.
 
 ## Horas de trabajo
 
-A partir del registro de tareas y de las distintas etapas de investigación, diseño, codificación, pruebas, armado y documentación, estimamos un total de aproximadamente **40 horas de trabajo grupal**, equivalente a unas 10 horas por integrante. Esta cifra es una estimación general, ya que el registro se organizó por fechas y tareas, no por horas exactas.
-
+A partir del registro de tareas y de las distintas etapas de investigación, diseño, codificación, pruebas, armado y documentación, estimamos un total de aproximadamente **60 horas de trabajo grupal**, equivalente a unas 15 horas por integrante. Esta cifra es una estimación general, ya que el registro se organizó por fechas y tareas, no por horas exactas.
 
 ## Tres aprendizajes importantes
 
@@ -326,24 +294,48 @@ A partir del registro de tareas y de las distintas etapas de investigación, dis
 
 Estos aprendizajes se pueden aplicar en futuros proyectos al dividir problemas grandes en pruebas pequeñas, registrar los cambios mientras ocurren y distinguir entre lo que está funcionando y lo que todavía debe comprobarse.
 
-
 ## Tres dificultades encontradas y cómo se resolvieron
 
 1. El contador de grabación se detenía después del primer segundo. Se revisó la lectura directa del pin durante la grabación para que el programa pudiera reconocer cuándo el botón seguía presionado.
-2. El audio presentaba ruido o interferencia al salir por el parlante. Se probaron conexiones, tierra, condensadores, volumen y búferes, aunque la causa exacta no quedó completamente confirmada.
+2. El audio presentaba ruido o interferencia al salir por el parlante. Se probaron conexiones, tierra, volumen y búferes. Fue resuelto colocando un condensador entre VCC y GND del lector microSD.
 3. La carcasa y la pantalla no quedaban firmes durante el montaje. Se revisaron las fijaciones, las tuercas y el asiento de la pantalla para mejorar la alineación y la estabilidad del frente.
+
 ## Declaración de uso de IA
 
-El registro del grupo documenta apoyo de **Claude** en adaptaciones del código, como la lectura de botones, el bloqueo de pulsaciones simultáneas, la integración inicial de la pantalla y la adaptación hacia la ILI9488. También se usó para revisar un borrador del README. **ChatGPT** se utilizó para generar imágenes conceptuales de alternativas de carcasa. **Codex** ayudó a sintetizar el registro de trabajo y redactar este README. Los resultados de pruebas citados corresponden a las verificaciones registradas por el equipo en Wokwi y en hardware.
+Durante el proyecto utilizamos Claude, ChatGPT y Codex como herramientas de apoyo para programar, revisar errores, explorar alternativas visuales y ordenar la documentación. Las conversaciones y archivos asociados se encuentran en la carpeta [examen/grupo-07/ayudita_ia](ayudita_ia/).
 
-### Registro general de solicitudes
+### Claude
 
-- **Claude:** se le pidió adaptar el código de los botones, integrar la pantalla, revisar la lectura del botón de grabación y corregir la compatibilidad con la ILI9488. El resultado fue una base de código que después se probó y ajustó en Wokwi y en la Pico 2 W. [Conversaciones de apoyo](ayudita_ia/).
-- **ChatGPT:** se solicitaron propuestas visuales para la carcasa y alternativas de ilustración del dispositivo. Estas imágenes se usaron como referencias para discutir forma, botones, módulo de grabación y distribución de la interfaz.
-- **Codex:** se solicitó apoyo para ordenar el registro de versiones, revisar errores de funcionamiento, sintetizar aprendizajes y estructurar la documentación del proyecto. El contenido final se contrastó con el Excel, los códigos y las pruebas realizadas por el grupo.
+Se le solicitó:
 
-Las herramientas se usaron como apoyo para explorar, revisar y ordenar información. Las decisiones finales, la selección de materiales, el armado y las pruebas fueron realizadas y verificadas por el grupo.
+- adaptar la lectura de los botones y evitar que varias pulsaciones simultáneas activaran más de una categoría.
+- integrar la pantalla y reemplazar los símbolos provisorios.
+- revisar la compatibilidad entre la pantalla ILI9341 de Wokwi y la pantalla ILI9488 del proyecto.
+- revisar por qué el contador de grabación se detenía después del primer segundo.
+- ordenar la lógica de los estados de reproducción, grabación, reposo y error.
 
+Como resultado obtuvimos una base de código que después probamos, corregimos y adaptamos en Wokwi y en la Raspberry Pi Pico 2 W.
+
+### ChatGPT
+
+Se utilizó para explorar alternativas visuales y de diseño. Se le solicitaron:
+
+- propuestas de carcasa para un dispositivo fijo de velador.
+- alternativas para integrar y desmontar el módulo de grabación.
+- apoyo para revisar el ruido del audio, el funcionamiento del amplificador y la relación entre el micrófono y la salida por el parlante.
+
+Estas respuestas sirvieron como referencias para discutir decisiones de diseño, pero las ilustraciones finales, la carcasa y la implementación fueron revisadas y adaptadas por el grupo.
+
+### Codex
+
+Se utilizó para:
+
+- ordenar el registro de las versiones de código.
+- comparar cambios entre los códigos 5, 6, 7, 8, 9 y 10.
+- revisar errores de funcionamiento en la grabación, las ilustraciones y la reproducción.
+- sintetizar los aprendizajes y dificultades del proceso.
+
+Las herramientas de IA se utilizaron como apoyo para explorar, revisar y organizar información. Las decisiones finales, la selección de materiales, el armado, la programación y las pruebas fueron realizadas y verificadas por el grupo.
 
 ## Bibliografía en APA
 
