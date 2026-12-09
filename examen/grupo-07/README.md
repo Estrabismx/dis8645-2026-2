@@ -8,10 +8,10 @@ Dispositivo sonoro para acompañar a infancias de 3 a 4 años · Grupo 07 · Pro
 
 ### Integrantes
 
-- Isidora Díaz [@isiidoraadiiaz](https://github.com/isiidoraadiiaz) (investigación, selección de audios y licencias, diseño gráfico)
-- Natalia Gutiérrez [@blosssom-n](https://github.com/blosssom-n) (codificación, pruebas, diseño gráfico, apoyo en diseño de carcasa y circuito)
-- Carlo Martínez [@zaaaiko](https://github.com/zaaaiko) (carcasa, armado físico, circuito, Wokwi)
-- Natalia Pilar [@sz-mada](https://github.com/sz-mada) (diagramas de flujo, codificación, armado físico, circuito, apoyo en documentación)
+- **Isidora Díaz** [@isiidoraadiiaz](https://github.com/isiidoraadiiaz) (documentación, investigación, planteamiento de la idea del dispositivo, selección de audios y licencias, y diseño gráfico)
+- **Natalia Gutiérrez** [@blosssom-n](https://github.com/blosssom-n) (documentación, planteamiento de la idea y del funcionamiento del dispositivo, codificación, pruebas y diseño gráfico)
+- **Carlo Martínez** [@zaaaiko](https://github.com/zaaaiko) (carcasa, armado físico, circuito, Wokwi)
+- **Natalia Pilar** [@sz-mada](https://github.com/sz-mada) (planteamiento de la idea del dispositivo, diagramas de flujo, codificación, KiCad, armado físico, circuito y apoyo en documentación)
 
 [Propuesta](#propuesta) · [Fundamentos](#antecedentes-y-fundamentos) · [Cuentos](#selección-de-cuentos) · [Interfaz](#interfaz-y-contenidos) · [Proceso](#proceso-de-desarrollo-y-armado) · [Documentación técnica](#documentación-técnica) · [Materiales y acabado](#materiales-y-acabado) · [Resultados](#resultados-y-futuras-versiones) · [Referencias](#referencias)
 
