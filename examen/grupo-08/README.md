@@ -189,6 +189,7 @@ mientras true hacer;
 FIN MIENTRAS
 ```
 ## Esquemático
+![imagen](imagenes/esquematico.png)
 
 ## Proceso investigativo
 
@@ -325,70 +326,134 @@ Por otro lado, nos interesó recuperar la apariencia de las radios tradicionales
 <https://wokwi.com/projects/480948910221458433> 
 
 **Versión-02**
-- Este wokwi lo tuvimos de mejora al anterior, en donde cada botón no cuenta con una categoría encasillada y la eliminación de la perilla de volumen.
+- Este wokwi lo tuvimos de mejora al anterior, en donde cada botón no cuenta con una categoría encasillada y la eliminación de la perilla de tono.
 
 <https://wokwi.com/projects/482233139740825601>
 
 ## Documentación ia
 
+Primero definimos la interacción y la simulación que estaría en Wokwi. Explicamos cómo queríamos que funcionara 9dB, aunque en ese primer momento no sabíamos muy bien cómo se iba a llamar. Luego le dimos instrucciones más específicas, como que tendría tres botones, que sonarían nueve sonidos de tipo soundmark, más uno extra escondido, que la reproducción sería aleatoria, etc.
+
+La IA ayudó a llevar esas reglas a los primeros códigos de Wokwi, que eran solo representaciones, ya que todavía no estaban incorporados los sonidos reales.
+
+Después pasamos al prototipo físico, donde contamos con la ayuda de los profesores y ayudantes, y utilizamos el ejemplo del profesor para la Raspberry Pi Pico 2 W y el DFPlayer Mini. Mantuvimos el controlador del profesor y usamos la IA para revisar las conexiones, adaptar a C++ con Pico SDK los ajustes que teníamos en mente para los botones y el potenciómetro, y corregir los errores que aparecían al compilar.
+
+Finalmente, probamos por etapas. Primero utilizamos los MP3 de ejemplo que venían con los archivos del profesor. Luego verificamos que nuestras propias grabaciones se reprodujeran, ya que estaban en otro formato, y, por último, probamos el programa del proyecto con los tres botones, el sonido secreto y la perilla.
+
+La IA nos sugirió soluciones y pasos de prueba, con los cuales nosotros montamos el circuito, probamos los cambios y confirmamos que todo funcionaba correctamente.
+
 ## 3 aprendizajes importantes y cómo se aplican a su vida post taller
+
+1. Probar las interacciones con código y componentes antes de construir.
+
+En este caso, lo hicimos en Wokwi, ya que pudimos trabajar con los botones, la perilla y el buzzer sin depender de la tarjeta microSD que necesitaba el DFPlayer.
+
+Para aplicarlo después del taller, en futuros proyectos de diseño podemos probar primero cómo funciona una idea mediante un prototipo sencillo, antes de gastar tiempo y dinero en la construcción definitiva.
+
+2. Aislar los problemas en vez de cambiar todo a la vez.
+
+Por ejemplo, primero probamos los audios del profesor en el DFPlayer, luego los nuestros y, al final, utilizamos el programa completo.
+
+Podemos aplicar esto en nuestra vida cuando falle un proyecto, identificando si el problema viene del código, del montaje o de los archivos, y probando cada elemento por separado.
+
+3. Simplificar y optimizar los componentes de un proyecto.
+
+Podemos probar con varios componentes y luego ir retirando los elementos innecesarios hasta encontrar una solución óptima, sin saturar el proyecto.
+
+Podemos aplicarlo en nuestra vida después del taller al realizar encargos en los que consideremos diferentes ideas y elementos, simplificando todo aquello que sea innecesario, que no aporte valor o que obstaculice el objetivo final.
 
 ## 3 dificultades encontradas, y cómo se resolvieron
 
-## Referentes con análisis
+1. Errores de compilación en Wokwi.
+
+En un principio, Wokwi no compilaba y aparecieron dos errores distintos: multiple definition of main y undefined reference to stdio_init_all.
+
+Para resolverlos, dejamos una única función main() al eliminar el archivo PO1.S y configuramos el proyecto para compilar con Pico SDK.
+
+2. Adaptación de las conexiones de Wokwi al montaje físico.
+
+Las conexiones de la simulación no se podían copiar directamente al montaje físico porque, en Wokwi, GP2 correspondía al primer botón, pero en el circuito físico ese pin se necesitaba para la señal BUSY del DFPlayer.
+
+Lo resolvimos moviendo el primer botón a GP15 y ajustando el código para que coincidiera con el cableado.
+
+3. Problemas de conexión de los botones 2 y 3.
+
+Los botones 2 y 3 no funcionaban, a pesar de que el primer botón, la perilla y los sonidos funcionaban correctamente. Estos no respondían, incluso después de revisar las conexiones y comprobar que estaban correctas del lado del microcontrolador.
+
+Lo solucionamos revisando conexión por conexión y observando detenidamente las entradas de la protoboard. Descubrimos que los cables estaban fuera del circuito, ya que estaban conectados en el lugar equivocado y no recibían ninguna señal.
+
+Finalmente, conectamos los cables Dupont en el lugar correcto y todo funcionó correctamente.
+
+1. Errores de compilación en Wokwi.
+
+En un principio, Wokwi no compilaba y aparecieron dos errores distintos: multiple definition of main y undefined reference to stdio_init_all.
+
+Para resolverlos, dejamos una única función main() al eliminar el archivo PO1.S y configuramos el proyecto para compilar con Pico SDK.
+
+2. Adaptación de las conexiones de Wokwi al montaje físico.
+
+Las conexiones de la simulación no se podían copiar directamente al montaje físico porque, en Wokwi, GP2 correspondía al primer botón, pero en el circuito físico ese pin se necesitaba para la señal BUSY del DFPlayer.
+
+Lo resolvimos moviendo el primer botón a GP15 y ajustando el código para que coincidiera con el cableado.
+
+3. Problemas de conexión de los botones 2 y 3.
+
+Los botones 2 y 3 no funcionaban, a pesar de que el primer botón, la perilla y los sonidos funcionaban correctamente. Estos no respondían, incluso después de revisar las conexiones y comprobar que estaban correctas del lado del microcontrolador.
+
+Lo solucionamos revisando conexión por conexión y observando detenidamente las entradas de la protoboard. Descubrimos que los cables estaban fuera del circuito, ya que estaban conectados en el lugar equivocado y no recibían ninguna señal.
+
+Finalmente, conectamos los cables Dupont en el lugar correcto y todo funcionó correctamente.
+
+## Referentes complementarios
 
 ### Sound Diaries
 
 Sound Diaries es un proyecto que se dedica a explorar y registrar los sonidos de la vida cotidiana, como objetos, acciones y espacios que muchas veces pasan desapercibidos. Busca reconocer el valor cultural y significativo de estos sonidos que pueden parecer insignificantes. Este referente nos inspira a explorar y grabar sonidos cotidianos para utilizarlos como material en la creación de nuestra propia colección sonora.
 
-Sound Diares. (s.f). About Sound Diares. <https://www.sound-diaries.co.uk/>
-
 ### Freesound
 
 Freesound es una plataforma colaborativa que funciona como una biblioteca de sonidos, donde las personas pueden compartir, buscar y descargar grabaciones de distintas fuentes. Los audios se organizan mediante etiquetas y descripciones que facilitan su búsqueda. Este referente nos entrega una idea de cómo organizar nuestros sonidos por categorías y construir una biblioteca sonora interactiva que permita descubrir e identificar cada grabación.
-
-Freesound. (s.f). Frequently asked questions. <https://freesound.org/help/faq/#what-is-this-site-anyway>
 
 ### World Listening Project
 
 World Listening Project es una iniciativa que promueve la escucha activa y la valoración del entorno sonoro. Busca generar conciencia sobre los sonidos que nos rodean y cómo estos forman parte de nuestra relación con los espacios y la vida cotidiana. Este referente nos inspira a invitar a las personas a descubrir sonidos ambientales y cotidianos, prestando atención a sus diferencias, variaciones y características a través de la escucha.
 
-World Listening Project. (s.f). About us. <https://www.worldlisteningproject.org/>
-
 ### Adafruit Audio FX Sound Board
 
 Adafruit Audio FX Sound Board es un dispositivo que permite reproducir sonidos mediante botones físicos. Incluye una función para cambiar al siguiente sonido con cada pulsación y volver al primero cuando termina la secuencia.
-
-Lady Ada. (2014, 23 de septiembre). Adafruit Audio FX Sound Board. Adafruit Learning System. <https://learn.adafruit.com/adafruit-audio-fx-sound-board>
 
 ### Mixkit
 
 Es una biblioteca de sonidos gratuitos, como pasos, puertas, campanas, ambientes escolares y lugares públicos. No requiere registro ni atribución para los efectos cubiertos por su licencia gratuita
 
-Mixkit. (s. f.). Free sound effects. <https://mixkit.co/free-sound-effects/>
-
 ### Teenage Engineering PO-33 K.O!
 
 El PO-33 K.O! es un micro sampler de bolsillo que asigna audios a botones individuales para dispararlos al instante e incorpora perillas para alterar su tono y volumen. Este referente nos sirve a nivel funcional como modelo de interacción directa, inspirándonos en la dinámica de presionar un botón para reproducir un sonido guardado y modificar su tono o volumen de forma inmediata.
-
-Teenage Engineering. (s.f.). PO-33 K.O! guide. <https://teenage.engineering/guides/po-33/en>
 
 ### Roland AIRA Compact P-6
 
 El Roland AIRA Compact P-6 es un sampler compacto diseñado para organizar muestras precargadas en pads táctiles y manipular su reproducción mediante controles giratorios. Este referente aporta a la lógica funcional de nuestro proyecto, mostrándonos cómo estructurar un sistema donde los sonidos almacenados se activan por botones y se transforman sonoramente al instante con perillas.
 
-Roland. (s.f.). P-6 Creative Sampler. <https://www.roland.com/es-es/products/p-6/>
-
 ### Korg Volca Sample
 
 El Korg Volca Sample es un reproductor de muestras compacto con memoria interna de sonidos precargados, botones para activar cada pista y perillas para controlar su tono y volumen. Este referente es clave porque pudimos tocarlo e interactuar con él en clases, comprobando en la práctica la respuesta táctil de un sistema que reproduce audios ya guardados sin necesidad de grabar en el momento.
 
-Korg. (s.f.). volca sample - Digital Sample Sequencer. <https://www.korg.com/cl/products/dj/volca_sample/index.php>
-
-### Adafruit Audio FX Sound Board
-
-Adafruit Audio FX Sound Board es un dispositivo que permite reproducir sonidos mediante botones físicos. Incluye una función para cambiar al siguiente sonido con cada pulsación y volver al primero cuando termina la secuencia.
-
-Lady Ada. (2014, 23 de septiembre). Adafruit Audio FX Sound Board. Adafruit Learning System. <https://learn.adafruit.com/adafruit-audio-fx-sound-board>
-
 ## Bibliografía en apa
+
+Fowkes, S. (s. f.). What is Cities and Memory? Cities and Memory. https://citiesandmemory.com/ 
+
+Freesound. (s.f). Frequently asked questions. <https://freesound.org/help/faq/#what-is-this-site-anyway> 
+
+Korg. (s.f.). volca sample - Digital Sample Sequencer. https://www.korg.com/cl/products/dj/volca_sample/index.php 
+
+Lady Ada. (2014, 23 de septiembre). Adafruit Audio FX Sound Board. Adafruit Learning System. https://learn.adafruit.com/adafruit-audio-fx-sound-board 
+
+Mixkit. (s. f.). Free sound effects. https://mixkit.co/free-sound-effects/ 
+
+Roland. (s.f.). P-6 Creative Sampler. https://www.roland.com/es-es/products/p-6/ 
+
+Sound Diares. (s.f). About Sound Diares. <https://www.sound-diaries.co.uk/>
+
+Teenage Engineering. (s.f.). PO-33 K.O! guide. https://teenage.engineering/guides/po-33/en 
+
+World Listening Project. (s.f). About us. https://www.worldlisteningproject.org/ 
