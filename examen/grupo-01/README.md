@@ -8,6 +8,8 @@
 
 ## YARETA
 
+![](./imagenes/yereta.gif)
+
 ### Dispositivo de experimentación sonora
 
 YARETA nace del interés por explorar cómo se puede transformar un sonido a través de la intervención humana y tecnológica. El proyecto busca entender qué características de un sonido se mantienen y cuáles cambian cuando es grabado, editado y combinado con otros registros. A partir de la acumulación y superposición de estos sonidos, el dispositivo permite crear una composición sonora formada por diferentes registros que se relacionan entre sí.
