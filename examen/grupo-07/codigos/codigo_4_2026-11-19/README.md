@@ -1,4 +1,4 @@
-codigo 4 (cambios desde el codigo 3)
+# código 4
 
 Esta versión separa la lógica de la pantalla del resto del programa mediante Pantallita.cpp y Pantallita.h. También incorpora las clases BotonGrupo1 y Lucecita para trabajar con los botones y el LED.
 
