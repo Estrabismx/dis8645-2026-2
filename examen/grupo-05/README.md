@@ -542,9 +542,9 @@ Luego, fue integrado el segundo circuito integrando MPR121, el DFplayer y el par
 ### V3 — Prueba de reproducción con DFPlayer Mini
 
 
-| Versiones de código | Imagenes |
+| Versiones de código | |
 |---|---|
-|[V3-ejercicio-con-DFplayer-Parlante](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-29/v3)| |
+|[V3-ejercicio-con-DFplayer-Parlante](https://github.com/tomascatri/dis8645-2026-2/tree/main/examen/grupo-05/codigos/2026-11-29/v3)|  |
 
 En esta etapa probamos la reproducción de audio con la Raspberry Pi Pico 2 W, el DFPlayer Mini, una tarjeta microSD y un parlante. Preparamos 21 archivos MP3 numerados del `0001.mp3` al `0021.mp3`. Todos eran copias del mismo audio, porque el objetivo era probar la selección de pistas y la comunicación entre la Pico y el reproductor.
 
