@@ -6,7 +6,7 @@
 
 Dispositivo sonoro para acompañar a infancias de 3 a 4 años · Grupo 07 · Proyecto 03
 
-### Integrantes
+## Integrantes y roles
 
 - **Isidora Díaz** [@isiidoraadiiaz](https://github.com/isiidoraadiiaz) (documentación, investigación, planteamiento de la idea del dispositivo, selección de audios y licencias, y diseño gráfico)
 - **Natalia Gutiérrez** [@blosssom-n](https://github.com/blosssom-n) (documentación, planteamiento de la idea y del funcionamiento del dispositivo, codificación, pruebas y diseño gráfico)
@@ -15,7 +15,9 @@ Dispositivo sonoro para acompañar a infancias de 3 a 4 años · Grupo 07 · Pro
 
 [Propuesta](#propuesta) · [Fundamentos](#antecedentes-y-fundamentos) · [Cuentos](#selección-de-cuentos) · [Interfaz](#interfaz-y-contenidos) · [Proceso](#proceso-de-desarrollo-y-armado) · [Documentación técnica](#documentación-técnica) · [Materiales y acabado](#materiales-y-acabado) · [Resultados](#resultados-y-futuras-versiones) · [Referencias](#referencias)
 
-## Propuesta
+## Descripción conceptual del proyecto
+
+### Propuesta
 
 ### Narración
 
@@ -25,7 +27,9 @@ Diseñamos **En un ratito** para acompañar a infancias de 3 a 4 años durante l
 
 El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar un botón aparece el personaje de la categoría elegida y comienza a sonar el cuento, la música o el mensaje disponible. Una nueva pulsación válida durante un cuento o una pista musical permite pasar a la siguiente. Para dejar un mensaje, la persona cuidadora mantiene presionado el botón del módulo de grabación, observa el LED y el contador, y suelta para terminar. La máquina guarda un mensaje de hasta un minuto y lo deja disponible en el botón Mensaje.
 
-## Antecedentes y fundamentos
+## Referentes con análisis
+
+### Antecedentes y fundamentos
 
 ### Estado del arte y referentes de diseño
 
@@ -54,7 +58,9 @@ El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar
 
 **¿Qué hace que un cuento se pueda seguir solo con el oído?** Nos preguntamos si la narración permite reconocer quién aparece, qué ocurre, qué hacen los personajes y cómo termina, sin depender de una ilustración. Elegimos cuentos breves en castellano y melodías que se pueden escuchar de forma independiente. La voz familiar cumple otra función dentro de la biblioteca, pues permite reconocer a una persona concreta.
 
-## Interfaz y contenidos
+## Descripción técnica del proyecto
+
+### Interfaz y contenidos
 
 | Control | Respuesta | Decisión |
 | --- | --- | --- |
@@ -85,8 +91,6 @@ Las tres fichas de Radioteca publican sus grabaciones bajo la licencia [CC BY-NC
 | :---: | :---: | :---: |
 | ![Leo, personaje de cuentos](imagenes/personajes_leo_v2.png) | ![Pío, personaje de música](imagenes/personajes_pio_v2.png) | ![Mensaje, personaje de la voz familiar](imagenes/personajes_mensaje_v2.png) |
 
-*Figura 3. Leo, Pío y Mensaje. Ilustraciones originales del Grupo 07 (2026), versión 2, utilizadas en la interfaz del código 10.*
-
 Seleccionamos cuatro piezas instrumentales breves para que Pío acompañe el descanso de infancias de 3 a 4 años. La tabla identifica la versión sonora y la condición de uso publicada para cada pieza.
 
 | Pieza | Crédito de la versión | Derechos indicados en la fuente |
@@ -100,7 +104,9 @@ La atribución identifica la versión utilizada. Si se edita o adapta una pista,
 
 Mensaje da acceso a una grabación propia de hasta 60 segundos. Las pruebas iniciales de microSD se hicieron con audios de prueba. El catálogo presenta las piezas seleccionadas para la experiencia.
 
-## Proceso de desarrollo y armado
+## Descripción del proceso de desarrollo
+
+### Proceso de desarrollo y armado
 
 ### Línea de tiempo de los códigos
 
@@ -116,8 +122,6 @@ Mensaje da acceso a una grabación propia de hasta 60 segundos. Las pruebas inic
 | **Código 8** | 4 dic. | Incorporamos la vista de inicio con Leo, Pío y Mensaje juntos, flechas para orientar la selección y cambios en la pantalla de grabación. |
 | **Código 9** | 5 dic. | Ajustamos los búferes, el volumen y el límite de las muestras de salida por I²S después de detectar ruido en el parlante durante las pruebas. |
 | **Código 10** | 7 dic. | Actualizamos cinco ilustraciones rasterizadas para el inicio y los estados de escucha. La lógica de grabación y reproducción se mantuvo a partir del código 9. |
-
-*Fuente: Grupo 07 (2026), registro de tareas, carpetas de versiones y notas de cambios de los códigos 9 y 10. Las fechas corresponden a las versiones registradas en el proyecto.*
 
 ### De las primeras declaraciones a Wokwi
 
@@ -135,12 +139,9 @@ Durante el armado **quemamos un amplificador por una conexión incorrecta** y re
 
 En otro ensayo, el WAV sonó bien en el computador y presentó ruido al pasar por el parlante. La comparación orientó los ajustes de búfer, volumen y límite de muestras de la versión 9. La versión 10 conservó esa lógica y actualizó las ilustraciones de Leo, Pío y Mensaje.
 
-<!-- Para publicar esta imagen, copiar el archivo a recursos/ y quitar los delimitadores de este comentario.
-![Montaje de banco de la Pico, microSD, amplificador y micrófono](recursos/montaje-electronico.jpg)
-*Prueba de banco del circuito. Fotografía del Grupo 07.*
--->
+![Montaje de la Raspberry, microSD, amplificador y parlante](./imagenes/montaje-circuito.jpg)
 
-## Documentación técnica
+### Documentación técnica
 
 La **Raspberry Pi Pico 2 W** coordina los botones, la pantalla, el LED y los estados del programa. La voz entra por el **MAX4466** y el **ADC** convierte la señal analógica en muestras. La **FIFO** encola las muestras y **DMA** las transfiere a un búfer en memoria mientras el programa atiende la interfaz y escribe bloques en la microSD. El formato compartido es **WAV PCM mono de 16 bits a 22 050 Hz**. **SPI** comunica la Pico con la pantalla y el lector en buses separados. Para escuchar, la Pico lee el WAV y envía audio digital por **I²S** al MAX98357A, que mueve el parlante. Cuando falta un WAV de cuentos o música, el firmware contempla un tono de prueba.
 
@@ -188,32 +189,27 @@ Repetir:
             Apagar la pantalla y entrar en reposo
 ```
 
-### Diagrama de flujo
+## Diagramas de flujo
 
 ```mermaid
 flowchart TD
-    I["Encender y mostrar inicio"] --> A{"¿Qué botón se presiona?"}
-    A -->|Cuentos o música| B["Mostrar Leo o Pío y reproducir pista"]
-    A -->|Mensaje| M{"¿Hay un mensaje guardado?"}
-    M -->|Sí| P["Mostrar Mensaje y reproducir el WAV"]
-    M -->|No| N["Mostrar la ilustración sin mensaje"]
-    A -->|Grabar| G{"¿Se puede iniciar la grabación?"}
-    G -->|Sí| R["Encender LED y escribir WAV temporal"]
-    G -->|No| E["Registrar error y conservar el mensaje anterior"]
-    R --> F["Al soltar o a los 60 s, cerrar WAV y apagar LED"]
-    F --> V{"¿Se guardó correctamente?"}
-    V -->|Sí| S["Reemplazar mensaje y confirmar"]
-    V -->|No| E
-    B --> A
-    P --> A
-    N --> A
-    S --> A
-    E --> A
-    A -->|3 min sin actividad, con escucha y grabación inactivas| T["Reposo"]
-    T -->|Primer toque| I
+    A@{shape: circ, label: "Encender y mostrar inicio"}-->B(Alguien presiona un botón);
+    B-->C(Elegir un cuento);
+    B-->D(Elegir música);
+    B-->E(Escuchar la grabación);
+    B-->F(Grabar mensaje);
+    C-->G(Aparece Leo y suena un cuento);
+    G--presionado de nuevo -->K(Pasa al siguiente)-->O;
+    D-->H(Aparece Pío y suena música);
+    H--presionado de nuevo -->K(Pasa al siguiente);
+    E-->I{¿Hay una grabación?};
+    I--no -->M(Aparece NoMensaje en pantalla)-->O;
+    I--sí -->N(Aparece Mensaje y suena la grabación)-->O;
+    F-->J(Graba la voz);
+    J--deja de presionar o excede el tiempo -->L(Termina de grabar)-->O;
+    O(3 minutos sin uso)-->P(Pantalla se apaga);
+    P-->B;
 ```
-
-*Figura 4. Diagrama de flujo elaborado a partir de los códigos 9 y 10 del Grupo 07.*
 
 ### Esquemático
 
@@ -221,7 +217,7 @@ flowchart TD
 
 ![Esquemático de En un ratito, revisión 4](pdfs/esquematico.pdf)
 
-*Figura 5. Esquemático elaborado por el Grupo 07 en KiCad para el Proyecto 03. Vista exportada del PDF adjunto.*
+*Figura 5. Esquemático elaborado por el Grupo 07 en KiCad para el Proyecto 03.*
 
 El mapa siguiente resume las señales del plano y del firmware.
 
@@ -245,11 +241,11 @@ flowchart LR
     A --> S1["Parlante"]
 ```
 
-## Materiales y acabado
+## Lista de materiales
+
+### Materiales y acabado
 
 ### Lista de materiales (BOM)
-
-Los precios en pesos chilenos corresponden a cotizaciones registradas para el grupo. La planilla marca **$20.490 como estimación de compra** para pulsadores, micrófono, parlante y pantalla. Esa cifra corresponde a la planificación de compra y el equipo ya registró pruebas con varios de estos componentes.
 
 | Componente | Cantidad | Precio unitario registrado | Procedencia o nota |
 | --- | ---: | ---: | --- |
@@ -281,6 +277,27 @@ En el ensayo de montaje, la pantalla quedaba levantada y algunas tuercas se desp
 *Ensayo de montaje de la carcasa y el módulo. Fotografía del Grupo 07.*
 -->
 
+
+
+### Boletas
+
+En esta sección se registran las compras realizadas para el proyecto. Cada compra debe incluir una fotografía legible de su boleta.
+
+#### Compra Afel
+
+<!-- Agregar aquí la fotografía de la boleta de Afel. -->
+
+#### Compra Mechatronic Store
+
+<!-- Agregar aquí la fotografía de la boleta de Mechatronic Store. -->
+
+#### Compra de filamentos
+
+<!-- Agregar aquí la fotografía de la boleta correspondiente a la compra de filamentos. -->
+
+#### Otra compra
+
+<!-- Agregar aquí el nombre de la tienda, una breve descripción de la compra y la fotografía de la boleta. Esta sección queda disponible para que otro integrante agregue una compra pendiente. -->
 ## Resultados y futuras versiones
 
 El prototipo pasó de una interacción simulada en Wokwi a pruebas en hardware de lectura desde microSD, reproducción por I²S y grabación de voz en WAV. El 7 de diciembre comprobamos la respuesta de los pulsadores con cables caimán y preparamos el circuito principal para la carcasa. Las pruebas de micrófono y grabación se hicieron en banco.
@@ -292,11 +309,43 @@ La experiencia de montaje y las pruebas de banco orientan cuatro mejoras para fu
 3. **Completar las pruebas de grabación:** verificar el minuto completo, la conservación del mensaje anterior ante fallos y el comportamiento si el módulo se desconecta durante la captura.
 4. **Refinar la interacción:** comprobar el fin de reproducción y el regreso al reposo en la Pico, y observar si las infancias identifican las categorías por los personajes y la posición de los botones. Probar con personas cuidadoras la facilidad para grabar y volver a encontrar el mensaje.
 
-### Transparencia sobre el uso de IA
+
+
+## Horas de trabajo
+
+A partir del registro de tareas y de las distintas etapas de investigación, diseño, codificación, pruebas, armado y documentación, estimamos un total de aproximadamente **40 horas de trabajo grupal**, equivalente a unas 10 horas por integrante. Esta cifra es una estimación general, ya que el registro se organizó por fechas y tareas, no por horas exactas.
+
+
+## Tres aprendizajes importantes
+
+1. Aprendimos a pasar de una idea general a un sistema concreto, separando categorías, controles, estados y respuestas del dispositivo.
+2. Aprendimos que probar por etapas permite detectar problemas que no aparecen en la simulación, como el ruido del audio, las fallas de conexión y el comportamiento de la pantalla.
+3. Aprendimos a documentar versiones, errores, créditos y decisiones técnicas para poder retomar el proyecto sin perder el proceso.
+
+### Aplicación después del taller
+
+Estos aprendizajes se pueden aplicar en futuros proyectos al dividir problemas grandes en pruebas pequeñas, registrar los cambios mientras ocurren y distinguir entre lo que está funcionando y lo que todavía debe comprobarse.
+
+
+## Tres dificultades encontradas y cómo se resolvieron
+
+1. El contador de grabación se detenía después del primer segundo. Se revisó la lectura directa del pin durante la grabación para que el programa pudiera reconocer cuándo el botón seguía presionado.
+2. El audio presentaba ruido o interferencia al salir por el parlante. Se probaron conexiones, tierra, condensadores, volumen y búferes, aunque la causa exacta no quedó completamente confirmada.
+3. La carcasa y la pantalla no quedaban firmes durante el montaje. Se revisaron las fijaciones, las tuercas y el asiento de la pantalla para mejorar la alineación y la estabilidad del frente.
+## Declaración de uso de IA
 
 El registro del grupo documenta apoyo de **Claude** en adaptaciones del código, como la lectura de botones, el bloqueo de pulsaciones simultáneas, la integración inicial de la pantalla y la adaptación hacia la ILI9488. También se usó para revisar un borrador del README. **ChatGPT** se utilizó para generar imágenes conceptuales de alternativas de carcasa. **Codex** ayudó a sintetizar el registro de trabajo y redactar este README. Los resultados de pruebas citados corresponden a las verificaciones registradas por el equipo en Wokwi y en hardware.
 
-## Referencias
+### Registro general de solicitudes
+
+- **Claude:** se le pidió adaptar el código de los botones, integrar la pantalla, revisar la lectura del botón de grabación y corregir la compatibilidad con la ILI9488. El resultado fue una base de código que después se probó y ajustó en Wokwi y en la Pico 2 W. [Conversaciones de apoyo](ayudita_ia/).
+- **ChatGPT:** se solicitaron propuestas visuales para la carcasa y alternativas de ilustración del dispositivo. Estas imágenes se usaron como referencias para discutir forma, botones, módulo de grabación y distribución de la interfaz.
+- **Codex:** se solicitó apoyo para ordenar el registro de versiones, revisar errores de funcionamiento, sintetizar aprendizajes y estructurar la documentación del proyecto. El contenido final se contrastó con el Excel, los códigos y las pruebas realizadas por el grupo.
+
+Las herramientas se usaron como apoyo para explorar, revisar y ordenar información. Las decisiones finales, la selección de materiales, el armado y las pruebas fueron realizadas y verificadas por el grupo.
+
+
+## Bibliografía en APA
 
 ### Investigación y diseño
 
@@ -321,9 +370,3 @@ El registro del grupo documenta apoyo de **Claude** en adaptaciones del código,
 - MacLeod, K. (2008). *Somewhere Sunny* [Grabación musical]. Incompetech. [Audio](https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100493)
 - Radio Asamblea Nacional del Ecuador. (2012, 1 de septiembre). *De lagarto a lagartija* [Audiocuento]. Radioteca. [Grabación y licencia](https://radioteca.net/audio/de-lagarto-a-lagartija/)
 - Universidad Católica Santo Toribio de Mogrovejo. (2017, 23 de septiembre). *Leyenda: La casa del Sol y la Luna* [Audiocuento]. Radioteca. [Grabación y licencia](https://radioteca.net/audio/leyenda-la-casa-del-sol-y-la-luna/)
-
-### Documentación del proyecto
-
-- Grupo 07. (2026). *En un ratito*. Registro de tareas, planilla de materiales, *Derechos: selección de música y audiocuentos*, y notas de cambios de los códigos 9 y 10.
-- Grupo 07. (2026, 7 de diciembre). *En un ratito — Para cuando me extrañes* [Esquemático eléctrico, revisión 4]. KiCad.
-
