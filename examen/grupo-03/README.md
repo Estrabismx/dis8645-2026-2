@@ -313,7 +313,7 @@ Proceso de diseño de carcasa:
 
 3. Al ya tener los materiales, diseñamos lo que queríamos grabar y cortar en corte láser:
 
-![vistas ortogonales](./imagenes/vistas-ortogonales.png)
+![vistas ortogonales](./imagenes/vistas-finales.png)
 
 4. Generamos estos modelados para realizar nuestras perillas, un módulo para sostener el folleto y poder cerrar y abrir la caja de mejor manera, y bordes que sostuvieran la estructura.
 
@@ -1042,36 +1042,27 @@ flowchart TB
 ```
 
 #### Uso de IA
-El uso de IA fue crucial para poder hacer un desarrollo correcto del código y también para poder entender el funcionamiento de lo que queríamos lograr.
 
-**Matrices temporales**
+| Etapa | Uso de IA | Aporte al proyecto |
+| :--- | :--- | :--- |
+| **Investigación** | Filtrado y organización de datos de especies mediante Claude, aplicando criterios de clasificación y conservación. | Depuración de la base de datos del RCE: de aproximadamente 1.600 registros a 197 especies preseleccionadas. |
+| **Conceptualización** | Elaboración de matrices temporales y exploración de la lógica sonora. | Relación entre datos poblacionales y presencia de sonidos. |
+| **Programación** | Desarrollo de lógica y resolución de errores. | Control de probabilidad y reproducción de los sonidos. |
+| **Electrónica** | Consulta sobre componentes, conexiones y funcionamiento del circuito. | Implementación del multiplexor y amplificador de audio. |
+| **Procesamiento de audio** | Optimización, almacenamiento y mezcla de archivos de audio. | Reproducción simultánea de sonidos desde la Raspberry Pi Pico. |
+| **Diseño y fabricación** | Exploración de propuestas visuales y constructivas. | Apoyo en visualización 3D |
 
-"Estaba pensando en trabajar con una matriz de 5 puntos (0, 25, 50, 75 y 100) donde 0 sea el pasado y 100 el presente. Genera las matrices de nuestras 12 especies en base a sus tendencias poblacionales y estados de conservación. Ojo que la información tiene que venir de fuentes oficiales."
+**Prompts utilizados:**
 
-**Traducción de datos a sonido**
+- **Matrices temporales**: "Estaba pensando en trabajar con una matriz de 5 puntos (0, 25, 50, 75 y 100) donde 0 sea el pasado y 100 el presente. Genera las matrices de nuestras 12 especies en base a sus tendencias poblacionales y estados de conservación. Ojo que la información tiene que venir de fuentes oficiales."
+- **Traducción de datos a sonido**: "Cómo podemos llevar esta información poblacional a variables sonoras? La idea es que mientras menos presencia tenga una especie menos se escuche dentro del paisaje sonoro."
+- **Relación entre tempo y probabilidad**: "Tenemos dos variables que queremos trabajar por separado que son la temporalidad y la probabilidad. Estaba pensando en trabajar con pulsos donde en cada uno exista una probabilidad de que suene la especie. Como se relacionaría esto con el tempo?"
+- **Visualización interactiva de variables**: "Genera un gráfico interactivo en HTML de las 12 especies donde pueda modificar la temporalidad y ver cómo se comportan las variables. Que aparezca la probabilidad aparte. Gráficamente utiliza solo verdes y burdeos."
+- **Capacidad de almacenamiento**:"Pensando en los sonidos de las 12 especies y que quizás tengamos dos por especie me van a caber todos en la memoria de la Raspberry o necesitaremos una SD?"
+- **Variabilidad de los sonidos**: "Se nos ocurrió agregar dos sonidos por especie para que suene más diverso todavía. Necesito que el código escoja aleatoriamente uno de los dos cada vez que le toque sonar."
+- **Validación del código y esquemático**: "Te adjunto el esquemático de KiCad y los códigos. Revisa que los pines de todas las bibliotecas coincidan con el esquemático. Ojo que este ya lo revisamos nosotras así que hay que corregir el código en base a él."
 
-"Cómo podemos llevar esta información poblacional a variables sonoras? La idea es que mientras menos presencia tenga una especie menos se escuche dentro del paisaje sonoro."
-
-**Relación entre tempo y probabilidad**
-
-"Tenemos dos variables que queremos trabajar por separado que son la temporalidad y la probabilidad. Estaba pensando en trabajar con pulsos donde en cada uno exista una probabilidad de que suene la especie. Como se relacionaría esto con el tempo?"
-
-**Visualización interactiva de variables**
-
-"Genera un gráfico interactivo en HTML de las 12 especies donde pueda modificar la temporalidad y ver cómo se comportan las variables. Que aparezca la probabilidad aparte. Gráficamente utiliza solo verdes y burdeos."
-
-**Capacidad de almacenamiento**
-
-"Pensando en los sonidos de las 12 especies y que quizás tengamos dos por especie me van a caber todos en la memoria de la Raspberry o necesitaremos una SD?"
-
-**Variabilidad de los sonidos**
-
-"Se nos ocurrió agregar dos sonidos por especie para que suene más diverso todavía. Necesito que el código escoja aleatoriamente uno de los dos cada vez que le toque sonar."
-
-**Validación del código y esquemático**
-
-"Te adjunto el esquemático de KiCad y los códigos. Revisa que los pines de todas las bibliotecas coincidan con el esquemático. Ojo que este ya lo revisamos nosotras así que hay que corregir el código en base a él."
-
+La IA facilitó la investigación, el aprendizaje técnico y la exploración de soluciones. Las decisiones y validaciones del proyecto fueron realizadas por el equipo.
 
 ### Resultados
 
