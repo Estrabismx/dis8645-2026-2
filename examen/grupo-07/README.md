@@ -263,7 +263,7 @@ En el ensayo de montaje, la pantalla quedaba levantada y algunas tuercas se desp
 | --- | --- | --- |
 | ![Primera boleta de Afel](./imagenes/boleta-afel-1.png) | ![Segunda boleta de Afel](./imagenes/boleta-afel-2.png) | ![Boleta de Mechatronics](./imagenes/boleta-mechatronics.png) |
 
-## Resultados y futuras versiones
+## Resultados
 
 El prototipo pasó de una interacción simulada en Wokwi a pruebas en hardware de lectura desde microSD, reproducción por I2S y grabación de voz en WAV. Comprobamos la respuesta de los pulsadores con cables caimán y preparamos el circuito principal para la carcasa.
 
