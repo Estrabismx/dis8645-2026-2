@@ -59,7 +59,7 @@ El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar
 
 | Leo · Cuentos | Pío · Música | Mensaje · Voz familiar |
 | :---: | :---: | :---: |
-| ![Leo, personaje de cuentos](imagenes/personajes_leo_v2.svg) | ![Pío, personaje de música](imagenes/personajes_pio_v2.svg) | ![Mensaje, personaje de la voz familiar](imagenes/personajes_mensaje_v2.svg) |
+| <img src="imagenes/personajes_leo_v2.png" alt="Leo, personaje de cuentos" width="220"> | <img src="imagenes/personajes_pio_v2.png" alt="Pío, personaje de música" width="220"> | <img src="imagenes/personajes_mensaje_v2.png" alt="Mensaje, personaje de la voz familiar" width="220"> |
 
 *Figura 3. Leo, Pío y Mensaje. Ilustraciones originales del Grupo 07 (2026), versión 2.*
 
