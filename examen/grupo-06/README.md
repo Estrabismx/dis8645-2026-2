@@ -24,7 +24,6 @@ La máquina se ubica sobre una mesa en diseño abierto e imita una **radio antig
 En cada etapa suena un audio de unos 20 segundos, y el usuario puede activar o apagar con tres botones las capas de sonido para armar su propia mezcla de recuerdos:
 
 - **La casa:** los sonidos del hogar.
-- **La calle:** el ruido del barrio y la ciudad.
 - **La escuela o el trabajo:** los sonidos del patio, la oficina o la caleta.
 - **El país:** los hitos que vivió toda una generación.
 
