@@ -819,7 +819,6 @@ fin
 
 | Parámetro | Descripción original | Descripción simplificada | Descripción coloquial |
 | :--- | :--- | :--- | :--- |
-| Volumen de audio | regula la intensidad de un sonido o pista individual antes de juntarse con el resto, y luego se integrará con ese nivel de volumen a la mezcla de sonidos. | controla qué tan fuerte suena una sola pista. | subirle o bajarle el volumen a un solo sonido sin tocar el resto. |
 | Volumen general | regula la intensidad de salida de toda la mezcla, controlando el nivel final que escuchas al sumar todos los sonidos y efectos. | controla la fuerza final de todo el conjunto a la vez. | sube o baja el volumen general. |
 
 
@@ -1068,12 +1067,6 @@ MIENTRAS estado sea REPRODUCIENDO:
     AVANZAR al siguiente segmento
     // después del segmento 59 se vuelve al 0 con la misma distribución
 ```
-
-### Estructura
-
-### Comentarios claude 
-
-### efectos 
 
 ## Horas de trabajo 
 
