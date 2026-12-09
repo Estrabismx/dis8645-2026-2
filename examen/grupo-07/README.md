@@ -263,15 +263,13 @@ En esta sección se registran las compras realizadas para el proyecto. Cada comp
 
 #### Compra Afel
 
-![Primera boleta de Afel](./imagenes/boleta-afel-1.jpg)
+![Primera boleta de Afel](./imagenes/boleta-afel-1.png)
 
-![Segunda boleta de Afel](./imagenes/boleta-afel-2.jpg)
+![Segunda boleta de Afel](./imagenes/boleta-afel-2.png)
 
 #### Compra Mechatronic Store
 
-![Boleta de Mechatronics](./imagenes/boleta-afel.jpg)
-
-#### Compra de filamentos
+![Boleta de Mechatronics](./imagenes/boleta-mechatronics.png)
 
 ## Resultados y futuras versiones
 
@@ -299,7 +297,7 @@ Estos aprendizajes se pueden aplicar en futuros proyectos al dividir problemas g
 
 ## Declaración de uso de IA
 
-Durante el proyecto utilizamos Claude, ChatGPT y Codex como herramientas de apoyo para programar, revisar errores, explorar alternativas visuales y ordenar la documentación. Las conversaciones y archivos asociados se encuentran en la carpeta [examen/grupo-07/ayudita_ia](ayudita_ia/).
+Durante el proyecto utilizamos Claude, ChatGPT y Codex como herramientas de apoyo para programar, revisar errores, explorar alternativas visuales y ordenar la documentación. Las conversaciones y archivos asociados se encuentran en la carpeta [examen/grupo-07/ayudita_ia](./ayudita_ia/).
 
 ### Claude
 
