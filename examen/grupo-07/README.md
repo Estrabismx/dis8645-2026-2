@@ -259,17 +259,9 @@ En el ensayo de montaje, la pantalla quedaba levantada y algunas tuercas se desp
 
 ### Boletas
 
-En esta sección se registran las compras realizadas para el proyecto. Cada compra debe incluir una fotografía legible de su boleta.
-
-#### Compra Afel
-
-![Primera boleta de Afel](./imagenes/boleta-afel-1.png)
-
-![Segunda boleta de Afel](./imagenes/boleta-afel-2.png)
-
-#### Compra Mechatronic Store
-
-![Boleta de Mechatronics](./imagenes/boleta-mechatronics.png)
+| Primera compra en Afel | Segunda compra en Afel | Compra en Mechatronics Store |
+| --- | --- | --- |
+| ![Primera boleta de Afel](./imagenes/boleta-afel-1.png) | ![Segunda boleta de Afel](./imagenes/boleta-afel-2.png) | ![Boleta de Mechatronics](./imagenes/boleta-mechatronics.png) |
 
 ## Resultados y futuras versiones
 
