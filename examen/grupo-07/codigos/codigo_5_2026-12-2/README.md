@@ -1,4 +1,4 @@
-codigo 5 (cambios desde el codigo 4)
+# código 5
 
 Esta versión incorpora la clase Sonidito, encargada de organizar los sonidos del dispositivo. Se mantienen separadas las funciones de pantalla, botones, LED y sonido para que main.cpp coordine los estados sin concentrar toda la lógica en un solo archivo.
 

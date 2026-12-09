@@ -1,4 +1,4 @@
-codigo 8 (cambios desde el codigo 7)
+# Código 8
 
 Esta versión reemplaza las ilustraciones anteriores por los personajes a color del proyecto. La pantalla inicial utiliza la imagen conjunta de amiguitos y, al seleccionar una categoría, muestra a Leo, Pio o Mensaje por separado.
 
