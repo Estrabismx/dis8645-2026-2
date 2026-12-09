@@ -15,8 +15,8 @@
 - Lista de materiales
 - Horas de trabajo
 - Declaración de uso de ia
-- 4 Aprendizajes importantes y cómo se aplican a su vida post taller
-- 4 Dificultades encontradas, y cómo se resolvieron
+- 3 Aprendizajes importantes y cómo se aplican a su vida post taller
+- 3 Dificultades encontradas, y cómo se resolvieron
 - Referentes con análisis
 - Bibliografía 
 
@@ -38,10 +38,14 @@
 
 ### Decisiones  de diseño
 
-Alimentación por USB (5 V) y lógica de 3.3 V 
+Alimentación por USB (5 V) y lógica de 3.3 V
+
 Fuente abierta
+
 Bajo licencia del MIT
+
 Lenguaje C++ 
+
 Artesanal 
 
 <br>
