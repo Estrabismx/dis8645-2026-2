@@ -832,20 +832,75 @@ fin
 
 | Componente / Material | Cantidad | Precio Unitario | Proveedor / Estado | Link / Dirección |
 | :--- | :---: | :---: | :--- | :--- |
-| Daisy Seed | | ~$34.000 CLP *(ref.)* | Electrosmith | [Ver producto en Electrosmith](https://daisy.audio/products/seed3) |
-| Daisy Pod | | ~$97.000 CLP *(ref.)* | Electrosmith | [Ver producto en Electrosmith](https://daisy.audio/products/pod) |
-| MAX4466 | | $2.990 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/modulo-microfono-amplificador-max4466) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
-| Conectores jack TS | | ~$2.300 CLP *(ref.)* | AliExpress | [Buscar en AliExpress](https://es.aliexpress.com/w/wholesale-jack-ts-connector.html) |
-| PAM 8302A | | ~$1.000 CLP *(ref.)* | AliExpress | [Buscar en AliExpress](https://es.aliexpress.com/w/wholesale-pam8302a.html) |
-| Pantalla touch 2.4" TFT SPI | | $10.000 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/2-4-inch-spi-touch-screen-module-tft-interface-240-320-with-touch) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
-| Potenciómetro Alpha B100k | | — | En posesión | — |
-| Botones 12x12 | | $100 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
-| Filamento PLA verde | | — | Conseguido | — |
-| Acrílico rosado | | $77.990 CLP | Norglas | [Ver producto en Norglas](https://norglas.cl/products/plancha-acrilico-fluor-rosa-f5) · [Sta. Elena 1781, Santiago](https://www.google.com/maps/search/?api=1&query=Sta.+Elena+1781+Santiago) |
+| Daisy Seed | 1 | ~$34.000 CLP *(ref.)* | Electrosmith | [Ver producto en Electrosmith](https://daisy.audio/products/seed3) |
+| Daisy Pod | 1 | ~$97.000 CLP *(ref.)* | Electrosmith | [Ver producto en Electrosmith](https://daisy.audio/products/pod) |
+| MAX4466 | 1 | $2.990 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/modulo-microfono-amplificador-max4466) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Conectores jack TS | 2 | ~$2.300 CLP *(ref.)* | AliExpress | [Buscar en AliExpress](https://es.aliexpress.com/w/wholesale-jack-ts-connector.html) |
+| PAM 8302A | 1 | ~$1.000 CLP *(ref.)* | AliExpress | [Buscar en AliExpress](https://es.aliexpress.com/w/wholesale-pam8302a.html) |
+| Pantalla touch 2.4" TFT SPI | 1 | $10.000 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/2-4-inch-spi-touch-screen-module-tft-interface-240-320-with-touch) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Potenciómetro Alpha B100k | 1 | — | En posesión | — |
+| Botones 12x12 | 1 | $100 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Filamento PLA verde | 1 | — | Conseguido | — |
+| Acrílico rosado | 1 | $77.990 CLP | Norglas | [Ver producto en Norglas](https://norglas.cl/products/plancha-acrilico-fluor-rosa-f5) · [Sta. Elena 1781, Santiago](https://www.google.com/maps/search/?api=1&query=Sta.+Elena+1781+Santiago) |
 | Pernos M3 25 mm | | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
 | Tuercas M3 | | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
 
 ## Pseudocódigo
+
+### Estructura
+
+| Archivo | Función |
+|---|---|
+| `main.cpp` | Coordina el funcionamiento general del dispositivo. Lee los botones, las perillas y el switch, controla las etapas de funcionamiento (espera, grabación, edición, guardado y borrado) y comunica a cada clase cuándo debe actuar. |
+| `Grabar.h / .cpp` | Captura el sonido de entrada durante un máximo de seis segundos. Entrega directamente el registro al espacio de trabajo de `ModoEditar` para su posterior modificación. |
+| `ModoEditar.h / .cpp` | Recibe el sonido grabado y lo reproduce en bucle para permitir su edición. Administra la selección de efectos mediante el encoder y el ajuste de sus parámetros mediante las perillas. Se comunica con `Efecto` para transformar el sonido. |
+| `Efecto.h / .cpp` | Define el modelo de funcionamiento de los ocho efectos: Ascenso-caída, Rebote, Tono, Pulsación, Triturador, Roboto, Velocidad y Filtro. Cada efecto tiene un nombre, dos parámetros de ajuste y un procesamiento de audio propio. |
+| `Mezcla.h / .cpp` | Administra el conjunto de audios almacenados en un ciclo de reproducción de sesenta segundos. Incorpora cada audio editado en una posición aleatoria y permite reiniciar la mezcla mediante la función de borrado. |
+| `SDCard.h / .cpp` | Administra el almacenamiento permanente de la mezcla en la tarjeta SD. Guarda los datos para conservarlos al apagar el dispositivo y los recupera al encenderlo. También elimina los archivos cuando se activa la función de borrado. |
+| `Pantalla.h / .cpp` | Administra la información visual del dispositivo según cada etapa de funcionamiento. Muestra el nombre del proyecto, los audios acumulados, la representación gráfica durante la grabación y edición, y los avisos de guardado y borrado. Consulta información de `Mezcla` y `ModoEditar` para actualizar los elementos visuales. |
+| `PantallaILI9341.h / .cpp` | Actúa como intermediaria entre la clase `Pantalla` y el módulo físico TFT ILI9341. Recibe las instrucciones gráficas y las envía a la pantalla para representar la interfaz. |
+| `Lucecitas.h / .cpp` | Controla los dos LED del dispositivo, ubicados sobre los botones principales. Indica las etapas de funcionamiento mediante colores y patrones de iluminación: verde en espera, rojo durante la grabación, color del efecto durante la edición y rojo intermitente durante el borrado. |
+
+### efectos 
+
+- `Efecto.cpp`
+- `Efecto.h`
+- `EfectoAscenso.cpp`
+- `EfectoAscenso.h`
+- `EfectoFiltro.cpp`
+- `EfectoFiltro.h`
+- `EfectoPulsacion.cpp`
+- `EfectoPulsacion.h`
+- `EfectoRebote.cpp`
+- `EfectoRebote.h`
+- `EfectoRoboto.cpp`
+- `EfectoRoboto.h`
+- `EfectoTono.cpp`
+- `EfectoTono.h`
+- `EfectoTriturador.cpp`
+- `EfectoTriturador.h`
+- `EfectoVelocidad.cpp`
+- `EfectoVelocidad.h`
+
+### Declaración de uso de IA
+
+Durante el desarrollo del proyecto trabajamos con el apoyo de  (Claude). Le entregábamos instrucciones mediante seudocódigos, donde explicábamos cómo queríamos que funcionara el dispositivo, qué acciones debía realizar y cómo debían interactuar sus componentes. A partir de estos seudocódigos, Claude nos ayudaba a desarrollar el código. 
+
+LO fuimos trabajando por partes tal como esta descrito en la Estructura para luego generar un codigo final uniendo las Clases que creamos 
+
+| Versión | Descripción |
+|---|---|
+| **v01** | Prueba inicial de la Daisy Pod: incorpora un oscilador con cuatro formas de onda, que se cambian mediante un botón. |
+| **v02** | Desarrollo de un sampler básico: permite grabar hasta 30 segundos, reproducir en bucle y aplicar cinco efectos. |
+| **v03** | Incorporación de una pantalla ST7789 con visualizaciones de la grabación y los efectos. |
+| **v04** | Implementación del almacenamiento de sonidos en la tarjeta SD y reproducción de audios superpuestos. |
+| **v05** | Reorganización del modo Editar: cada efecto pasa a funcionar como una clase independiente. |
+| **v06** | Primera versión completa: integra grabación, edición con ocho efectos, mezcla de 60 segundos, tarjeta SD, pantalla ILI9341 y LEDs. |
+| **v07** | Ajustes visuales de la pantalla: incorpora colores más intensos y nuevas animaciones para los modos de reproducción, grabación y edición. |
+| **v08** | Optimización de la velocidad de actualización de la pantalla, mejora del dibujo gráfico y centralización de los pines en un solo archivo. |
+| **v09** | Actualización de la interfaz: muestra «YARETA» junto a una barra de carga al iniciar y elimina la palabra «Neutro» del estado de espera. Además, intercambia las funciones de los botones de grabación y reproducción, incorpora un botón de borrado en D9 y un switch SPDT en A1 para apagar el parlante. |
+
+---
 
 - Se establece que:
   - `sonido` es una grabación sin ninguna modificación. Es nuestro pez
