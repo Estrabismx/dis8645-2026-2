@@ -8,6 +8,8 @@
 
 ## YARETA
 
+![](./imagenes/yereta.gif)
+
 ### Dispositivo de experimentación sonora
 
 YARETA nace del interés por explorar cómo se puede transformar un sonido a través de la intervención humana y tecnológica. El proyecto busca entender qué características de un sonido se mantienen y cuáles cambian cuando es grabado, editado y combinado con otros registros. A partir de la acumulación y superposición de estos sonidos, el dispositivo permite crear una composición sonora formada por diferentes registros que se relacionan entre sí.
@@ -246,10 +248,9 @@ La Daisy Seed es un microcontrolador especializado en procesamiento de audio dig
 
 Seleccionamos esta plataforma por su capacidad de procesamiento de audio, memoria y posibilidades de programación, que nos permiten trabajar con la grabación, edición, aplicación de efectos y reproducción de sonidos. La utilizamos junto a la Daisy Pod Rev5, que facilita la conexión de controles físicos y componentes necesarios para el funcionamiento del dispositivo.
 
-
-
 ##  Interfaz 
 
+![](./imagenes/proceso.gif)
 
 Para el desarrollo de la interfaz, tomamos como punto de partida el funcionamiento de la Daisy Pod Rev5, considerando sus capacidades, beneficios y limitaciones. 
 
@@ -316,6 +317,8 @@ El dispositivo presenta una interfaz organizada en tres modos principales, cada 
 ![](./imagenes/diagrama-de-flujo-yareta.png)
 
 ### Pantalla 
+
+![](./imagenes/pantalla-interfaz.png)
 
 <details>
 <summary>Leer descripción completa</summary>
@@ -827,6 +830,8 @@ fin
 ![](./imagenes/carcasa-bocetos2.png)
 
 ### Esquemático 
+
+![](./imagenes/esquematico.jpg)
 
 ### Bill of materials
 
