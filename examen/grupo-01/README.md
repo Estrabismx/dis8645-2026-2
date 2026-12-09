@@ -947,3 +947,45 @@ Un elemento bastante importante y ligado al anterior es cómo se organiza el flu
 
 Una tarea que intentamos realizar de manera frecuente fue la cooperación de personas externas al proyecto para identificar los aspectos más débiles o confusos. Realizar esta labor es importante para determinar qué tan claro está el flujo o recorrido de un usuario o demás.
 
+## Roles de trabajo
+
+| Sección | Lidera | Apoya | Qué incluye |
+|---|---|---|---|
+| Concepto e investigación | Bianka Vilchez | Camila Ramírez y Dayana Pañitrur | Marco teórico (Schafer, Miyara), pregunta del proyecto, referentes |
+| Diseño de interacción | Bianka Vilchez y Dayana Pañitrur | Camila Ramírez | Interfaz, coreografía, comportamiento de las luces |
+| Visuales de pantalla | Bianka Vilchez | Camila Ramírez | Estados de la pantalla, colores de los efectos, animaciones |
+| Carcasa | Camila Ramírez | n/a | Modelado y fabricación |
+| Hardware | Camila Ramírez | n/a | Conexiones del Daisy Pod, pantalla, SD, parlante, armado |
+| Código: grabación y mezcla | Camila Ramírez | n/a | Grabación, guardado en la mezcla, SD, reproducción |
+| Código: edición y efectos | Dayana Pañitrur | n/a | Modo editar, los 9 efectos y sus parámetros |
+| Código: pantalla y luces | Bianka Vilchez | n/a | Dibujo en la TFT, LEDs, transiciones |
+| Documentación | Dayana Pañitrur | Bianka Vilchez | README, diagramas, BOM, horas de trabajo |
+
+## Bibliografía
+
+* Analogue Media Technologies. (2025, 18 de marzo). *C-20 black audio cassettes*. https://www.duplication.com/c-20-black-audio-cassettes.html
+* chrisk. (2024, 29 de febrero). *Kaleidoloop returns!* [Publicación en foro]. Critter & Guitari Forum. https://forum.critterandguitari.com/t/kaleidoloop-returns/10321
+* @creative-stuff. (s.f.). *Inexpensive preamp with mic (updated)* [Video]. YouTube. https://youtube.com/shorts/euH0vpYYxks
+* Hologram Electronics. (s.f.). *Microcosm: Granular looper & glitch pedal*. https://www.hologramelectronics.com/pages/microcosm
+* The King of Gear. (s.f.). *TKOG Mini Glitch stutter/looper*. Electric Mojo Guitars. https://electricmojoguitars.com/products/tkog-mini-glitch
+* Mad Valley. (s.f.). *Staggered light performance on the OP-1 and Hologram Microcosm* [Video]. YouTube. https://www.youtube.com/watch?v=8vhdkyEW5As
+* Miyara, F. (2001, marzo-abril). El sonido, la música y el ruido. *Tecnopolitan*. https://www.fceia.unr.edu.ar/acustica/biblio/sonmurui.pdf
+* Real Academia Española. (s.f.). Audio. En *Diccionario de la lengua española* (23.ª ed., versión 23.8.1 en línea). Recuperado el 20 de noviembre de 2026, de https://dle.rae.es/audio
+* Schafer, R. M. (s.f.). *Nunca vi un sonido* [Documento PDF]. https://estefaniasoundscape.wordpress.com/wp-content/uploads/2017/10/nunca-vi-un-sonido_r-murray-schafer.pdf
+* Shojaei, A. M. (2023, 15 de abril). *74HC595 with Arduino: How it works & how to use [Full guide]*. ElectroPeak. https://electropeak.com/learn/74hc595-with-arduino-how-it-works-how-to-use-full-guide/
+* Sonido. (s.f.). En *Wikipedia*. Recuperado el 20 de noviembre de 2026, de https://es.wikipedia.org/wiki/Sonido
+* Techinn. (s.f.). *Teenage Engineering sintetizador OP-1 field*. Tradeinn. https://www.tradeinn.com/techinn/es/teenage-engineering-sintetizador-op-1-field/143706579/p
+* Turbulent Audio. (s.f.). *NYQUIST bitcrusher*. NotPedals. https://notpedals.com/products/nyquist
+
+
+## Licencia
+
+Este proyecto se distribuye bajo la **Licencia MIT**, la misma que cubre el repositorio del curso [dis8645-2026-2](https://github.com/dayanapanitrur/dis8645-2026-2). Puedes ver el texto completo en el archivo [LICENSE](../../LICENSE) en la raíz del repositorio.
+
+Copyright (c) 2026 Bianka Vilchez, Dayana Pañitrur y Camila Ramírez
+
+Se concede permiso, de forma gratuita, a cualquier persona que obtenga una copia de este software y de los archivos de documentación asociados (el "Software"), para utilizar el Software sin restricción, incluyendo sin limitación los derechos a usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender copias del Software, y a permitir a las personas a las que se les proporcione el Software a hacer lo mismo, sujeto a las siguientes condiciones:
+
+El aviso de copyright anterior y este aviso de permiso se incluirán en todas las copias o partes sustanciales del Software.
+
+EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUYENDO PERO NO LIMITADO A GARANTÍAS DE COMERCIALIZACIÓN, IDONEIDAD PARA UN PROPÓSITO PARTICULAR E INCUMPLIMIENTO. EN NINGÚN CASO LOS AUTORES O PROPIETARIOS DE LOS DERECHOS DE AUTOR SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN, DAÑOS U OTRAS RESPONSABILIDADES, YA SEA EN UNA ACCIÓN DE CONTRATO, AGRAVIO O CUALQUIER OTRO MOTIVO, DERIVADAS DE, FUERA DE O EN CONEXIÓN CON EL SOFTWARE O SU USO U OTRO TIPO DE ACCIONES EN EL SOFTWARE.
