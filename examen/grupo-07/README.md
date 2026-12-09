@@ -59,7 +59,7 @@ El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar
 
 | Leo · Cuentos | Pío · Música | Mensaje · Voz familiar |
 | :---: | :---: | :---: |
-| <img src="imagenes/personajes_leo_v2.png" alt="Leo, personaje de cuentos" width="220"> | <img src="imagenes/personajes_pio_v2.png" alt="Pío, personaje de música" width="220"> | <img src="imagenes/personajes_mensaje_v2.png" alt="Mensaje, personaje de la voz familiar" width="220"> |
+| <img src="imagenes/personajes_leo_v2.png" alt="Leo, personaje de cuentos" width="250"> | <img src="imagenes/personajes_pio_v2.png" alt="Pío, personaje de música" width="250"> | <img src="imagenes/personajes_mensaje_v2.png" alt="Mensaje, personaje de la voz familiar" width="250"> |
 
 *Figura 3. Leo, Pío y Mensaje. Ilustraciones originales del Grupo 07 (2026), versión 2.*
 
@@ -237,7 +237,7 @@ flowchart TD
 
 **Esquemático de la entrega · revisión 4 · 7 de diciembre de 2026.** El plano muestra la Pico 2 W, los cuatro pulsadores, el LED con resistencia de 220 Ω, el lector microSD, la ILI9488, el amplificador MAX98357A y el micrófono MAX4466. Incluye un condensador de 100 µF junto al lector y otro de 100 µF junto al micrófono.
 
-![Esquemático de En un ratito, revisión 4](pdfs/esquematico.pdf)
+[Esquemático de En un ratito, revisión 4](pdfs/esquematico.pdf)
 
 *Figura 5. Esquemático elaborado por el Grupo 07 en KiCad para el Proyecto 03. Vista exportada del PDF adjunto.*
 
@@ -340,8 +340,4 @@ El registro del grupo documenta apoyo de **Claude** en adaptaciones del código,
 - Radio Asamblea Nacional del Ecuador. (2012, 1 de septiembre). *De lagarto a lagartija* [Audiocuento]. Radioteca. [Grabación y licencia](https://radioteca.net/audio/de-lagarto-a-lagartija/)
 - Universidad Católica Santo Toribio de Mogrovejo. (2017, 23 de septiembre). *Leyenda: La casa del Sol y la Luna* [Audiocuento]. Radioteca. [Grabación y licencia](https://radioteca.net/audio/leyenda-la-casa-del-sol-y-la-luna/)
 
-### Documentación del proyecto
-
-- Grupo 07. (2026). *En un ratito*. Registro de tareas, planilla de materiales, *Derechos: selección de música y audiocuentos*, y notas de cambios de los códigos 9 y 10.
-- Grupo 07. (2026, 7 de diciembre). *En un ratito — Para cuando me extrañes* [Esquemático eléctrico, revisión 4]. KiCad.
 
