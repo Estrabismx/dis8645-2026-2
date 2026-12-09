@@ -125,10 +125,7 @@ En los primeros códigos definimos las entradas, salidas y estados. Decidimos qu
 
 En **Wokwi** probamos la interfaz antes de integrar el audio real. Simulamos los cuatro pulsadores, el LED y una pantalla ILI9341. Observamos cómo se seleccionaban las categorías, cómo se bloqueaban las pulsaciones simultáneas y cómo respondían el contador de grabación y el reposo. Los estados visuales y los mensajes del monitor serial representaban la escucha y la captura. Las pruebas ayudaron a definir que otro toque durante el mensaje deja continuar la voz y que el primer toque en reposo solo despierta la pantalla. [Simulación del Grupo 07 en Wokwi](https://wokwi.com/projects/481143276644147201)
 
-<!-- Para publicar esta imagen, copiar el archivo a recursos/ y quitar los delimitadores de este comentario.
-![Circuito y pantalla de En un ratito en Wokwi](recursos/wokwi.png)
-*Simulación de la interfaz. Captura del Wokwi del Grupo 07.*
--->
+![Circuito en Wokwi](./animaciones/wokwi-sim.gif)
 
 ### Paso al circuito físico
 
@@ -142,8 +139,6 @@ En otro ensayo, el WAV sonó bien en el computador y presentó ruido al pasar po
 ![Montaje de banco de la Pico, microSD, amplificador y micrófono](recursos/montaje-electronico.jpg)
 *Prueba de banco del circuito. Fotografía del Grupo 07.*
 -->
-
-*Fuente del proceso: Grupo 07 (2026), registro de tareas del Proyecto 03, notas de las versiones 9 y 10 y esquemático eléctrico, revisión 4.*
 
 ## Documentación técnica
 
