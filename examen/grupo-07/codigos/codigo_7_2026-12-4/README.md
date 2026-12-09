@@ -1,4 +1,4 @@
-codigo 7 (cambios desde el codigo 6)
+# Código 7
 
 Esta versión incorpora la grabadora mediante Grabadora.cpp y Grabadora.h. Se agrega el flujo para mantener presionado el control de grabación, mostrar una cuenta regresiva, encender el LED mientras se graba y terminar al soltar el botón.
 
