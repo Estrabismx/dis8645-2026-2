@@ -979,8 +979,6 @@ MIENTRAS estado sea REPRODUCIENDO:
     // después del segmento 59 se vuelve al 0 con la misma distribución
 ````
 
-Las definiciones quedaron como lista y no como código, porque son explicaciones y no instrucciones. Si prefieres conservar la metáfora del pez y el pescado, puedes agregarla a cada punto de esa lista.
-
 ### Estructura
 
 ### Comentarios claude 
@@ -999,62 +997,6 @@ Las definiciones quedaron como lista y no como código, porque son explicaciones
 #### Conexiones
 
 [Esquematico alpha](./esquematicos/v01/sin-nombre/sin-nombre.pdf)
-
-| class | Lugar      | Nombre |   |
-| ----- | ---------- | ------ | - |
-| Boton | CD74HP4067 C0  | `fxAttack` | - |
-| Boton | CD74HP4067 C1  | `fxRelease` | - |
-| Boton | CD74HP4067 C2  | `fxHighPassF` | - |
-| Boton | CD74HP4067 C3  | `fxPitching` | - |
-| Boton | CD74HP4067 C4  | `fxReverb` | - |
-| Boton | CD74HP4067 C5  | `fxTremolo` | - |
-| Boton | CD74HP4067 C6  | `fxBitCrushing` | - |
-| Boton | CD74HP4067 C7  | `fxRingModulator` | - |
-| Boton | CD74HP4067 C8  | `fxVelocidad` | - |
-| Boton | CD74HP4067 C9  | `guardarEdicion` | - |
-| Boton | CD74HP4067 C10 | `botonGrabar` | - |
-| Boton | CD74HP4067 C11 | `botonReproducir` | - |
-| Boton | CD74HP4067 C12 | `SwitchEncendido` | - |
-| MultiplexorCD74HP4067 | GPIO 14 | `botonesS0` | - |
-| MultiplexorCD74HP4067 | GPIO 15 | `botonesS1` | - |
-| MultiplexorCD74HP4067 | GPIO 10 | `botonesS2` | - |
-| MultiplexorCD74HP4067 | GPIO 17 | `botonesS3` | - |
-| MultiplexorCD74HP4067 | GPIO 18 | `botonesSignal` | - |
-| MultiplexorCD74HP4067 | GND | `botonesEnable` | - |
-| Lucecita | 74HC595 Q0  | `fxAttack` | - |
-| Lucecita | 74HC595 Q1  | `fxRelease` | - |
-| Lucecita | 74HC595 Q2  | `fxHighPassF` | - |
-| Lucecita | 74HC595 Q3  | `fxPitching` | - |
-| Lucecita | 74HC595 Q4  | `fxReverb` | - |
-| Lucecita | 74HC595 Q5  | `fxTremolo` | - |
-| Lucecita | 74HC595 Q6  | `fxBitCrushing` | - |
-| Lucecita | 74HC595 Q7  | `fxRingModulator` | - |
-| Lucecita | 74HC595 2do Q0  | `fxVelocidad` | - |
-| Multiplexor74HC595 | GPIO 8 | `lucecitasSCHP` | - |
-| Multiplexor74HC595 | GPIO 7 | `lucecitasSTCP` | - |
-| Multiplexor74HC595 | GPIO 6 | `lucecitasDS` | - |
-| Perilla | 74HC4051 Q0 | `volumenGeneral` | - |
-| Perilla | 74HC4051 Q1 | `volumenEspecifico` | - |
-| Perilla | 74HC4051 Q2  | `fx6al8` | - |
-| Perilla | 74HC4051 Q3 | `fx3al5` | - |
-| Perilla | 74HC4051 Q4 | `fx0al2` | - |
-| Multiplexor74HC4051 | GPIO 26 | `perillaSignal` | - |
-| Multiplexor74HC4051 | GPIO 13 | `perillaS0` | - |
-| Multiplexor74HC4051 | GPIO 12 | `perillaS1` | - |
-| Multiplexor74HC4051 | GPIO 11 | `perillaS2` | - |
-| Pantalla | GPIO 4 | `pantallaSDA` | - |
-| Pantalla | GPIO 5 | `pantallaSCL` | - |
-| SDModulo | GPIO 9 | `sdCS` | - |
-| SDModulo | GPIO 3 | `sdDI` | - |
-| SDModulo | GPIO 2 | `sdCLK` | - |
-| SDModulo | GPIO 16 | `sdDO` | - |
-| INMP441 |  GPIO 19 | `micSD` | - |
-| INMP441 | GPIO 28 | `micWS` | - |
-| INMP441 | GPIO 27 | `micCLK` | - |
-| INMP441 | GND | `micLR` | - |
-| PCM5102A | GPIO20 | `ampliDIN` | - | 
-| PCM5102A |GPIO 21 | `ampliBCK` | - |
-| PCM5102A | GND | `ampliSCK` | - |
 
 #### Modo Reproducir
 
