@@ -276,6 +276,13 @@ se detiene el sonido
 
 </div>
 
+
+## instructivo
+
+<p align="center">
+  <img src="./imagenes/instructivo.jpg" alt="instructivo" />
+</p>
+
 ## bibliografía
 
 - Computer Arts Society. (2009). *Ben Laposky’s Oscillons* (obra original de 1950). https://computer-arts-society.com/casarchive/computerartsthesis/index115.html
