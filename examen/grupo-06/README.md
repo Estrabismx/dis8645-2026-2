@@ -336,7 +336,11 @@ Finalmente midiendo de manera precisa la distancia de los pernos en cada pestañ
 
 ![referente](./imagenes/croquis-carcasa.png)
 
+## Esquemático
 
+[![esquemático del proyecto](./imagenes/esquematico.png)](./imagenes/esquematico-examen-grupo6.pdf)
+
+[Descargar esquemático en PDF](./imagenes/esquematico-examen-grupo6.pdf)
 
 # Proceso
 |   |   |   |   |
