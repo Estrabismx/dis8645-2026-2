@@ -1,0 +1,26 @@
+# Pegar en el CMakeLists.txt que genera la extension "Raspberry Pi Pico".
+# Si el proyecto ya trae un .cpp principal con otro nombre, reemplaza ese nombre por main.cpp.
+# NO agregues pico_enable_stdio_* si ya estan.
+
+add_executable(NOMBRE_DEL_PROYECTO
+    main.cpp
+    juego.cpp
+    boton.cpp
+    perilla.cpp
+    inclinacion.cpp
+    pantalla.cpp
+    motor_audio.cpp
+    nave.cpp
+    dificultad.cpp
+    amenaza.cpp
+    gestor_amenazas.cpp
+)
+
+target_link_libraries(NOMBRE_DEL_PROYECTO
+    pico_stdlib
+    pico_rand
+    hardware_pwm
+    hardware_i2c
+    hardware_adc
+    hardware_uart
+)
