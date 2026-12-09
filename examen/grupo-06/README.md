@@ -389,6 +389,8 @@ Al intentar digitalizar antiguas grabaciones en cinta magnética de los años 80
 
 [Ver video](https://www.youtube.com/watch?v=mjnAE5go9dI)
 
+![referente](./imagenes/referente-4.jpeg)
+
 ### 5. La fantasmología (Hauntology / Hauntología)
 
 Es el concepto de cómo en el presente aún hay indicios del pasado. El presente está embrujado por el pasado.
@@ -654,8 +656,32 @@ LOOP PRINCIPAL (while true)
 | --- | --- | --- | --- |
 | <img src="/examen/grupo-06/imagenes/03.JPG" alt="03" width="100%"> | <img src="/examen/grupo-06/imagenes/05.JPG" alt="05" width="100%"> | <img src="/examen/grupo-06/imagenes/07.JPG" alt="07" width="100%"> | <img src="/examen/grupo-06/imagenes/09.JPG" alt="09" width="100%"> |
 | <img src="/examen/grupo-06/imagenes/18.JPG" alt="18" width="100%"> | <img src="/examen/grupo-06/imagenes/21.JPG" alt="21" width="100%"> | <img src="/examen/grupo-06/imagenes/23.JPG" alt="23" width="100%"> | <img src="/examen/grupo-06/imagenes/24.JPG" alt="24" width="100%"> |
+| <img src="/examen/grupo-06/imagenes/proceso-01.JPG" alt="proceso-01" width="100%"> | <img src="/examen/grupo-06/imagenes/proceso-02.JPG" alt="proceso-02" width="100%"> | <img src="/examen/grupo-06/imagenes/proceso-03.JPG" alt="proceso-03" width="100%"> | <img src="/examen/grupo-06/imagenes/proceso-04.JPG" alt="proceso-04" width="100%"> |
 
-# Declaración de IA
+Agradecer eternamente a la mesa del casino al lado de los microondas por estar en todo este proceso, de confusiones, búsqueda de audios y delirio mental, para poder crear este proyecto. 
+
+# Horas trabajadas
+
+| Tarea | Horas dedicadas |
+|---|:---:|
+| Propuesta | 5 horas |
+| Código | 30 horas |
+| Selección de audio | 12 horas |
+| Edición de audio | 10 horas |
+| Carcasa | 8 horas |
+| Esquemático | 15 horas |
+| Compra de materiales| 3 horas |
+| Armado| 8 horas |
+| **Total** | **83 horas** |
+
+
+
+
+# Resultado
+![referente](./imagenes/resulta-02.JPG)
+![referente](./imagenes/resulta-01.JPG)
+
+
 ## Uso de IA en el desarrollo
 
 El proyecto se trabajó con Claude como apoyo, en la que se le fue explicando la idea y los avances del grupo. La idea, los personajes, los sonidos y el armado físico fueron decisiones del grupo. Claude ayudó a explorar opciones, ordenar la información, escribir y probar código y resolver dudas de electrónica.
