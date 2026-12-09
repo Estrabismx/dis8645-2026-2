@@ -855,132 +855,132 @@ fin
 
 ---
 
-ENCENDER DISPOSITIVO
-estado = PRESENTACION
-    MOSTRAR nombre del proyecto "YARETA"
-    CARGAR audios desde la tarjeta SD
+**Definiciones**
+
+- `sonido`: lo que capta el micrófono, antes de grabarse.
+- `audio`: sonido ya grabado que está en edición y todavía se puede modificar.
+- `audio guardado`: audio que ya entró a la mezcla y no se puede volver a editar.
+- `conjuntoDeAudios`: todos los audios guardados.
+- `mezcla`: el `conjuntoDeAudios` sonando.
+
+**Valores generales**
+
+````text
+DURACION_CICLO  = 60 segundos
+TOTAL_SEGMENTOS = 60, uno cada 1 segundo
+DURACION_MAX    = 6 segundos
+DURACION_MIN    = 0,5 segundos
+MAX_AUDIOS      = 60   // por definir: qué pasa cuando se llena
+````
+
+**Encendido**
+
+````text
+AL CONECTAR a 5V:
+    estado = PRESENTACION
+    MOSTRAR "YARETA" y la animación de presentación
+    ENCENDER ambos LEDs en verde y PARPADEAR lentamente una vez
+    CARGAR conjuntoDeAudios y sus segmentos desde la tarjeta SD
     estado = NEUTRO
+````
 
-MIENTRAS dispositivo esté encendido:
+**Ciclo principal**
 
-    SI estado == NEUTRO:
-        MOSTRAR 3 líneas de círculos
-        REPRESENTAR audios almacenados
-        AJUSTAR tamaño según duración (1 a 6 segundos)
-        DISTRIBUIR círculos según canal de reproducción
-        DESPLAZAR círculos de derecha a izquierda
-        MOSTRAR contador X/60
+````text
+MIENTRAS el dispositivo esté encendido:
 
-        SI SE ACTIVA GRABACIÓN:
+    SEGÚN estado:
+
+    NEUTRO:
+        PANTALLA: 3 líneas de círculos, cada círculo es un audio guardado
+                  tamaño según la duración del audio (0,5 a 6 s)
+                  línea de cada círculo por definir (ej: segmento mod 3)
+                  los círculos se desplazan de derecha a izquierda en bucle
+                  contador X/60 arriba a la derecha y "NEUTRO" abajo
+        LEDS:     ambos parpadean en espera
+
+        SI se presiona GRABAR Y hay menos de MAX_AUDIOS:
             estado = GRABANDO
+        SI se presiona REPRODUCIR Y hay al menos un audio:
+            estado = REPRODUCIENDO
 
-    SI estado == GRABANDO:
-        MOSTRAR esfera de 60 círculos
-        INICIAR cuenta regresiva (6 a 0)
-        ANIMAR expansión y contracción de la esfera
-        MOSTRAR "GRABANDO"
+    GRABANDO:
+        CAPTURAR el sonido del micrófono
+        PANTALLA: esfera de hasta 60 círculos que se expande y contrae
+                  cuenta regresiva de 00:06 a 00:00 y "GRABANDO" abajo
+        LEDS:     LED de grabación encendido fijo
 
-        AL FINALIZAR:
+        SI termina la cuenta regresiva
+           O se presiona GRABAR otra vez (con al menos DURACION_MIN grabado):
+            DETENER la captura
+            audio = sonido grabado
             estado = EDITANDO
 
-    SI estado == EDITANDO:
-        MOSTRAR fondo negro
-        MOSTRAR 3 líneas de círculos
-        DESPLAZAR círculos de izquierda a derecha
-        MOSTRAR nombre del efecto seleccionado
-        CAMBIAR color según efecto
+    EDITANDO:
+        REPRODUCIR el audio en bucle con el efecto actual en tiempo real
+        efecto: posición del encoder (0 es Neutro, de 1 a 8 son los efectos)
+        perilla 1 y perilla 2: parámetros del efecto seleccionado
+        perilla de volumen específico: volumen del audio
+        PANTALLA: fondo negro, 3 líneas que se desplazan de izquierda a derecha
+                  círculos del color del efecto y su nombre arriba
+                  "EDITAR..." abajo
+        LEDS:     LED de grabación fijo en el color del efecto
 
-        SI SE CONFIRMA EFECTO:
-            APLICAR modificación
-            MOSTRAR "GUARDADO"
+        SI se presiona el botón del encoder:
+            FIJAR el efecto con sus parámetros actuales sobre el audio
+            AGREGAR el color del efecto a efectosUsados
+            MOSTRAR "GUARDADO" y PARPADEAR el LED una vez
 
-        SI SE FINALIZA EDICIÓN:
+        SI se gira el encoder a otro efecto sin confirmar:
+            DESCARTAR los cambios no confirmados
+
+        SI se presiona GUARDAR:   // por definir: botón propio o el de GRABAR
             estado = GUARDANDO
 
-    SI estado == GUARDANDO:
-        CONGELAR movimiento de los círculos
-        MOSTRAR colores de los efectos utilizados
-        ALMACENAR nuevo audio
-        ACTUALIZAR contador X/60
-        INCORPORAR nuevo círculo
-
+    GUARDANDO:
+        PANTALLA: 3 líneas congeladas, los círculos alternan los colores de efectosUsados
+        ELEGIR al azar un segmento vacío (0 a 59)
+        AGREGAR el audio al conjuntoDeAudios en ese segmento
+        ESCRIBIR el audio y su segmento en la tarjeta SD
+        INCORPORAR un nuevo círculo y sumar 1 al contador X/60
+        VACIAR efectosUsados
         estado = NEUTRO
 
----
+    REPRODUCIENDO:
+        REPRODUCIR la mezcla
+        PANTALLA: igual que en NEUTRO   // por definir: texto inferior
+        LEDS:     LED de reproducción azul fijo y LED de grabación apagado
 
-DURACIÓN_TOTAL = 60 segundos
-    DURACIÓN_AUDIO = 6 segundos
-    TOTAL_SEGMENTOS = 60
-    INTERVALO = 1 segundo
+        SI se presiona REPRODUCIR otra vez:
+            DETENER la mezcla
+            estado = NEUTRO
+        SI se presiona GRABAR:
+            DETENER la mezcla
+            estado = GRABANDO
 
-    INICIALIZAR 60 segmentos vacíos
+    // cada cambio de estado usa una transición de desvanecer
+````
 
-    AL GUARDAR UN NUEVO AUDIO:
+**Reproducción de la mezcla**
 
-        ASIGNAR aleatoriamente un segmento disponible
-        ALMACENAR audio en el segmento seleccionado
-        MANTENER duración de 6 segundos
+````text
+segundo = 0
 
-    MIENTRAS dispositivo esté encendido:
+MIENTRAS estado sea REPRODUCIENDO:
 
-        PARA cada segmento (0 a 59):
+    SI el segmento actual tiene un audio:
+        INICIAR ese audio
+        // sigue sonando hasta terminar aunque partan otros, así se superponen
 
-            SI el segmento contiene un audio:
-                REPRODUCIR audio
+    // si el segmento está vacío no parte nada nuevo:
+    // siguen los audios que ya estaban sonando o queda en silencio
 
-            SI el segmento está vacío:
-                MANTENER silencio
+    ESPERAR 1 segundo
+    AVANZAR al siguiente segmento
+    // después del segmento 59 se vuelve al 0 con la misma distribución
+````
 
-            PERMITIR superposición de audios
-            AVANZAR 1 segundo
-
-        AL FINALIZAR los 60 segundos:
-            REINICIAR reproducción
-            CONSERVAR distribución de audios
-
----
-
-INICIALIZAR 2 LEDS
-
-    AL ENCENDER:
-        ENCENDER ambos LEDS en verde
-        PARPADEAR lentamente una vez
-
-    ESTADO = ESPERA
-
-    MIENTRAS dispositivo esté encendido:
-
-        SI ESTADO == ESPERA:
-            PARPADEAR ambos LEDS intermitentemente
-
-        SI SE PRESIONA botón de grabación:
-            ESTADO = GRABANDO
-            MANTENER LED de grabación encendido
-
-        SI FINALIZA grabación:
-            ESTADO = EDITAR
-
-        SI ESTADO == EDITAR:
-            CAMBIAR color del LED según efecto seleccionado
-
-            SI SE CONFIRMA efecto:
-                PARPADEAR LED una vez
-                MANTENER color del efecto seleccionado
-
-            SI FINALIZA edición y guardado:
-                ESTADO = ESPERA
-                RESTABLECER ambos LEDS
-
-        SI SE PRESIONA botón de reproducción:
-            ESTADO = REPRODUCIENDO
-            ENCENDER LED de reproducción en azul
-            APAGAR LED de grabación
-
-        SI SE DETIENE reproducción:
-            ESTADO = ESPERA
-            RESTABLECER ambos LEDS
-
----
+Las definiciones quedaron como lista y no como código, porque son explicaciones y no instrucciones. Si prefieres conservar la metáfora del pez y el pescado, puedes agregarla a cada punto de esa lista.
 
 ### Estructura
 
