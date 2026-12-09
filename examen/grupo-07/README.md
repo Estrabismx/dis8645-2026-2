@@ -237,17 +237,19 @@ El plano muestra la Pico 2 W, los cuatro pulsadores, el LED con resistencia de 2
 | Parlante 3 W / 4 Ω | 1 | $3.000 | Afel |
 | Amplificador I2S MAX98357A | 1 | Por confirmar | Facilitado por el Grupo 1 |
 | Pulsador 12 × 12 × 7,3 mm | 5 | $500 | Afel, cuatro de uso y uno de repuesto |
+| Pack 60 Cables Dupont | 1 | $2.500 | Afel |
 | Módulo de micrófono MAX4466 | 1 | $2.990 | Afel |
 | Lector microSD SPI | 1 | $2.900 | Mechatronic Store |
 | Tarjeta microSD | 1 | $10.990 | Precio de referencia, varía según capacidad |
 | Kit JST XH 2,54 mm | 1 | $3.190 | Mechatronic Store |
 | Resistencias | 5 de 10 kΩ, 3 de 220 Ω y 2 de 100 kΩ | $1.000 | Cantidades registradas en la planilla |
+| PCB perforada 5 × 7 cm | 1 | $1500 | Afel |
 | PCB perforada 5 × 7 cm | 1 | $990 | Mechatronic Store |
 | LED | 2 | $0 | Propios, uno de uso y uno de repuesto |
 | Cable micro USB | 1 | $2.190 | Mechatronic Store |
 | Filamento PETG café té y PETG mate lila | 2 colores | $27.980 | Todo Toner, cotización de referencia |
-| Pernos y tuercas | 30 | $3.000 | Fijación de pantalla |
-| Condensador de 100 µF | 2 | — | Uno en el lector microSD y uno en el módulo del micrófono, según el esquemático |
+| Pernos y tuercas | 4 | $2.000 | Fijación de pantalla |
+| Condensador de 100 µF | 2 | — | Facilitado por profesor Aarón Montoya, uso en el lector microSD y en el módulo del micrófono |
 
 ### Carcasa y acabado
 
@@ -289,7 +291,7 @@ Estos aprendizajes se pueden aplicar en futuros proyectos al dividir problemas g
 
 ## Declaración de uso de IA
 
-Durante el proyecto utilizamos Claude, ChatGPT y Codex como herramientas de apoyo para programar, revisar errores, explorar alternativas visuales y ordenar la documentación. Las conversaciones y archivos asociados se encuentran en la carpeta [examen/grupo-07/ayudita_ia](./ayudita_ia/).
+Durante el proyecto utilizamos Claude, ChatGPT y Codex como herramientas de apoyo para programar, revisar errores, explorar alternativas visuales y ordenar la documentación. Las conversaciones y archivos asociados se encuentran en la carpeta [ayudita_ia](./ayudita_ia/).
 
 ### Claude
 
