@@ -842,8 +842,8 @@ fin
 | Botones 12x12 | 1 | $100 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
 | Filamento PLA verde | 1 | — | Conseguido | — |
 | Acrílico rosado | 1 | $77.990 CLP | Norglas | [Ver producto en Norglas](https://norglas.cl/products/plancha-acrilico-fluor-rosa-f5) · [Sta. Elena 1781, Santiago](https://www.google.com/maps/search/?api=1&query=Sta.+Elena+1781+Santiago) |
-| Pernos M3 25 mm | | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
-| Tuercas M3 | | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
+| Pernos M3 25 mm | 11 | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
+| Tuercas M3 | 11 | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
 
 ## Pseudocódigo
 
