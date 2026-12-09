@@ -847,6 +847,141 @@ fin
 
 ## Pseudocódigo
 
+- Se establece que:
+  - `sonido` es una grabación sin ninguna modificación. Es nuestro pez
+  -  Al editar sus parámetros la entendemos como `audio`. Ahora nuestro pez es un pescado
+  - Una vez que se guarda, se añade a los demás `audios` y forma un `conjuntoDeAudios`. Este es nuetro pescado cocinado, no se puede "_**des**cocinar_"
+  -Todos los `audios` guardados se reproducen en nuestro `canvas`, es decir, nuestro lienzo que podemos reproducir en cualquier momento pero no editar. El equivalente a decir el tamño del plato
+
+---
+
+ENCENDER DISPOSITIVO
+estado = PRESENTACION
+    MOSTRAR nombre del proyecto "YARETA"
+    CARGAR audios desde la tarjeta SD
+    estado = NEUTRO
+
+MIENTRAS dispositivo esté encendido:
+
+    SI estado == NEUTRO:
+        MOSTRAR 3 líneas de círculos
+        REPRESENTAR audios almacenados
+        AJUSTAR tamaño según duración (1 a 6 segundos)
+        DISTRIBUIR círculos según canal de reproducción
+        DESPLAZAR círculos de derecha a izquierda
+        MOSTRAR contador X/60
+
+        SI SE ACTIVA GRABACIÓN:
+            estado = GRABANDO
+
+    SI estado == GRABANDO:
+        MOSTRAR esfera de 60 círculos
+        INICIAR cuenta regresiva (6 a 0)
+        ANIMAR expansión y contracción de la esfera
+        MOSTRAR "GRABANDO"
+
+        AL FINALIZAR:
+            estado = EDITANDO
+
+    SI estado == EDITANDO:
+        MOSTRAR fondo negro
+        MOSTRAR 3 líneas de círculos
+        DESPLAZAR círculos de izquierda a derecha
+        MOSTRAR nombre del efecto seleccionado
+        CAMBIAR color según efecto
+
+        SI SE CONFIRMA EFECTO:
+            APLICAR modificación
+            MOSTRAR "GUARDADO"
+
+        SI SE FINALIZA EDICIÓN:
+            estado = GUARDANDO
+
+    SI estado == GUARDANDO:
+        CONGELAR movimiento de los círculos
+        MOSTRAR colores de los efectos utilizados
+        ALMACENAR nuevo audio
+        ACTUALIZAR contador X/60
+        INCORPORAR nuevo círculo
+
+        estado = NEUTRO
+
+---
+
+DURACIÓN_TOTAL = 60 segundos
+    DURACIÓN_AUDIO = 6 segundos
+    TOTAL_SEGMENTOS = 60
+    INTERVALO = 1 segundo
+
+    INICIALIZAR 60 segmentos vacíos
+
+    AL GUARDAR UN NUEVO AUDIO:
+
+        ASIGNAR aleatoriamente un segmento disponible
+        ALMACENAR audio en el segmento seleccionado
+        MANTENER duración de 6 segundos
+
+    MIENTRAS dispositivo esté encendido:
+
+        PARA cada segmento (0 a 59):
+
+            SI el segmento contiene un audio:
+                REPRODUCIR audio
+
+            SI el segmento está vacío:
+                MANTENER silencio
+
+            PERMITIR superposición de audios
+            AVANZAR 1 segundo
+
+        AL FINALIZAR los 60 segundos:
+            REINICIAR reproducción
+            CONSERVAR distribución de audios
+
+---
+
+INICIALIZAR 2 LEDS
+
+    AL ENCENDER:
+        ENCENDER ambos LEDS en verde
+        PARPADEAR lentamente una vez
+
+    ESTADO = ESPERA
+
+    MIENTRAS dispositivo esté encendido:
+
+        SI ESTADO == ESPERA:
+            PARPADEAR ambos LEDS intermitentemente
+
+        SI SE PRESIONA botón de grabación:
+            ESTADO = GRABANDO
+            MANTENER LED de grabación encendido
+
+        SI FINALIZA grabación:
+            ESTADO = EDITAR
+
+        SI ESTADO == EDITAR:
+            CAMBIAR color del LED según efecto seleccionado
+
+            SI SE CONFIRMA efecto:
+                PARPADEAR LED una vez
+                MANTENER color del efecto seleccionado
+
+            SI FINALIZA edición y guardado:
+                ESTADO = ESPERA
+                RESTABLECER ambos LEDS
+
+        SI SE PRESIONA botón de reproducción:
+            ESTADO = REPRODUCIENDO
+            ENCENDER LED de reproducción en azul
+            APAGAR LED de grabación
+
+        SI SE DETIENE reproducción:
+            ESTADO = ESPERA
+            RESTABLECER ambos LEDS
+
+---
+
 ### Estructura
 
 ### Comentarios claude 
@@ -858,7 +993,6 @@ fin
 ### aprendizajes 
 
 ### dificultades 
-
 
 <details>
 <summary>Leer descripción completa</summary>
