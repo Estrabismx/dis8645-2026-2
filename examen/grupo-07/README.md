@@ -186,7 +186,11 @@ Repetir:
 ## Diagramas de flujo
 
 ```mermaid
+%%{ init : { "theme" : "redux-color", "flowchart" : { "curve" : "linear" }}}%%
+%%                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 flowchart TD
+%%==============================================================================
+
     A@{shape: circ, label: "Encender y mostrar inicio"}-->B(Alguien presiona un botón);
     B-->C(Elegir un cuento);
     B-->D(Elegir música);
