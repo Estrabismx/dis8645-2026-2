@@ -830,20 +830,20 @@ fin
 
 ### Bill of materials
 
-| # | Item | Cant. | Valor | Link | Imagen |
-| - | -------------------- | ----- | ------- | ---- | ------ |
-| 1 | Electrosmith Daisy Seed | 01 | $0 | <https://...> | ![](./imagenes/daisy-seed.png) |
-| 2 | Electrosmith Daisy Pod | 01 | $0 | <https://...> | ![](./imagenes/daisy-pod.png) |
-| 3 | Módulo PAM8302A (Amplificador) | 01 | $720<sup><b>2</b></sup> | <https://es.aliexpress.com/item/1005007274382818.html> | ![](./imagenes/amp.avif) |
-| 4 | Pantalla SPI TFT 2.4" | 01 | $0 | <https://...> | ![](./imagenes/pantalla.png) |
-| 5 | Parlante 40mm 3W 8Ω | 01 | $0 | <https://...> | ![](./imagenes/parlante.png) |
-| 6 | Potenciómetro Alpha B100K | 01 | $0 | <https://...> | ![](./imagenes/potenciometro.png) |
-| 7 | Cables Dupont | 01 | $0 | <https://...> | ![](./imagenes/dupont.png) |
-| 8 | Protoboard Mini | 01 | $0 | <https://...> | ![](./imagenes/protoboard.png) |
-| 9 | Botón 12mm | 01 | $0 | <https://...> | ![](./imagenes/boton.png) |
-| 10 | Switch SPDT PCB | 01 | $0 | <https://...> | ![](./imagenes/switch.png) |
-| 11 | Micrófono MAX4466 | 01 | $0 | <https://...> | ![](./imagenes/max4466.png) |
-| 12 | PCM5102A decodificador DAC | 01 | $1.122<sup><b>2</b></sup> | <https://es.aliexpress.com/item/1005006104038963.html> | ![](./imagenes/pcm.avif) |
+| Componente / Material | Cantidad | Precio Unitario | Proveedor / Estado | Link / Dirección |
+| :--- | :---: | :---: | :--- | :--- |
+| Daisy Seed | | ~$34.000 CLP *(ref.)* | Electrosmith | [Ver producto en Electrosmith](https://daisy.audio/products/seed3) |
+| Daisy Pod | | ~$97.000 CLP *(ref.)* | Electrosmith | [Ver producto en Electrosmith](https://daisy.audio/products/pod) |
+| MAX4466 | | $2.990 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/modulo-microfono-amplificador-max4466) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Conectores jack TS | | ~$2.300 CLP *(ref.)* | AliExpress | [Buscar en AliExpress](https://es.aliexpress.com/w/wholesale-jack-ts-connector.html) |
+| PAM 8302A | | ~$1.000 CLP *(ref.)* | AliExpress | [Buscar en AliExpress](https://es.aliexpress.com/w/wholesale-pam8302a.html) |
+| Pantalla touch 2.4" TFT SPI | | $10.000 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/2-4-inch-spi-touch-screen-module-tft-interface-240-320-with-touch) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Potenciómetro Alpha B100k | | — | En posesión | — |
+| Botones 12x12 | | $100 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Filamento PLA verde | | — | Conseguido | — |
+| Acrílico rosado | | $77.990 CLP | Norglas | [Ver producto en Norglas](https://norglas.cl/products/plancha-acrilico-fluor-rosa-f5) · [Sta. Elena 1781, Santiago](https://www.google.com/maps/search/?api=1&query=Sta.+Elena+1781+Santiago) |
+| Pernos M3 25 mm | | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
+| Tuercas M3 | | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
 
 ## Pseudocódigo
 
