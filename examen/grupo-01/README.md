@@ -6,20 +6,6 @@
 - [23 - Camila Ramírez](https://www.github.com/Estrabismx)
 - [29 - Bianka Vilchez](https://www.github.com/biankavilchez)
 
-#### Roles de trabajo
-
-| Sección | Lidera | Apoya | Qué incluye |
-|---|---|---|---|
-| Concepto e investigación | Bianka Vilchez | Camila Ramírez y Dayana Pañitrur | Marco teórico (Schafer, Miyara), pregunta del proyecto, referentes |
-| Diseño de interacción | Bianka Vilchez y Dayana Pañitrur | Camila Ramírez | Interfaz, coreografía, comportamiento de las luces |
-| Visuales de pantalla | Bianka Vilchez | Camila Ramírez | Estados de la pantalla, colores de los efectos, animaciones |
-| Carcasa | Camila Ramírez | n/a | Modelado y fabricación |
-| Hardware | Camila Ramírez | n/a | Conexiones del Daisy Pod, pantalla, SD, parlante, armado |
-| Código: grabación y mezcla | Camila Ramírez | n/a | Grabación, guardado en la mezcla, SD, reproducción |
-| Código: edición y efectos | Dayana Pañitrur | n/a | Modo editar, los 9 efectos y sus parámetros |
-| Código: pantalla y luces | Bianka Vilchez | n/a | Dibujo en la TFT, LEDs, transiciones |
-| Documentación | Dayana Pañitrur | Bianka Vilchez | README, diagramas, BOM, horas de trabajo |
-
 ## YARETA
 
 ### Dispositivo de experimentación sonora
@@ -1196,6 +1182,20 @@ Consecuencias:
 3. El JSON deja para después la velocidad de desplazamiento, los diámetros, la separación, la animación de inicio, la esfera, el reparto entre líneas y qué mostrar con 60/60. Se usaron los valores de arriba y los de "Valores elegidos sin especificación".
 4. La tabla de colores del README (*Identificación de efectos*) dice "Naranjo", "Celeste"… pero no tiene los códigos del JSON.
 
+## Roles de trabajo
+
+| Sección | Lidera | Apoya | Qué incluye |
+|---|---|---|---|
+| Concepto e investigación | Bianka Vilchez | Camila Ramírez y Dayana Pañitrur | Marco teórico (Schafer, Miyara), pregunta del proyecto, referentes |
+| Diseño de interacción | Bianka Vilchez y Dayana Pañitrur | Camila Ramírez | Interfaz, coreografía, comportamiento de las luces |
+| Visuales de pantalla | Bianka Vilchez | Camila Ramírez | Estados de la pantalla, colores de los efectos, animaciones |
+| Carcasa | Camila Ramírez | n/a | Modelado y fabricación |
+| Hardware | Camila Ramírez | n/a | Conexiones del Daisy Pod, pantalla, SD, parlante, armado |
+| Código: grabación y mezcla | Camila Ramírez | n/a | Grabación, guardado en la mezcla, SD, reproducción |
+| Código: edición y efectos | Dayana Pañitrur | n/a | Modo editar, los 9 efectos y sus parámetros |
+| Código: pantalla y luces | Bianka Vilchez | n/a | Dibujo en la TFT, LEDs, transiciones |
+| Documentación | Dayana Pañitrur | Bianka Vilchez | README, diagramas, BOM, horas de trabajo |
+
 ## Bibliografía
 
 * Analogue Media Technologies. (2025, 18 de marzo). *C-20 black audio cassettes*. https://www.duplication.com/c-20-black-audio-cassettes.html
@@ -1211,3 +1211,17 @@ Consecuencias:
 * Sonido. (s.f.). En *Wikipedia*. Recuperado el 20 de noviembre de 2026, de https://es.wikipedia.org/wiki/Sonido
 * Techinn. (s.f.). *Teenage Engineering sintetizador OP-1 field*. Tradeinn. https://www.tradeinn.com/techinn/es/teenage-engineering-sintetizador-op-1-field/143706579/p
 * Turbulent Audio. (s.f.). *NYQUIST bitcrusher*. NotPedals. https://notpedals.com/products/nyquist
+
+## Licencia
+
+## Licencia
+
+Este proyecto se distribuye bajo la **Licencia MIT**, la misma que cubre el repositorio del curso [dis8645-2026-2](https://github.com/dayanapanitrur/dis8645-2026-2). Puedes ver el texto completo en el archivo [LICENSE](../../LICENSE) en la raíz del repositorio.
+
+Copyright (c) 2026 Bianka Vilchez, Dayana Pañitrur y Camila Ramírez
+
+Se concede permiso, de forma gratuita, a cualquier persona que obtenga una copia de este software y de los archivos de documentación asociados (el "Software"), para utilizar el Software sin restricción, incluyendo sin limitación los derechos a usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender copias del Software, y a permitir a las personas a las que se les proporcione el Software a hacer lo mismo, sujeto a las siguientes condiciones:
+
+El aviso de copyright anterior y este aviso de permiso se incluirán en todas las copias o partes sustanciales del Software.
+
+EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUYENDO PERO NO LIMITADO A GARANTÍAS DE COMERCIALIZACIÓN, IDONEIDAD PARA UN PROPÓSITO PARTICULAR E INCUMPLIMIENTO. EN NINGÚN CASO LOS AUTORES O PROPIETARIOS DE LOS DERECHOS DE AUTOR SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN, DAÑOS U OTRAS RESPONSABILIDADES, YA SEA EN UNA ACCIÓN DE CONTRATO, AGRAVIO O CUALQUIER OTRO MOTIVO, DERIVADAS DE, FUERA DE O EN CONEXIÓN CON EL SOFTWARE O SU USO U OTRO TIPO DE ACCIONES EN EL SOFTWARE.
