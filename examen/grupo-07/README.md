@@ -87,7 +87,7 @@ Las tres fichas de Radioteca publican sus grabaciones bajo la licencia [CC BY-NC
 
 | Leo · Cuentos | Pío · Música | Mensaje · Voz familiar |
 | :---: | :---: | :---: |
-| ![Leo, personaje de cuentos](imagenes/personajes_leo_v2.svg) | ![Pío, personaje de música](imagenes/personajes_pio_v2.svg) | ![Mensaje, personaje de la voz familiar](imagenes/personajes_mensaje_v2.svg) |
+| ![Leo, personaje de cuentos](imagenes/personajes_leo_v2.png) | ![Pío, personaje de música](imagenes/personajes_pio_v2.png) | ![Mensaje, personaje de la voz familiar](imagenes/personajes_mensaje_v2.png) |
 
 *Figura 3. Leo, Pío y Mensaje. Ilustraciones originales del Grupo 07 (2026), versión 2, utilizadas en la interfaz del código 10.*
 
