@@ -326,7 +326,7 @@ Por otro lado, nos interesó recuperar la apariencia de las radios tradicionales
 <https://wokwi.com/projects/480948910221458433> 
 
 **Versión-02**
-- Este wokwi lo tuvimos de mejora al anterior, en donde cada botón no cuenta con una categoría encasillada y la eliminación de la perilla de volumen.
+- Este wokwi lo tuvimos de mejora al anterior, en donde cada botón no cuenta con una categoría encasillada y la eliminación de la perilla de tono.
 
 <https://wokwi.com/projects/482233139740825601>
 
