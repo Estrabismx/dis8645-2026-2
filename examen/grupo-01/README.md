@@ -830,7 +830,237 @@ fin
 
 ### Bill of materials
 
+| Componente / Material | Cantidad | Precio Unitario | Proveedor / Estado | Link / Dirección |
+| :--- | :---: | :---: | :--- | :--- |
+| Daisy Seed | 1 | ~$34.000 CLP *(ref.)* | Electrosmith | [Ver producto en Electrosmith](https://daisy.audio/products/seed3) |
+| Daisy Pod | 1 | ~$97.000 CLP *(ref.)* | Electrosmith | [Ver producto en Electrosmith](https://daisy.audio/products/pod) |
+| MAX4466 | 1 | $2.990 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/modulo-microfono-amplificador-max4466) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Conectores jack TS | 2 | ~$2.300 CLP *(ref.)* | AliExpress | [Buscar en AliExpress](https://es.aliexpress.com/w/wholesale-jack-ts-connector.html) |
+| PAM 8302A | 1 | ~$1.000 CLP *(ref.)* | AliExpress | [Buscar en AliExpress](https://es.aliexpress.com/w/wholesale-pam8302a.html) |
+| Pantalla touch 2.4" TFT SPI | 1 | $10.000 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/2-4-inch-spi-touch-screen-module-tft-interface-240-320-with-touch) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Potenciómetro Alpha B100k | 1 | — | En posesión | — |
+| Botones 12x12 | 1 | $100 CLP | AFEL | [Ver producto en AFEL](https://afel.cl/products/boton-tactil-tapa-12x12x7-3-interruptor) · [Obispo Donoso 6, Of. 302, Providencia](https://www.google.com/maps/search/?api=1&query=Obispo+Donoso+6+Providencia+Santiago) |
+| Filamento PLA verde | 1 | — | Conseguido | — |
+| Acrílico rosado | 1 | $77.990 CLP | Norglas | [Ver producto en Norglas](https://norglas.cl/products/plancha-acrilico-fluor-rosa-f5) · [Sta. Elena 1781, Santiago](https://www.google.com/maps/search/?api=1&query=Sta.+Elena+1781+Santiago) |
+| Pernos M3 25 mm | 11 | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
+| Tuercas M3 | 11 | | Pernos Alameda | [Av. Libertador Bernardo O'Higgins 1801, Santiago](https://www.google.com/maps/search/?api=1&query=Av.+Alameda+Libertador+Bernardo+O%27Higgins+1801+Santiago) |
+
 ## Pseudocódigo
+
+### Estructura
+
+| Archivo | Función |
+|---|---|
+| `main.cpp` | Coordina el funcionamiento general del dispositivo. Lee los botones, las perillas y el switch, controla las etapas de funcionamiento (espera, grabación, edición, guardado y borrado) y comunica a cada clase cuándo debe actuar. |
+| `Grabar.h / .cpp` | Captura el sonido de entrada durante un máximo de seis segundos. Entrega directamente el registro al espacio de trabajo de `ModoEditar` para su posterior modificación. |
+| `ModoEditar.h / .cpp` | Recibe el sonido grabado y lo reproduce en bucle para permitir su edición. Administra la selección de efectos mediante el encoder y el ajuste de sus parámetros mediante las perillas. Se comunica con `Efecto` para transformar el sonido. |
+| `Efecto.h / .cpp` | Define el modelo de funcionamiento de los ocho efectos: Ascenso-caída, Rebote, Tono, Pulsación, Triturador, Roboto, Velocidad y Filtro. Cada efecto tiene un nombre, dos parámetros de ajuste y un procesamiento de audio propio. |
+| `Mezcla.h / .cpp` | Administra el conjunto de audios almacenados en un ciclo de reproducción de sesenta segundos. Incorpora cada audio editado en una posición aleatoria y permite reiniciar la mezcla mediante la función de borrado. |
+| `SDCard.h / .cpp` | Administra el almacenamiento permanente de la mezcla en la tarjeta SD. Guarda los datos para conservarlos al apagar el dispositivo y los recupera al encenderlo. También elimina los archivos cuando se activa la función de borrado. |
+| `Pantalla.h / .cpp` | Administra la información visual del dispositivo según cada etapa de funcionamiento. Muestra el nombre del proyecto, los audios acumulados, la representación gráfica durante la grabación y edición, y los avisos de guardado y borrado. Consulta información de `Mezcla` y `ModoEditar` para actualizar los elementos visuales. |
+| `PantallaILI9341.h / .cpp` | Actúa como intermediaria entre la clase `Pantalla` y el módulo físico TFT ILI9341. Recibe las instrucciones gráficas y las envía a la pantalla para representar la interfaz. |
+| `Lucecitas.h / .cpp` | Controla los dos LED del dispositivo, ubicados sobre los botones principales. Indica las etapas de funcionamiento mediante colores y patrones de iluminación: verde en espera, rojo durante la grabación, color del efecto durante la edición y rojo intermitente durante el borrado. |
+
+### efectos 
+
+- `Efecto.cpp`
+- `Efecto.h`
+- `EfectoAscenso.cpp`
+- `EfectoAscenso.h`
+- `EfectoFiltro.cpp`
+- `EfectoFiltro.h`
+- `EfectoPulsacion.cpp`
+- `EfectoPulsacion.h`
+- `EfectoRebote.cpp`
+- `EfectoRebote.h`
+- `EfectoRoboto.cpp`
+- `EfectoRoboto.h`
+- `EfectoTono.cpp`
+- `EfectoTono.h`
+- `EfectoTriturador.cpp`
+- `EfectoTriturador.h`
+- `EfectoVelocidad.cpp`
+- `EfectoVelocidad.h`
+
+### Declaración de uso de IA
+
+Durante el desarrollo del proyecto trabajamos con el apoyo de  (Claude). Le entregábamos instrucciones mediante seudocódigos, donde explicábamos cómo queríamos que funcionara el dispositivo, qué acciones debía realizar y cómo debían interactuar sus componentes. A partir de estos seudocódigos, Claude nos ayudaba a desarrollar el código. 
+
+LO fuimos trabajando por partes tal como esta descrito en la Estructura para luego generar un codigo final uniendo las Clases que creamos 
+
+| Versión | Descripción |
+|---|---|
+| **v01** | Prueba inicial de la Daisy Pod: incorpora un oscilador con cuatro formas de onda, que se cambian mediante un botón. |
+| **v02** | Desarrollo de un sampler básico: permite grabar hasta 30 segundos, reproducir en bucle y aplicar cinco efectos. |
+| **v03** | Incorporación de una pantalla ST7789 con visualizaciones de la grabación y los efectos. |
+| **v04** | Implementación del almacenamiento de sonidos en la tarjeta SD y reproducción de audios superpuestos. |
+| **v05** | Reorganización del modo Editar: cada efecto pasa a funcionar como una clase independiente. |
+| **v06** | Primera versión completa: integra grabación, edición con ocho efectos, mezcla de 60 segundos, tarjeta SD, pantalla ILI9341 y LEDs. |
+| **v07** | Ajustes visuales de la pantalla: incorpora colores más intensos y nuevas animaciones para los modos de reproducción, grabación y edición. |
+| **v08** | Optimización de la velocidad de actualización de la pantalla, mejora del dibujo gráfico y centralización de los pines en un solo archivo. |
+| **v09** | Actualización de la interfaz: muestra «YARETA» junto a una barra de carga al iniciar y elimina la palabra «Neutro» del estado de espera. Además, intercambia las funciones de los botones de grabación y reproducción, incorpora un botón de borrado en D9 y un switch SPDT en A1 para apagar el parlante. |
+
+---
+
+- Se establece que:
+  - `sonido` es una grabación sin ninguna modificación. Es nuestro pez
+  -  Al editar sus parámetros la entendemos como `audio`. Ahora nuestro pez es un pescado
+  - Una vez que se guarda, se añade a los demás `audios` y forma un `conjuntoDeAudios`. Este es nuetro pescado cocinado, no se puede "_**des**cocinar_"
+  -Todos los `audios` guardados se reproducen en nuestro `canvas`, es decir, nuestro lienzo que podemos reproducir en cualquier momento pero no editar. El equivalente a decir el tamño del plato
+
+---
+
+### Definiciones
+
+- `sonido`: es todo lo que capta el micrófono antes de grabarse. Es nuestro pez: está vivo, se mueve y nunca va a ser exactamente igual dos veces.
+
+- `audio`: es el sonido una vez que lo grabamos y entra a edición. Ahora nuestro pez es un pescado: ya lo sacamos del agua y lo podemos limpiar, cortar y condimentar con los efectos todas las veces que queramos antes de cocinarlo.
+
+- `audio guardado`: es el audio que ya pasó por edición y se guardó en la mezcla. Este es nuestro pescado cocinado, y lo que se cocina no se puede "descocinar". Una vez guardado ya no se puede volver a editar.
+
+- `conjuntoDeAudios`: son todos los audios guardados juntos. Es nuestro plato, que tiene un tamaño fijo de 60 lugares, uno por cada segundo del ciclo, y cada pescado cocinado queda en un lugar elegido al azar.
+
+- `mezcla`: es el `conjuntoDeAudios` sonando. Es el plato servido: se puede disfrutar todas las veces que queramos, pero ya no se le pueden cambiar los ingredientes.
+
+### Valores generales
+
+```text
+DURACION_CICLO  = 60 segundos
+TOTAL_SEGMENTOS = 60, uno cada 1 segundo
+DURACION_MAX    = 6 segundos
+DURACION_MIN    = 0,5 segundos
+MAX_AUDIOS      = 60   // por definir: qué pasa cuando se llena
+```
+
+### Encendido
+
+```text
+AL CONECTAR a 5V:
+    estado = PRESENTACION
+    MOSTRAR "YARETA" y la animación de presentación
+    ENCENDER ambos LEDs en verde y PARPADEAR lentamente una vez
+    CARGAR conjuntoDeAudios y sus segmentos desde la tarjeta SD
+    estado = NEUTRO
+```
+
+### Ciclo principal
+
+```text
+MIENTRAS el dispositivo esté encendido:
+
+    SEGÚN estado:
+
+    NEUTRO:
+        PANTALLA: 3 líneas de círculos, cada círculo es un audio guardado
+                  tamaño según la duración del audio (0,5 a 6 s)
+                  línea de cada círculo por definir (ej: segmento mod 3)
+                  los círculos se desplazan de derecha a izquierda en bucle
+                  contador X/60 arriba a la derecha y "NEUTRO" abajo
+        LEDS:     ambos parpadean en espera
+
+        SI se presiona GRABAR Y hay menos de MAX_AUDIOS:
+            estado = GRABANDO
+        SI se presiona REPRODUCIR Y hay al menos un audio:
+            estado = REPRODUCIENDO
+
+    GRABANDO:
+        CAPTURAR el sonido del micrófono
+        PANTALLA: esfera de hasta 60 círculos que se expande y contrae
+                  cuenta regresiva de 00:06 a 00:00 y "GRABANDO" abajo
+        LEDS:     LED de grabación encendido fijo
+
+        SI termina la cuenta regresiva
+           O se presiona GRABAR otra vez (con al menos DURACION_MIN grabado):
+            DETENER la captura
+            audio = sonido grabado
+            estado = EDITANDO
+
+    EDITANDO:
+        REPRODUCIR el audio en bucle con los efectos en tiempo real (ver Efectos)
+        efecto: posición del encoder (0 es Neutro, de 1 a 8 son los efectos)
+        perilla 1 y perilla 2: parámetros del efecto seleccionado
+        perilla de volumen específico: volumen del audio
+        PANTALLA: fondo negro, 3 líneas que se desplazan de izquierda a derecha
+                  círculos del color del efecto y su nombre arriba
+                  "EDITAR..." abajo
+        LEDS:     LED de grabación fijo en el color del efecto
+
+        SI se presiona el botón del encoder:
+            FIJAR el efecto con sus parámetros actuales (ver Efectos)
+            AGREGAR el color del efecto a efectosUsados
+            MOSTRAR "GUARDADO" y PARPADEAR el LED una vez
+
+        SI se gira el encoder a otro efecto sin confirmar:
+            DESCARTAR los cambios no confirmados
+
+        SI se presiona GUARDAR:   // por definir: botón propio o el de GRABAR
+            estado = GUARDANDO
+
+    GUARDANDO:
+        PANTALLA: 3 líneas congeladas, los círculos alternan los colores de efectosUsados
+        ELEGIR al azar un segmento vacío (0 a 59)
+        AGREGAR el audio al conjuntoDeAudios en ese segmento
+        ESCRIBIR el audio y su segmento en la tarjeta SD
+        INCORPORAR un nuevo círculo y sumar 1 al contador X/60
+        VACIAR efectosUsados
+        estado = NEUTRO
+
+    REPRODUCIENDO:
+        REPRODUCIR la mezcla (ver Reproducción de la mezcla)
+        perilla de volumen general: volumen de toda la mezcla
+        PANTALLA: igual que en NEUTRO   // por definir: texto inferior
+        LEDS:     LED de reproducción azul fijo y LED de grabación apagado
+
+        SI se presiona REPRODUCIR otra vez:
+            DETENER la mezcla
+            estado = NEUTRO
+        SI se presiona GRABAR:
+            DETENER la mezcla
+            estado = GRABANDO
+
+    // cada cambio de estado usa una transición de desvanecer
+```
+
+### Efectos
+
+```text
+AL ENTRAR a EDITANDO:
+    el encoder parte en la posición 0 (Neutro)
+    efectosFijados parte vacío
+
+MIENTRAS el audio suena en bucle:
+    PASAR el audio por cada efecto de efectosFijados, en el orden en que se fijaron
+        y con los parámetros que tenían al momento de fijarlos
+    PASAR el resultado por el efecto seleccionado ahora,
+        con los valores actuales de las perillas
+    AJUSTAR con el volumen específico
+
+AL PRESIONAR el botón del encoder:
+    AGREGAR el efecto seleccionado y sus parámetros a efectosFijados
+    // por definir: si ese efecto ya estaba fijado, se reemplaza o se suma otra vez
+
+AL GUARDAR:
+    el audio entra a la mezcla con todos sus efectosFijados ya aplicados
+```
+
+### Reproducción de la mezcla
+
+```text
+segundo = 0
+
+MIENTRAS estado sea REPRODUCIENDO:
+
+    SI el segmento actual tiene un audio:
+        INICIAR ese audio
+        // sigue sonando hasta terminar aunque partan otros, así se superponen
+
+    // si el segmento está vacío no parte nada nuevo:
+    // siguen los audios que ya estaban sonando o queda en silencio
+
+    ESPERAR 1 segundo
+    AVANZAR al siguiente segmento
+    // después del segmento 59 se vuelve al 0 con la misma distribución
+```
 
 ### Estructura
 
@@ -844,129 +1074,12 @@ fin
 
 ### dificultades 
 
-
 <details>
 <summary>Leer descripción completa</summary>
   
-### pseudo - código
-
-- Se establece que:
-  - `sonido` es una grabación sin ninguna modificación. Es nuestro pez
-  -  Al editar sus parámetros la entendemos como `audio`. Ahora nuestro pez es un pescado
-  - Una vez que se guarda, se añade a los demás `audios` y forma un `conjuntoDeAudios`. Este es nuetro pescado cocinado, no se puede "_**des**cocinar_"
-  -Todos los `audios` guardados se reproducen en nuestro `canvas`, es decir, nuestro lienzo que podemos reproducir en cualquier momento pero no editar. El equivalente a decir el tamño del plato
-
-- Ahora se inicia la máquina con el `interruptorGeneral`, cuando esta apagada queda en estado suspensión y se bloquean todas las funciones
-
-```cpp
-
-bool interruptorGeneral; // valor asociado a la lectura del switch o botón 
-bool funcionamientoMaquina; // depende del interruptorGeneral
-// si es true la maquina realiza sus funciones con normalidad
-// si es false, la maquina debe tener un led encendido que indica que recibe corriente
-
-if (interruptorGeneral){
-funcionamientoMaquina = 1;}
-
-```
-
-- Se consulta si hay `conjuntoDeAudios`
-
-- En caso de haber se habilitan 2 modos y estos corresponden a `reproduccion` y `grabacion`
-
-    - `reproduccion` permite escuchar el `conjuntoDeAudios`
-
-        - Al activar esta opción, se inhabilta el modo grabar mientras dure la reproducción (los bótones dejar de ser leidos)
-
-        - Posee 1 boton de `reproducción`, que si se presiona una vez inicia el proceso y para cancelarlo se presiona nuevamente para `detener`
-
-        - La reproducción de `audios` es siempre en bucle
-        
-    - `grabacion` permite guardar sonidos de hasta un máximo de 30 segundos
-
-        - Para grabar se presiona el boton asociado
-
-        - para detener la grabacion antes de los 30s se vuelve a presionar el botón. Esto inicia automáticamente el modo de `edición`
-
-        - Mientras esto ocurre se bloquea cualquier otro modo e inica la reproducción en bucle del sonido hasta que se guarde
-
-        - Además los leds asociados a los efectos prenden por un corto periodo de tiempo, de manera que indican que esta sección se habilitó
-
-        - Estos efectos de sonido se dividen en 3 secciones con 3 modificadores cada una
-
-        - Cada sección posee su potenciómetro deslizable que modifica los valores asociados
-
-        - Al seleccionar un efecto se mantiene oscilando el led
-
-        - Para terminar con el efecto y guardar sus cambios se presiona el botón asociado o se selecciona otro efecto
-
-        - Al terminar de editar se guarda el `audio` con su botón asignado y se deja de reproducir en bucle
-
-        - Una vez guardado el `audio` se le asigna una posición "aleatoria" en la que va a sonar en el `conjuntoDeAudios`
-
-- En caso de no haber `conjuntoDeAudios` se bloquean todas las funciones a exepción de `grabar`, la cual al iniciarse ocurre con normalidad tal como se describio anteriormente
-
-- Si la máquina es apagada desde el `interruptorGeneral`, el `conjuntoDeAudios` debe quedar almancenado
-
 #### Conexiones
 
 [Esquematico alpha](./esquematicos/v01/sin-nombre/sin-nombre.pdf)
-
-| class | Lugar      | Nombre |   |
-| ----- | ---------- | ------ | - |
-| Boton | CD74HP4067 C0  | `fxAttack` | - |
-| Boton | CD74HP4067 C1  | `fxRelease` | - |
-| Boton | CD74HP4067 C2  | `fxHighPassF` | - |
-| Boton | CD74HP4067 C3  | `fxPitching` | - |
-| Boton | CD74HP4067 C4  | `fxReverb` | - |
-| Boton | CD74HP4067 C5  | `fxTremolo` | - |
-| Boton | CD74HP4067 C6  | `fxBitCrushing` | - |
-| Boton | CD74HP4067 C7  | `fxRingModulator` | - |
-| Boton | CD74HP4067 C8  | `fxVelocidad` | - |
-| Boton | CD74HP4067 C9  | `guardarEdicion` | - |
-| Boton | CD74HP4067 C10 | `botonGrabar` | - |
-| Boton | CD74HP4067 C11 | `botonReproducir` | - |
-| Boton | CD74HP4067 C12 | `SwitchEncendido` | - |
-| MultiplexorCD74HP4067 | GPIO 14 | `botonesS0` | - |
-| MultiplexorCD74HP4067 | GPIO 15 | `botonesS1` | - |
-| MultiplexorCD74HP4067 | GPIO 10 | `botonesS2` | - |
-| MultiplexorCD74HP4067 | GPIO 17 | `botonesS3` | - |
-| MultiplexorCD74HP4067 | GPIO 18 | `botonesSignal` | - |
-| MultiplexorCD74HP4067 | GND | `botonesEnable` | - |
-| Lucecita | 74HC595 Q0  | `fxAttack` | - |
-| Lucecita | 74HC595 Q1  | `fxRelease` | - |
-| Lucecita | 74HC595 Q2  | `fxHighPassF` | - |
-| Lucecita | 74HC595 Q3  | `fxPitching` | - |
-| Lucecita | 74HC595 Q4  | `fxReverb` | - |
-| Lucecita | 74HC595 Q5  | `fxTremolo` | - |
-| Lucecita | 74HC595 Q6  | `fxBitCrushing` | - |
-| Lucecita | 74HC595 Q7  | `fxRingModulator` | - |
-| Lucecita | 74HC595 2do Q0  | `fxVelocidad` | - |
-| Multiplexor74HC595 | GPIO 8 | `lucecitasSCHP` | - |
-| Multiplexor74HC595 | GPIO 7 | `lucecitasSTCP` | - |
-| Multiplexor74HC595 | GPIO 6 | `lucecitasDS` | - |
-| Perilla | 74HC4051 Q0 | `volumenGeneral` | - |
-| Perilla | 74HC4051 Q1 | `volumenEspecifico` | - |
-| Perilla | 74HC4051 Q2  | `fx6al8` | - |
-| Perilla | 74HC4051 Q3 | `fx3al5` | - |
-| Perilla | 74HC4051 Q4 | `fx0al2` | - |
-| Multiplexor74HC4051 | GPIO 26 | `perillaSignal` | - |
-| Multiplexor74HC4051 | GPIO 13 | `perillaS0` | - |
-| Multiplexor74HC4051 | GPIO 12 | `perillaS1` | - |
-| Multiplexor74HC4051 | GPIO 11 | `perillaS2` | - |
-| Pantalla | GPIO 4 | `pantallaSDA` | - |
-| Pantalla | GPIO 5 | `pantallaSCL` | - |
-| SDModulo | GPIO 9 | `sdCS` | - |
-| SDModulo | GPIO 3 | `sdDI` | - |
-| SDModulo | GPIO 2 | `sdCLK` | - |
-| SDModulo | GPIO 16 | `sdDO` | - |
-| INMP441 |  GPIO 19 | `micSD` | - |
-| INMP441 | GPIO 28 | `micWS` | - |
-| INMP441 | GPIO 27 | `micCLK` | - |
-| INMP441 | GND | `micLR` | - |
-| PCM5102A | GPIO20 | `ampliDIN` | - | 
-| PCM5102A |GPIO 21 | `ampliBCK` | - |
-| PCM5102A | GND | `ampliSCK` | - |
 
 #### Modo Reproducir
 
