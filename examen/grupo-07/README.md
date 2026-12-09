@@ -57,6 +57,12 @@ El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar
 
 ## Interfaz y contenidos
 
+| Leo · Cuentos | Pío · Música | Mensaje · Voz familiar |
+| :---: | :---: | :---: |
+| <img src="imagenes/personajes_leo_v2.png" alt="Leo, personaje de cuentos" width="250"> | <img src="imagenes/personajes_pio_v2.png" alt="Pío, personaje de música" width="250"> | <img src="imagenes/personajes_mensaje_v2.png" alt="Mensaje, personaje de la voz familiar" width="250"> |
+
+*Figura 3. Leo, Pío y Mensaje. Ilustraciones originales del Grupo 07 (2026), versión 2.*
+
 | Control | Respuesta | Decisión |
 | --- | --- | --- |
 | **Cuentos · Leo** | Muestra a Leo y reproduce uno de tres cuentos. | La categoría tiene una posición propia y recuerda el último índice. |
@@ -64,7 +70,16 @@ El dispositivo queda sobre el velador, al alcance de las infancias. Al presionar
 | **Mensaje** | Muestra el personaje asociado y reproduce el mensaje. Si falta la grabación, muestra una ilustración específica. | Una pulsación repetida durante el mensaje lo deja continuar. Elegir cuentos o música permite cambiar de categoría. |
 | **Grabar · módulo de la persona cuidadora** | Mantener presionado inicia la captura si la SD está disponible. El LED indica que está grabando. Soltar o llegar a 60 segundos finaliza la captura. | El control de grabación queda en un módulo dedicado. La grabación anterior se conserva si falla la nueva. |
 
+<p align="center">
+  <img
+    src="imagenes/personajes_amiguitos_v2.png"
+    alt="Leo, Pío y Mensaje juntos"
+    width="70%"
+  >
+</p>
+
 La pantalla de inicio reúne a Leo, Pío y Mensaje. La selección se hace con los pulsadores y la pantalla confirma cada acción. Cada botón de escucha aplica un filtro de rebote y espera tres segundos entre pulsaciones aceptadas. Si coinciden varios botones de escucha, el programa ignora esa combinación. Tras tres minutos de inactividad, el programa apaga la pantalla. La primera pulsación la despierta y la siguiente selecciona una acción.
+
 
 <!-- Para publicar esta imagen, copiar el archivo a recursos/ y quitar los delimitadores de este comentario.
 ![Pulsadores y vistas de Leo, Pío y Mensaje](recursos/interfaz.jpg)
@@ -84,12 +99,6 @@ La pantalla de inicio reúne a Leo, Pío y Mensaje. La selección se hace con lo
 Las tres fichas de Radioteca publican sus grabaciones bajo la licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Las duraciones corresponden a la selección documentada por el grupo.
 
 ### Música y voz familiar
-
-| Leo · Cuentos | Pío · Música | Mensaje · Voz familiar |
-| :---: | :---: | :---: |
-| ![Leo, personaje de cuentos](imagenes/personajes_leo_v2.svg) | ![Pío, personaje de música](imagenes/personajes_pio_v2.svg) | ![Mensaje, personaje de la voz familiar](imagenes/personajes_mensaje_v2.svg) |
-
-*Figura 3. Leo, Pío y Mensaje. Ilustraciones originales del Grupo 07 (2026), versión 2, utilizadas en la interfaz del código 10.*
 
 Seleccionamos cuatro piezas instrumentales breves para que Pío acompañe el descanso de infancias de 3 a 4 años. La tabla identifica la versión sonora y la condición de uso publicada para cada pieza.
 
@@ -228,7 +237,7 @@ flowchart TD
 
 **Esquemático de la entrega · revisión 4 · 7 de diciembre de 2026.** El plano muestra la Pico 2 W, los cuatro pulsadores, el LED con resistencia de 220 Ω, el lector microSD, la ILI9488, el amplificador MAX98357A y el micrófono MAX4466. Incluye un condensador de 100 µF junto al lector y otro de 100 µF junto al micrófono.
 
-![Esquemático de En un ratito, revisión 4](pdfs/esquematico.pdf)
+[Esquemático de En un ratito, revisión 4](pdfs/esquematico.pdf)
 
 *Figura 5. Esquemático elaborado por el Grupo 07 en KiCad para el Proyecto 03. Vista exportada del PDF adjunto.*
 
@@ -331,8 +340,4 @@ El registro del grupo documenta apoyo de **Claude** en adaptaciones del código,
 - Radio Asamblea Nacional del Ecuador. (2012, 1 de septiembre). *De lagarto a lagartija* [Audiocuento]. Radioteca. [Grabación y licencia](https://radioteca.net/audio/de-lagarto-a-lagartija/)
 - Universidad Católica Santo Toribio de Mogrovejo. (2017, 23 de septiembre). *Leyenda: La casa del Sol y la Luna* [Audiocuento]. Radioteca. [Grabación y licencia](https://radioteca.net/audio/leyenda-la-casa-del-sol-y-la-luna/)
 
-### Documentación del proyecto
-
-- Grupo 07. (2026). *En un ratito*. Registro de tareas, planilla de materiales, *Derechos: selección de música y audiocuentos*, y notas de cambios de los códigos 9 y 10.
-- Grupo 07. (2026, 7 de diciembre). *En un ratito — Para cuando me extrañes* [Esquemático eléctrico, revisión 4]. KiCad.
 
