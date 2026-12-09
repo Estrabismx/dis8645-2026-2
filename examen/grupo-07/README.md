@@ -129,7 +129,7 @@ En **Wokwi** probamos la interfaz antes de integrar el audio real. Simulamos los
 
 Adaptamos el programa a la pantalla ILI9488 y probamos los pulsadores y el LED. Después conectamos el lector microSD y el MAX98357A, comprobamos la reproducción de archivos de prueba y obtuvimos una grabación en WAV con el micrófono MAX4466.
 
-Durante el armado **quemamos un amplificador por una conexión incorrecta** y retomamos las pruebas con otro. También tuvimos problemas de conexión y ruido en el micrófono. Revisamos la alimentación y la referencia de tierra y probamos condensadores. Al agregar uno junto al lector microSD, el ruido bajó en uno de los ensayos. El esquemático de revisión 4 documenta dos condensadores de 100 µF, uno junto al lector y otro junto al micrófono. La causa eléctrica exacta del ruido no se confirmó.
+Durante el armado **quemamos un amplificador por una conexión incorrecta** y retomamos las pruebas con otro. También tuvimos problemas de conexión y ruido en el micrófono. Revisamos la alimentación y la referencia de tierra y probamos condensadores. Al agregar uno junto al lector microSD, el ruido bajó en uno de los ensayos. El esquemático de revisión 4 documenta dos condensadores de 100 µF, uno junto al lector y otro junto al micrófono.
 
 En otro ensayo, el WAV sonó bien en el computador y presentó ruido al pasar por el parlante. La comparación orientó los ajustes de búfer, volumen y límite de muestras de la versión 9. La versión 10 conservó esa lógica y actualizó las ilustraciones de Leo, Pío y Mensaje.
 
