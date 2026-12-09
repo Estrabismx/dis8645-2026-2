@@ -73,6 +73,6 @@ leyenda: ✅ sí, ❌ no, ? por confirmar.
 | cantidad de parlantes | ? | 1 | 1 | 1 | 1 | ? | 1 | ? |
 | placa usada | ? | Raspberry pi pico 2 w y Raspberry pi 4 modelo b | Raspberry pi pico 2 w | Raspberry pi pico 2 w | Raspberry pi pico 2 w | ? | Raspberry pi pico 2 w | ? |
 | usa conexión inalámbrica (wifi, bluetooth) | ? | wifi | ❌ | ❌ | ❌ | ? | ❌ | ? |
-| alimentación (batería, usb, red eléctrica) | ? | red electrica | ? | usb | usb | ? | usb | ? |
+| alimentación (batería, usb, red eléctrica) | ? | red electrica | ? | usb | usb | ? | red eléctrica | ? |
 | formato (objeto, instrumento, instalación, wearable) | ? | Instalación | objeto/experiencia | objeto/juego | instalación | ? | instalación | ? |
 | pensado para una o varias personas | ? | Dos | 1 | 1 | 1 | ? | 2+ | ? |
