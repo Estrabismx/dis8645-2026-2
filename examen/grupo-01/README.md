@@ -896,8 +896,7 @@ MIENTRAS el dispositivo esté encendido:
                   tamaño según la duración del audio (0,5 a 6 s)
                   línea de cada círculo por definir (ej: segmento mod 3)
                   los círculos se desplazan de derecha a izquierda en bucle
-                  contador X/60 arriba a la derecha y "NEUTRO" abajo
-        LEDS:     ambos parpadean en espera
+                  contador X/60 arriba a la derecha.
 
         SI se presiona GRABAR Y hay menos de MAX_AUDIOS:
             estado = GRABANDO
